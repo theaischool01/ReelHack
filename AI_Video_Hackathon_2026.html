@@ -1,0 +1,1405 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AI Video Hackathon 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: neo-pop poster. Thick ink outlines, hard offset shadows, red/black/white with one sun-yellow sticker accent. Light look by choice; dark bands for prizes, CTA, footer. */
+:root{
+  --red:#E31B23; --ink:#111111; --paper:#FFFFFF; --bg:#F8F9FB; --blush:#FFF1F2; --slate:#64748B; --sun:#FFD84D;
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:18px; --hard:5px 5px 0 var(--ink); --hard-sm:3px 3px 0 var(--ink);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);padding-block:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{scroll-margin-top:84px}
+.sec{padding-block:88px}
+.eyebrow{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:inline-block;margin-bottom:14px}
+.h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+.lead{color:var(--slate);font-size:1.08rem;max-width:60ch;margin-top:16px}
+.red{color:var(--red)}
+.sticker{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font:700 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-3deg);box-shadow:2px 2px 0 var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--body);padding:15px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;box-shadow:var(--hard-sm);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{padding:10px 16px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 15px/1 var(--display);letter-spacing:.02em}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--red);border:2px solid var(--ink);display:grid;place-items:center;color:#fff;font:800 13px/1 var(--display);font-style:normal;box-shadow:2px 2px 0 var(--ink)}
+nav.links{display:flex;gap:4px;margin-left:auto;align-items:center}
+nav.links a{font:600 14px/1 var(--body);text-decoration:none;padding:10px 11px;border-radius:999px;white-space:nowrap}
+nav.links a:hover{background:var(--blush);color:var(--red)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);cursor:pointer;padding:0;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.menu{display:none;background:var(--paper);border-bottom:2px solid var(--ink)}
+.menu.open{display:block}
+.menu .wrap{display:grid;gap:4px;padding-block:12px 18px}
+.menu a{padding:13px 12px;font-weight:600;text-decoration:none;border-radius:10px}
+.menu a:hover{background:var(--blush)}
+.menu .btn{margin-top:8px}
+
+/* hero */
+.hero{padding-block:56px 40px;background:
+  radial-gradient(circle at 1px 1px,#d9dde5 1.2px,transparent 1.6px) 0 0/22px 22px,var(--bg);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-copy{min-width:0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:7px 14px 7px 10px;font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;box-shadow:var(--hard-sm)}
+.rec{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:800;margin-top:22px}
+.hero h1 .k{display:block;font:700 clamp(.8rem,1.6vw,1rem)/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-bottom:14px}
+.hero h1 mark{background:var(--red);color:#fff;padding:0 .14em;border-radius:12px;display:inline-block;transform:rotate(-2deg);box-shadow:var(--hard-sm);border:2px solid var(--ink)}
+.hero .sub{font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:600;margin-top:22px;max-width:34em}
+.hero .desc{color:var(--slate);margin-top:12px;max-width:52ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.badges li{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:7px 13px;font:600 13px/1 var(--body)}
+.badges li.hot{background:var(--sun)}
+
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:36px;padding-top:30px}
+.phone{width:min(260px,62vw);aspect-ratio:9/17;background:var(--ink);border-radius:34px;padding:10px;box-shadow:10px 10px 0 var(--red);border:2px solid var(--ink);position:relative;z-index:2;transform:rotate(3deg)}
+.screen{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#222}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.screen .hud{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;font:700 10px/1 var(--mono);color:#fff;letter-spacing:.08em}
+.screen .hud b{display:flex;gap:6px;align-items:center;font-weight:700}
+.screen .cap{position:absolute;left:12px;right:12px;bottom:46px;text-align:center;color:#fff;font:800 15px/1.2 var(--display);text-shadow:0 2px 0 #000}
+.screen .cap span{background:var(--ink);padding:2px 7px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.screen .bar{position:absolute;left:12px;right:12px;bottom:18px;height:5px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}
+.screen .bar::after{content:"";position:absolute;inset:0;width:100%;background:#fff;transform-origin:left;animation:prog 8s linear infinite}
+@keyframes prog{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+.chip{position:absolute;z-index:3;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:10px 13px;box-shadow:var(--hard-sm);font:600 12.5px/1.35 var(--body);max-width:210px;animation:bob 5s ease-in-out infinite}
+.chip small{display:block;font:700 10px/1 var(--mono);letter-spacing:.1em;color:var(--red);text-transform:uppercase;margin-bottom:5px}
+.chip.c1{left:0;top:40px;animation-delay:-1s}
+.chip.c2{right:0;top:190px;animation-delay:-3s;background:var(--sun)}
+.chip.c3{left:0;top:330px;max-width:150px;animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.clap{position:absolute;right:6px;top:0;width:96px;z-index:3;transform:rotate(10deg);animation:bob 6s ease-in-out infinite}
+.timeline{position:relative;width:100%;z-index:1;background:var(--ink);border-radius:14px;padding:10px 12px;border:2px solid var(--ink);box-shadow:var(--hard-sm);overflow:hidden}
+.timeline .tl-h{display:flex;justify-content:space-between;font:700 10px/1 var(--mono);color:#9aa3b2;letter-spacing:.1em;margin-bottom:8px}
+.track{display:flex;gap:4px;height:14px;margin-bottom:5px}
+.track i{border-radius:4px;display:block;background:#444}
+.t-v i:nth-child(1){flex:3;background:var(--red)}.t-v i:nth-child(2){flex:2;background:#ff6a70}.t-v i:nth-child(3){flex:3;background:var(--red)}.t-v i:nth-child(4){flex:2;background:#b3121a}
+.t-a i{background:#2b2b2b}.t-a i:nth-child(1){flex:5;background:var(--sun)}.t-a i:nth-child(2){flex:5;background:#e8c23c}
+.t-s i:nth-child(1){flex:2;background:#5b6577}.t-s i:nth-child(2){flex:4;background:#7c879b}.t-s i:nth-child(3){flex:4;background:#5b6577}
+.timeline::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:#fff;left:12px;animation:scrub 8s linear infinite}
+@keyframes scrub{from{left:12px}to{left:calc(100% - 14px)}}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.ticker .lane{display:inline-flex;gap:0;animation:slide 38s linear infinite;padding-block:14px}
+.ticker:hover .lane{animation-play-state:paused}
+.ticker span{font:700 15px/1 var(--mono);letter-spacing:.08em;padding-inline:22px;text-transform:uppercase;display:inline-flex;align-items:center;gap:22px}
+.ticker span::after{content:"✦";color:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ticker-note{background:var(--ink);color:#8d96a6;font:500 11.5px/1.4 var(--mono);text-align:center;padding:0 16px 12px}
+
+/* prizes */
+.prizes{background:var(--ink);color:#fff}
+.prizes .lead{color:#b4bccb}
+.prize-top{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.total{font:800 clamp(3rem,9vw,6.4rem)/1 var(--display);letter-spacing:-.03em;margin-top:14px;color:var(--sun)}
+.total small{display:block;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.trophy{width:min(210px,40vw)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.pcard{background:#1b1b1b;border:2px solid #fff;border-radius:var(--r);padding:22px;box-shadow:5px 5px 0 var(--red);min-width:0}
+.pcard.win{background:var(--red);box-shadow:5px 5px 0 var(--sun)}
+.pcard .medal{font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#b4bccb}
+.pcard.win .medal{color:#fff}
+.pcard .amt{font:800 clamp(1.7rem,3vw,2.3rem)/1 var(--display);margin-top:14px}
+.pcard p{font-size:14px;color:#b4bccb;margin-top:10px}
+.pcard.win p{color:#ffe3e4}
+.intern{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:22px;background:var(--sun);color:var(--ink);border:2px solid #fff;border-radius:var(--r);padding:22px 26px}
+.intern h3{font-size:1.5rem;font-weight:800}
+.intern p{font-size:15px;margin-top:6px;max-width:60ch}
+.fine{font:500 12px/1.5 var(--mono);color:#8d96a6;margin-top:22px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.about-grid>*{min-width:0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.fact{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px;box-shadow:var(--hard-sm)}
+.fact b{display:block;font:800 1.5rem/1 var(--display);color:var(--red)}
+.fact span{font-size:13px;color:var(--slate);display:block;margin-top:6px;line-height:1.35}
+.flow{background:var(--paper);border:2px solid var(--ink);border-radius:24px;padding:26px;box-shadow:var(--hard);display:grid;gap:0}
+.flow-step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;position:relative;padding-bottom:20px}
+.flow-step:last-child{padding-bottom:0}
+.flow-step::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:repeating-linear-gradient(var(--ink) 0 4px,transparent 4px 8px)}
+.flow-step:last-child::before{display:none}
+.flow-step .ico{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--blush);font:800 15px/1 var(--display)}
+.flow-step:nth-child(2) .ico{background:var(--sun)}
+.flow-step:nth-child(3) .ico{background:var(--red);color:#fff}
+.flow-step h4{font-size:1.1rem;font-weight:800}
+.flow-step p{font-size:14px;color:var(--slate);margin-top:3px}
+
+/* who */
+.who{background:var(--paper);border-block:2px solid var(--ink)}
+.who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.who-card{background:var(--bg);border:2px solid var(--ink);border-radius:var(--r);padding:22px;box-shadow:var(--hard);min-width:0;transition:transform .15s}
+.who-card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.who-card svg{width:54px;height:54px;margin-bottom:16px}
+.who-card h3{font-size:1.25rem;font-weight:800}
+.who-card p{font-size:14.5px;color:var(--slate);margin-top:8px}
+.who-note{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--blush);border:2px dashed var(--red);border-radius:var(--r);padding:20px 24px}
+.who-note b{font:800 1.25rem/1.2 var(--display)}
+.who-note span{color:var(--slate);font-size:15px}
+
+/* problem statements */
+.ps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.ps{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:var(--hard);display:flex;flex-direction:column;min-width:0;position:relative;transition:transform .15s,box-shadow .15s}
+.ps:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.ps .img{aspect-ratio:400/220;border-bottom:2px solid var(--ink);position:relative}
+.ps .img svg{display:block;width:100%;height:100%}
+.ps .id{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font:700 12px/1 var(--mono);padding:6px 9px;border-radius:8px;letter-spacing:.06em}
+.ps .cat{position:absolute;right:12px;top:12px;background:var(--paper);border:2px solid var(--ink);font:700 11px/1 var(--mono);padding:5px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em}
+.ps .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ps h3{font-size:1.35rem;font-weight:800}
+.ps p{font-size:14.5px;color:var(--slate);flex:1}
+.ps .btn{margin-top:8px;width:100%}
+.ps.sel{border-color:var(--red);box-shadow:6px 6px 0 var(--red)}
+.ps.sel .btn{background:var(--red);color:#fff}
+.ps .tick{display:none;position:absolute;right:-10px;top:-10px;z-index:2}
+.ps.sel .tick{display:block}
+.ps-bar{margin-top:26px;font:600 14px/1.4 var(--body);color:var(--slate)}
+.ps-bar b{color:var(--ink)}
+
+/* stages */
+.stages{background:var(--blush);border-block:2px solid var(--ink)}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;align-items:stretch}
+.st{background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:var(--hard);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.st header{padding:22px;border-bottom:2px solid var(--ink)}
+.st:nth-child(1) header{background:var(--sun)}
+.st:nth-child(2) header{background:var(--red);color:#fff}
+.st:nth-child(3) header{background:var(--ink);color:#fff}
+.st header .n{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.st header h3{font-size:1.65rem;font-weight:800;margin-top:10px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.steps span{background:rgba(255,255,255,.92);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 10px 4px 5px;font:600 12.5px/1 var(--body);display:inline-flex;align-items:center;gap:6px}
+.steps span b{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 11px/1 var(--mono)}
+.st .sb{padding:22px;display:flex;flex-direction:column;gap:18px;flex:1}
+.st h4{font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.st ul{margin:0;padding-left:18px;font-size:14.5px;color:#2a2f3a}
+.st li{margin-bottom:5px}
+.docs{display:flex;flex-wrap:wrap;gap:6px}
+.docs span{background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;padding:5px 9px;font:600 12.5px/1.2 var(--body)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{background:var(--ink);color:#fff;border-radius:999px;padding:5px 10px;font:600 11.5px/1 var(--mono)}
+.out{margin-top:auto;background:var(--bg);border:2px dashed var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600}
+.out small{display:block;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:5px}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.req div{background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:8px 10px;font:700 12.5px/1.2 var(--mono)}
+.req small{display:block;color:var(--slate);font-weight:500;font-size:10.5px;margin-bottom:3px;letter-spacing:.08em;text-transform:uppercase}
+.tool-note{margin-top:22px;font-size:13px;color:var(--slate)}
+
+/* form */
+.formsec{background:var(--bg)}
+.form-shell{margin-top:36px;max-width:860px;margin-inline:auto;background:var(--paper);border:2px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink);background:var(--bg)}
+.seg button{font:800 16px/1.2 var(--display);padding:20px 14px;border:0;background:transparent;cursor:pointer;color:var(--slate);border-right:2px solid var(--ink);transition:.15s}
+.seg button:last-child{border-right:0}
+.seg button[aria-selected="true"]{background:var(--red);color:#fff}
+.seg button:not([aria-selected="true"]):hover{background:var(--blush);color:var(--ink)}
+.panel{padding:clamp(20px,4vw,38px)}
+.demo{display:flex;gap:10px;align-items:flex-start;background:var(--sun);border:2px solid var(--ink);border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:600;margin-bottom:24px}
+.demo b{font:700 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 7px;border-radius:6px;flex:none;margin-top:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2>*{min-width:0}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.field.full{grid-column:1/-1}
+.field>label,.field>.lbl{font:700 14px/1.2 var(--body)}
+.field .opt{font-weight:500;color:var(--slate)}
+.field .star{color:var(--red)}
+.field .help{font-size:12.5px;color:var(--slate)}
+input[type=text],input[type=email],input[type=tel],input[type=url],select{width:100%;font:500 15px/1.3 var(--body);padding:13px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);min-height:48px}
+input[readonly]{background:var(--bg);color:var(--slate)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px}
+.field.bad input,.field.bad select{border-color:var(--red);background:var(--blush)}
+.err{color:var(--red);font-size:13px;font-weight:600;min-height:0}
+.err:empty{display:none}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.toggle label{position:relative;text-align:center;padding:13px;font-weight:700;cursor:pointer;background:var(--paper);min-height:48px}
+.toggle label+label{border-left:2px solid var(--ink)}
+.toggle input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.toggle label:has(input:checked){background:var(--ink);color:#fff}
+.toggle label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:-5px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.check input{width:22px;height:22px;accent-color:var(--red);margin-top:1px;flex:none}
+.submit-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
+.submit-row .btn{min-width:240px}
+.status{font-size:14px;font-weight:600}
+.done{text-align:center;padding:8px 0}
+.done .big{font:800 clamp(1.6rem,4vw,2.4rem)/1.1 var(--display)}
+.idbox{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;border:2px dashed var(--ink);border-radius:14px;padding:14px 18px;background:var(--bg)}
+.idbox code{font:700 clamp(1.1rem,3vw,1.6rem)/1 var(--mono);letter-spacing:.06em}
+.next{text-align:left;max-width:560px;margin:26px auto 0;background:var(--blush);border:2px solid var(--ink);border-radius:14px;padding:18px 22px}
+.next h4{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+.next ol{margin:0;padding-left:20px;font-size:14.5px}
+.next li{margin-bottom:4px}
+.stagehint{background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin-bottom:18px;font-size:14px}
+.stagehint b.dur{font:700 13px/1 var(--mono);background:var(--red);color:#fff;border-radius:8px;padding:4px 8px;display:inline-block;margin-top:6px}
+.up{border:2px solid var(--ink);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--paper)}
+.up.bad{border-color:var(--red);background:var(--blush)}
+.up-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.up-h b{font-size:14.5px}
+.up-h span{font:500 12px/1.3 var(--mono);color:var(--slate)}
+.up-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.up input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.up:has(input[type=file]:focus-visible) .pick{outline:3px solid var(--red);outline-offset:3px}
+.file{display:none;margin-top:12px;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.file.on{display:block}
+.file-top{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.fname{font:600 13.5px/1.3 var(--body);word-break:break-all;min-width:0}
+.fname small{color:var(--slate);font-weight:500}
+.file-acts{display:flex;gap:6px}
+.file-acts button{font:700 12px/1 var(--body);border:2px solid var(--ink);background:var(--paper);border-radius:8px;padding:7px 10px;cursor:pointer}
+.file-acts button:hover{background:var(--blush)}
+.prog{height:8px;background:#e3e6ec;border-radius:9px;margin-top:9px;overflow:hidden;border:1.5px solid var(--ink)}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .12s}
+.file.ok .prog i{background:#1F9D55}
+.ok-tag{font:700 11px/1 var(--mono);color:#14753f;letter-spacing:.06em;text-transform:uppercase}
+.or{font:700 12px/1 var(--mono);color:var(--slate);text-transform:uppercase;letter-spacing:.08em}
+.up .linkin{margin-top:12px}
+
+/* certificate */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cert-grid>*{min-width:0}
+.cert-art{background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:var(--hard);padding:14px;transform:rotate(-2deg)}
+.cert-art svg{display:block;width:100%;height:auto}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.ticks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:8px;background:var(--red);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.disc{margin-top:22px;font-size:13.5px;color:var(--slate);border-left:4px solid var(--red);padding-left:14px}
+
+/* faq */
+.faq{background:var(--paper);border-block:2px solid var(--ink)}
+.faq-list{max-width:820px;margin:36px auto 0;display:grid;gap:12px}
+details{background:var(--bg);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--hard-sm)}
+details[open]{background:var(--paper);box-shadow:var(--hard)}
+summary{list-style:none;cursor:pointer;font:700 1.08rem/1.35 var(--display);padding:18px 22px;display:flex;justify-content:space-between;gap:14px;align-items:center;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;border:2px solid var(--ink);font:700 20px/1 var(--body);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:#3a404c;max-width:62ch}
+
+/* taglines + samples */
+.tagwrap{margin-top:52px;text-align:center}
+.sec:has(.tagwrap){padding-bottom:68px}
+.tagline{margin:0;display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:12px 20px;font:800 clamp(1.05rem,2.4vw,1.55rem)/1.2 var(--display);letter-spacing:-.01em;transform:rotate(-1.2deg);box-shadow:var(--hard-sm)}
+.tagline.alt{background:var(--red);color:#fff;transform:rotate(1deg)}
+.samples{margin-top:56px;max-width:860px;margin-inline:auto}
+.samples h3{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800}
+.samples .sp{color:var(--slate);margin-top:10px;max-width:62ch}
+.sgroup{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+.sgroup button{font:700 14px/1 var(--body);padding:12px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);cursor:pointer;box-shadow:var(--hard-sm)}
+.sgroup button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.sample-list{display:grid;gap:12px}
+.sample-list details{background:var(--paper)}
+.sample-list pre{margin:0 22px;padding:16px;background:var(--bg);border:2px solid var(--ink);border-radius:12px;font:500 12.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;color:#222}
+.sample-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px 20px}
+.sample-tools span{font-size:13px;color:var(--slate)}
+.hintlink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;cursor:pointer}
+
+/* final cta */
+.final{background:var(--red);color:#fff;position:relative;overflow:hidden;border-block:2px solid var(--ink)}
+.final::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 26px,rgba(0,0,0,.08) 26px 52px)}
+.final .wrap{position:relative;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.final h2{font-size:clamp(2.2rem,5.4vw,4.2rem);font-weight:800}
+.final p{margin-top:16px;font-size:1.1rem;max-width:46ch}
+.final .btn{background:var(--ink);color:#fff;border-color:#fff;box-shadow:5px 5px 0 var(--sun);justify-self:start;font-size:17px;padding:20px 28px}
+.final .btn:hover{box-shadow:8px 8px 0 var(--sun)}
+
+/* footer */
+footer{background:var(--ink);color:#c5ccd8;padding-block:56px 36px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.f-grid>*{min-width:0}
+footer .logo{color:#fff}
+footer p{font-size:14px;margin-top:14px;max-width:44ch}
+footer h4{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.copy{margin-top:40px;padding-top:22px;border-top:1px solid #2c313b;font-size:12.5px;color:#8d96a6;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.ph{background:#2a2a2a;border-radius:4px;padding:1px 6px;font-family:var(--mono);font-size:12px}
+
+@media (max-width:1080px){
+  nav.links{display:none}.burger{display:grid}
+  .pgrid{grid-template-columns:1fr 1fr}.who-grid{grid-template-columns:1fr 1fr}
+  .ps-grid{grid-template-columns:1fr 1fr}.st-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .sec{padding-block:64px}
+  .hero .wrap,.about-grid,.cert-grid,.final .wrap,.f-grid{grid-template-columns:1fr}
+  .stage{margin-top:10px}
+  .prize-top{grid-template-columns:1fr}.trophy{order:-1}
+}
+@media (max-width:620px){
+  .pgrid,.who-grid,.ps-grid,.grid2,.facts{grid-template-columns:1fr}
+  .chip{max-width:170px;font-size:11.5px}
+  .chip.c2{top:210px}
+  .chip.c3{top:340px;max-width:130px}
+  .seg button{font-size:14px;padding:16px 8px}
+  .submit-row .btn{width:100%}
+  .req{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" data-go="home" aria-label="THE AI SCHOOL home"><i>TAS</i>THE AI SCHOOL</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#who" data-go="who">Who Is This For?</a>
+      <a href="#problems" data-go="problems">Problem Statements</a>
+      <a href="#stages" data-go="stages">3 Stages</a>
+      <a href="#prizes" data-go="prizes">Prizes</a>
+      <a href="#faq" data-go="faq">FAQ</a>
+      <a class="btn red sm" href="#join" data-form="register">Register / Submit</a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+  </div>
+  <div class="menu" id="menu">
+    <div class="wrap">
+      <a href="#home" data-go="home">Home</a>
+      <a href="#about" data-go="about">About</a>
+      <a href="#who" data-go="who">Who Is This For?</a>
+      <a href="#problems" data-go="problems">Problem Statements</a>
+      <a href="#stages" data-go="stages">3 Stages</a>
+      <a href="#prizes" data-go="prizes">Prizes</a>
+      <a href="#faq" data-go="faq">FAQ</a>
+      <a class="btn red" href="#join" data-form="register">Register / Submit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="pill"><span class="rec"></span>Online · Season 01</span>
+      <h1><span class="k">AI Video Creation Hackathon 2026</span>Don't just scroll videos. <mark>Make one.</mark></h1>
+      <p class="sub">Pick a challenge, prompt your story into 60 seconds of cinema, and get seen by the team that picks interns.</p>
+      <p class="desc">No studio, no crew, no expensive gear. Turn an idea into a script, key frames, AI video, sound and a final cut across three simple stages, from your laptop or phone.</p>
+      <div class="cta-row">
+        <a class="btn red" href="#join" data-form="register">Register Now →</a>
+        <a class="btn" href="#problems" data-go="problems">Explore Problem Statements</a>
+      </div>
+      <ul class="badges" aria-label="Highlights">
+        <li>100% Online</li>
+        <li>3 Creative Stages</li>
+        <li>7 Creative Steps</li>
+        <li>40–60 Second Final Video</li>
+        <li class="hot">New edition every month</li>
+        <li class="hot">Internship opportunities</li>
+        <li>Participation Certificates</li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <svg class="clap" viewBox="0 0 120 110"><rect x="6" y="38" width="108" height="66" rx="8" fill="#111"/><g><path d="M6 22 L112 4 L117 30 L11 48Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M22 20 L36 17 L28 44 L14 46Z M52 14 L66 11 L58 38 L44 40Z M82 9 L96 6 L88 33 L74 35Z" fill="#111"/></g><rect x="6" y="38" width="108" height="66" rx="8" fill="#111" stroke="#111" stroke-width="4"/><g fill="#fff" font-family="monospace" font-weight="700" font-size="10"><text x="16" y="62">SCENE 07</text><text x="16" y="80">TAKE 03</text></g><rect x="16" y="88" width="40" height="5" rx="2" fill="#E31B23"/></svg>
+
+      <div class="phone">
+        <div class="screen">
+          <svg viewBox="0 0 220 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b12"/><stop offset=".55" stop-color="#E31B23"/><stop offset="1" stop-color="#FF9A4D"/></linearGradient></defs><rect width="220" height="400" fill="url(#hs)"/><circle cx="110" cy="230" r="58" fill="#FFD84D"/><g fill="#111"><rect x="0" y="270" width="30" height="130"/><rect x="26" y="240" width="24" height="160"/><rect x="48" y="285" width="34" height="115"/><rect x="80" y="250" width="22" height="150"/><rect x="100" y="290" width="30" height="110"/><rect x="128" y="230" width="26" height="170"/><rect x="152" y="275" width="30" height="125"/><rect x="180" y="255" width="40" height="145"/></g><g fill="#FFD84D" opacity=".9"><rect x="33" y="255" width="4" height="5"/><rect x="39" y="270" width="4" height="5"/><rect x="134" y="245" width="4" height="5"/><rect x="140" y="262" width="4" height="5"/><rect x="188" y="272" width="4" height="5"/></g></svg>
+          <div class="hud"><b><span class="rec"></span>REC</b><span>00:42 / 00:60</span></div>
+          <div class="cap"><span>Mumbai, 2099. Still no traffic.</span></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+
+      <div class="chip c1"><small>Prompt</small>neon Mumbai at dawn, 35mm, slow dolly in</div>
+      <div class="chip c2"><small>Tools</small>Veo · Runway · Kling · Luma · ElevenLabs</div>
+      <div class="chip c3"><small>Reward</small>Top creators get internship shots</div>
+
+      <div class="timeline">
+        <div class="tl-h"><span>TIMELINE</span><span>1080 × 1920 · 24 FPS</span></div>
+        <div class="track t-v"><i></i><i></i><i></i><i></i></div>
+        <div class="track t-a"><i></i><i></i></div>
+        <div class="track t-s"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Examples of AI video tools">
+  <div class="lane" id="lane"></div>
+</div>
+<p class="ticker-note">Tool names are examples. Use any permitted AI tool. Not affiliated with or endorsed by these brands.</p>
+
+<!-- PRIZES -->
+<section class="sec prizes" id="prizes">
+  <div class="wrap">
+    <div class="prize-top">
+      <div>
+        <span class="eyebrow">Prize pool</span>
+        <h2 class="h2">Make something good. Get paid for it.</h2>
+        <div class="total" id="total"><small>Proposed total prize pool</small><span id="totalAmt"></span></div>
+        <p class="lead">Cash rewards for the best videos, plus a shot at internship opportunities with every seasonal edition.</p>
+      </div>
+      <svg class="trophy" viewBox="0 0 200 240" role="img" aria-label="Golden trophy"><path d="M48 30h104v50c0 30-22 52-52 52S48 110 48 80Z" fill="#FFD84D" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M48 44H20c0 40 12 58 36 62M152 44h28c0 40-12 58-36 62" fill="none" stroke="#FFD84D" stroke-width="9" stroke-linecap="round"/><path d="M92 132h16v40H92Z" fill="#FFD84D" stroke="#fff" stroke-width="5"/><path d="M62 172h76l8 22H54Z" fill="#E31B23" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="44" y="194" width="112" height="26" rx="6" fill="#FFD84D" stroke="#fff" stroke-width="5"/><path d="M100 46l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3Z" fill="#E31B23"/><path d="M68 46v36" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="intern">
+      <div>
+        <h3>Internship shortlist, every season</h3>
+        <p>Standout creators from each monthly edition are considered for internship opportunities. Details and eligibility are published with each edition.</p>
+      </div>
+      <a class="btn ink" href="#join" data-form="register">REGISTER NOW</a>
+    </div>
+    <p class="fine">Prize values are proposed and will be confirmed by the organiser. Internship opportunities are subject to organiser and partner decisions.</p>
+  </div>
+<div class="wrap tagwrap"><p class="tagline alt">Your prompt is worth more than you think.</p></div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About the hackathon</span>
+      <h2 class="h2">Your ideas deserve to be seen.</h2>
+      <p class="lead">The AI Video Creation Hackathon by THE AI SCHOOL is an online creative challenge where you bring your imagination to life through AI video creation.</p>
+      <p class="lead" style="margin-top:12px">You move through three stages: idea and screenplay, AI visuals, then a fully edited video. The goal is simple. Build creativity, storytelling and real AI skills you can show in a portfolio.</p>
+      <div class="facts">
+        <div class="fact"><b>Monthly</b><span>A fresh edition runs online every month</span></div>
+        <div class="fact"><b>3 stages</b><span>One simple flow from idea to final cut</span></div>
+        <div class="fact"><b>Certified</b><span>Digital certificates for eligible participants</span></div>
+      </div>
+    </div>
+    <div class="flow" aria-label="Video-making process from idea to final video">
+      <div class="flow-step"><div class="ico">1</div><div><h4>Idea → Screenplay</h4><p>Choose a challenge. Write the script and break it into scenes.</p></div></div>
+      <div class="flow-step"><div class="ico">2</div><div><h4>Frames → Motion</h4><p>Design key frames, then generate AI video clips scene by scene.</p></div></div>
+      <div class="flow-step"><div class="ico">3</div><div><h4>Sound → Screen</h4><p>Add voice, music and effects. Edit, colour grade and export.</p></div></div>
+    </div>
+  </div>
+<div class="wrap tagwrap"><p class="tagline">Idea in. Story out.</p></div>
+</section>
+
+<!-- WHO -->
+<section class="sec who" id="who">
+  <div class="wrap">
+    <span class="eyebrow">Who is this for?</span>
+    <h2 class="h2">You don't need a studio. You need an idea.</h2>
+    <div class="who-grid">
+      <article class="who-card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="3" width="48" height="48" rx="14" fill="#FFD84D" stroke="#111" stroke-width="3"/><path d="M27 15 9 24l18 9 18-9Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M17 29v8c3 4 17 4 20 0v-8" fill="none" stroke="#111" stroke-width="3"/></svg>
+        <h3>Students</h3><p>For school or college students into storytelling, creativity, AI and video.</p>
+      </article>
+      <article class="who-card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="3" width="48" height="48" rx="14" fill="#E31B23" stroke="#111" stroke-width="3"/><rect x="15" y="9" width="24" height="36" rx="5" fill="#fff" stroke="#111" stroke-width="3"/><path d="M24 22v10l9-5Z" fill="#111"/></svg>
+        <h3>Content Creators</h3><p>For social video creators, YouTubers, content makers and aspiring digital storytellers.</p>
+      </article>
+      <article class="who-card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="3" width="48" height="48" rx="14" fill="#fff" stroke="#111" stroke-width="3"/><rect x="14" y="14" width="26" height="26" rx="6" fill="#111"/><path d="M22 22h10v10H22Z" fill="#E31B23"/><path d="M20 9v5M27 9v5M34 9v5M20 40v5M27 40v5M34 40v5M9 20h5M9 27h5M9 34h5M40 20h5M40 27h5M40 34h5" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>AI Enthusiasts</h3><p>For people who love experimenting with generative AI, image tools and AI video.</p>
+      </article>
+      <article class="who-card">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="3" width="48" height="48" rx="14" fill="#FFF1F2" stroke="#111" stroke-width="3"/><path d="M12 40 36 16l6 6-24 24-8 2Z" fill="#FFD84D" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M33 19l6 6" stroke="#111" stroke-width="3"/></svg>
+        <h3>Creative Professionals</h3><p>For designers, marketers, media pros and aspiring directors exploring AI production.</p>
+      </article>
+    </div>
+    <div class="who-note">
+      <b>Bring the idea. Let AI do the heavy lifting.</b>
+      <span>Use AI tools for writing, visuals, video, voice and sound. Your creativity decides how good it looks.</span>
+    </div>
+  </div>
+<div class="wrap tagwrap"><p class="tagline alt">If you can imagine it, you can direct it.</p></div>
+</section>
+
+<!-- PROBLEM STATEMENTS -->
+<section class="sec" id="problems">
+  <div class="wrap">
+    <span class="eyebrow">Problem statements</span>
+    <h2 class="h2">Pick your challenge. Create your story.</h2>
+    <p class="lead">Choose one. You can change it any time before you finish registering.</p>
+    <div class="ps-grid" id="psGrid"></div>
+    <p class="ps-bar" id="psBar" aria-live="polite">No challenge selected yet.</p>
+  </div>
+<div class="wrap tagwrap"><p class="tagline">Six worlds. One of them is yours.</p></div>
+</section>
+
+<!-- STAGES -->
+<section class="sec stages" id="stages">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 class="h2">From idea to AI video in 3 stages.</h2>
+    <p class="lead">Register, pick a problem statement, then submit your work for each stage through the same form below.</p>
+    <div class="st-grid">
+      <article class="st">
+        <header>
+          <div class="n">Stage 1</div>
+          <h3>Concept to Screenplay</h3>
+          <div class="steps"><span><b>1</b>Idea</span><span><b>2</b>Script</span><span><b>3</b>Screenplay</span></div>
+        </header>
+        <div class="sb">
+          <div><h4>What you do</h4><ul>
+            <li>Select one problem statement.</li>
+            <li>Develop a unique idea with a core message and audience.</li>
+            <li>Write a 40–60 second script and split it into scenes.</li>
+            <li>Write a screenplay: scene, visuals, action, camera angle, dialogue or narration.</li>
+            <li>Organise your work into the required documents.</li></ul></div>
+          <div><h4>Submit</h4><div class="docs"><span>Stage 1 Document (Idea, Script & Screenplay)</span></div><p class="tool-note" style="margin-top:8px">Accepted formats: PDF or DOCX</p></div>
+          <div><h4>Tools to try</h4><div class="tools"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Notion</span></div></div>
+          <div class="out"><small>Stage output</small>A complete creative foundation, ready for AI visual production.</div>
+        </div>
+      </article>
+      <article class="st">
+        <header>
+          <div class="n">Stage 2</div>
+          <h3>Frames to Motion</h3>
+          <div class="steps"><span><b>4</b>Key Frames</span><span><b>5</b>AI Video Generation</span></div>
+        </header>
+        <div class="sb">
+          <div><h4>What you do</h4><ul>
+            <li>Use the concept from Stage 1.</li>
+            <li>Create reference images and key frames for important scenes.</li>
+            <li>Keep characters, environments and styling consistent.</li>
+            <li>Generate AI video clips for the planned scenes.</li>
+            <li>Document prompts and tools. Organise clips scene by scene.</li></ul></div>
+          <div><h4>Submit</h4><div class="docs"><span>Key Frames Document or images</span><span>AI Video Generation Report</span><span>Video clips or media links</span><span>AI Tool and Prompt Documentation</span></div></div>
+          <div><h4>Tools to try</h4><div class="tools"><span>Midjourney</span><span>Veo</span><span>Runway</span><span>Kling</span><span>Luma</span><span>Pika</span><span>Hailuo</span></div></div>
+          <div class="out"><small>Stage output</small>AI-generated video scenes, ready for post-production.</div>
+        </div>
+      </article>
+      <article class="st">
+        <header>
+          <div class="n">Stage 3</div>
+          <h3>Sound to Screen</h3>
+          <div class="steps"><span><b>6</b>Voice &amp; Sound</span><span><b>7</b>Editing &amp; Colour</span></div>
+        </header>
+        <div class="sb">
+          <div><h4>What you do</h4><ul>
+            <li>Combine your AI scenes into one complete video.</li>
+            <li>Add voiceover or dialogue, background music and sound effects.</li>
+            <li>Edit transitions and pacing. Apply consistent colour grading.</li>
+            <li>Add titles, subtitles or closing credits.</li>
+            <li>Export in the required format.</li></ul></div>
+          <div class="req">
+            <div><small>Duration</small>40s – 60s</div>
+            <div><small>Format</small>MP4</div>
+            <div><small>Resolution</small>1080p</div>
+            <div><small>Aspect ratio</small>9:16</div>
+          </div>
+          <div><h4>Submit</h4><div class="docs"><span>Final Edited Video</span><span>Voice and Sound Details</span><span>Editing &amp; Colour Grading Report</span><span>AI Tools and Credits Declaration</span></div></div>
+          <div><h4>Tools to try</h4><div class="tools"><span>ElevenLabs</span><span>Suno</span><span>CapCut</span><span>DaVinci Resolve</span><span>Premiere Pro</span></div></div>
+          <div class="out"><small>Stage output</small>A fully completed AI-powered video.</div>
+        </div>
+      </article>
+    </div>
+    <p class="tool-note">Audio must be clear and synchronised. Final content must be original and follow the competition rules.</p>
+  </div>
+<div class="wrap tagwrap"><p class="tagline alt">Three stages. Zero excuses.</p></div>
+</section>
+
+<!-- FORM -->
+<section class="sec formsec" id="join">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="eyebrow">Register &amp; submit</span>
+      <h2 class="h2">Ready to create? Start here.</h2>
+      <p class="lead" style="margin-inline:auto">Register for the AI Video Creation Hackathon or submit your creative work, all from one place.</p>
+    </div>
+    <div class="form-shell">
+      <div class="seg" role="tablist" aria-label="Registration or submission">
+        <button role="tab" id="tab-register" aria-controls="panel-register" aria-selected="true" tabindex="0">Register / Interest</button>
+        <button role="tab" id="tab-submit" aria-controls="panel-submit" aria-selected="false" tabindex="-1">Submit Work</button>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+        <form id="regForm" novalidate>
+          <div class="grid2">
+            <div class="field" data-f="name"><label for="r-name">Full name <span class="star">*</span></label><input id="r-name" type="text" autocomplete="name" placeholder="Your name" aria-describedby="e-name"><div class="err" id="e-name" role="alert"></div></div>
+            <div class="field" data-f="email"><label for="r-email">Email address <span class="star">*</span></label><input id="r-email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="e-email"><div class="err" id="e-email" role="alert"></div></div>
+            <div class="field" data-f="phone"><label for="r-phone">Mobile number <span class="star">*</span></label><input id="r-phone" type="tel" autocomplete="tel" placeholder="98765 43210" aria-describedby="e-phone"><div class="err" id="e-phone" role="alert"></div></div>
+            <div class="field" data-f="cat"><label for="r-cat">Participant category <span class="star">*</span></label>
+              <select id="r-cat" aria-describedby="e-cat"><option value="">Select category</option><option>Student</option><option>Content Creator</option><option>AI Enthusiast</option><option>Working Professional</option><option>Other</option></select><div class="err" id="e-cat" role="alert"></div></div>
+            <div class="field full"><label for="r-org">Institution / Organisation <span class="opt">(optional)</span></label><input id="r-org" type="text" autocomplete="organization" placeholder="College, company or channel name"></div>
+            <div class="field"><span class="lbl" id="lbl-type">Participation type <span class="star">*</span></span>
+              <div class="toggle" role="radiogroup" aria-labelledby="lbl-type"><label><input type="radio" name="ptype" value="Individual" checked>Individual</label><label><input type="radio" name="ptype" value="Team">Team</label></div></div>
+            <div class="field" data-f="team" id="teamWrap" hidden><label for="r-team">Team name <span class="star">*</span></label><input id="r-team" type="text" placeholder="Your team name" aria-describedby="e-team"><div class="err" id="e-team" role="alert"></div></div>
+            <div class="field full" data-f="ps"><label for="r-ps">Selected problem statement <span class="star">*</span></label><select id="r-ps" aria-describedby="e-ps"></select><div class="help">Picked a card above? It shows here. You can change it before you register.</div><div class="err" id="e-ps" role="alert"></div></div>
+          </div>
+          <div class="field" data-f="terms" style="margin-top:6px"><label class="check" for="r-terms"><input id="r-terms" type="checkbox" aria-describedby="e-terms"><span>I agree to the <a href="#join" class="ph-link" data-noop>Terms &amp; Conditions</a> and consent to THE AI SCHOOL using my details to run the hackathon. <span class="star">*</span></span></label><div class="err" id="e-terms" role="alert"></div></div>
+          <div class="submit-row"><button class="btn red" type="submit" id="regBtn">Register for Hackathon</button><span class="status" id="regStatus" role="status"></span></div>
+        </form>
+        <div class="done" id="regDone" hidden>
+          <div class="demo" style="text-align:left"><b>Demo</b><span>Sample confirmation only. Nothing was saved to a server.</span></div>
+          <div class="big">You're in, <span class="red" id="doneName"></span>.</div>
+          <p style="color:var(--slate);margin-top:10px">Keep your registration ID. You need it for every submission.</p>
+          <div class="idbox"><code id="doneId"></code><button class="btn sm" type="button" id="copyId">Copy ID</button></div>
+          <div class="next"><h4>Next: Stage 1</h4><ol>
+            <li>Write your Idea, Script and Screenplay documents (PDF or DOCX). <button type="button" class="hintlink" data-sample="1">See sample formats</button></li>
+            <li>Open the <b>Submit Work</b> tab and enter your ID and email.</li>
+            <li>Choose Stage 1 and upload your document.</li></ol></div>
+          <div class="submit-row" style="justify-content:center;margin-top:24px"><button class="btn red" type="button" id="goSubmit">Go to Submit Work →</button></div>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="panel" id="panel-submit" role="tabpanel" aria-labelledby="tab-submit" hidden>
+        <div class="demo"><b>Demo</b><span>Uploads here are simulated in your browser and are not stored. A real deployment must verify the registration ID and participant ownership on the server (for example with an emailed one-time code) before accepting files.</span></div>
+        <form id="subForm" novalidate>
+          <div class="grid2">
+            <div class="field" data-f="sid"><label for="s-id">Registration ID <span class="star">*</span></label><input id="s-id" type="text" autocomplete="off" placeholder="DEMO-TAS-XXXXXX" aria-describedby="e-sid"><div class="err" id="e-sid" role="alert"></div></div>
+            <div class="field" data-f="semail"><label for="s-email">Registered email address <span class="star">*</span></label><input id="s-email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="e-semail"><div class="err" id="e-semail" role="alert"></div></div>
+            <div class="field full"><label for="s-ps">Problem statement</label><input id="s-ps" type="text" readonly value="Shown after your registration is verified"></div>
+            <div class="field full" data-f="stage"><label for="s-stage">Select stage <span class="star">*</span></label>
+              <select id="s-stage" aria-describedby="e-stage"><option value="">Choose a stage</option><option value="1">Stage 1: Concept to Screenplay</option><option value="2">Stage 2: Frames to Motion</option><option value="3">Stage 3: Sound to Screen</option></select><div class="err" id="e-stage" role="alert"></div></div>
+          </div>
+          <div id="uploads" aria-live="polite"></div>
+          <div class="submit-row"><button class="btn red" type="submit" id="subBtn">Submit My Work</button><span class="status" id="subStatus" role="status"></span></div>
+        </form>
+        <div class="done" id="subDone" hidden>
+          <div class="demo" style="text-align:left"><b>Demo</b><span>Sample confirmation only. Your files were not uploaded.</span></div>
+          <div class="big">Submission received.</div>
+          <p style="color:var(--slate);margin-top:10px" id="subDoneText"></p>
+          <div class="idbox"><code id="subRef"></code><button class="btn sm" type="button" id="copyRef">Copy reference</button></div>
+          <div class="submit-row" style="justify-content:center;margin-top:24px"><button class="btn" type="button" id="another">Submit another stage</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="samples" id="samples">
+      <span class="eyebrow">Sample formats</span>
+      <h3>Not sure how to structure it? Copy a starter.</h3>
+      <p class="sp">Every example below is filled in for one problem statement, <b>PS01 Sustainable Tomorrow</b>, so you can see what good looks like. Copy a template, paste it into Word or Google Docs, replace it with your own idea, then export as PDF or DOCX.</p>
+      <div class="sgroup" role="group" aria-label="Choose a stage">
+        <button type="button" data-sstage="1" aria-pressed="true">Stage 1 · Concept to Screenplay</button>
+        <button type="button" data-sstage="2" aria-pressed="false">Stage 2 · Frames to Motion</button>
+        <button type="button" data-sstage="3" aria-pressed="false">Stage 3 · Sound to Screen</button>
+      </div>
+      <div class="sample-list" id="sampleList"></div>
+    </div>
+  </div>
+<div class="wrap tagwrap"><p class="tagline">Two minutes to register. One idea to stand out.</p></div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="sec" id="certificates">
+  <div class="wrap cert-grid">
+    <div class="cert-art">
+      <svg viewBox="0 0 480 340" role="img" aria-label="Sample participation certificate">
+        <rect width="480" height="340" rx="10" fill="#fff"/><rect x="14" y="14" width="452" height="312" rx="6" fill="none" stroke="#111" stroke-width="3"/><rect x="24" y="24" width="432" height="292" rx="3" fill="none" stroke="#E31B23" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <rect x="40" y="42" width="30" height="30" rx="8" fill="#E31B23" stroke="#111" stroke-width="2.5"/><text x="55" y="62" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="10" fill="#fff">TAS</text>
+        <text x="80" y="62" font-family="Arial Black,sans-serif" font-size="13" fill="#111">THE AI SCHOOL</text>
+        <text x="240" y="118" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="26" fill="#111">CERTIFICATE</text>
+        <text x="240" y="140" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3" fill="#E31B23">OF PARTICIPATION</text>
+        <text x="240" y="176" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748B">This certifies that</text>
+        <text x="240" y="208" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#111">Your Name Here</text>
+        <line x1="130" y1="218" x2="350" y2="218" stroke="#111" stroke-width="1.5"/>
+        <text x="240" y="242" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#64748B">completed the AI Video Creation Hackathon 2026</text>
+        <circle cx="400" cy="262" r="26" fill="#FFD84D" stroke="#111" stroke-width="2.5"/><path d="M400 248l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#E31B23"/>
+        <line x1="60" y1="282" x2="160" y2="282" stroke="#111"/><text x="110" y="298" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#64748B">DIRECTOR, THE AI SCHOOL</text>
+        <text x="240" y="40" text-anchor="middle" font-family="monospace" font-size="9" fill="#E31B23" opacity=".0">.</text>
+        <g transform="rotate(-14 110 160)"><rect x="52" y="146" width="116" height="26" rx="5" fill="none" stroke="#E31B23" stroke-width="2.5"/><text x="110" y="165" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" letter-spacing="3" fill="#E31B23">SAMPLE</text></g>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Certificates</span>
+      <h2 class="h2">Create something amazing. Get recognised.</h2>
+      <p class="lead">Eligible participants receive a digital participation certificate from THE AI SCHOOL, a proof of work you can add to LinkedIn and your portfolio.</p>
+      <ul class="ticks">
+        <li>Complete the required submissions for the edition you joined.</li>
+        <li>Follow the content and originality rules in the published event terms.</li>
+        <li>Receive your digital certificate by email once eligibility is verified.</li>
+      </ul>
+      <p class="disc">Certificate eligibility is subject to successful submission and the organiser's rules. It is confirmed only after verification.</p>
+    </div>
+  </div>
+<div class="wrap tagwrap"><p class="tagline alt">Proof of work beats a bullet point on your CV.</p></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow">FAQ</span><h2 class="h2">Quick answers.</h2></div>
+    <div class="faq-list">
+      <details><summary>Who can participate in the hackathon?</summary><p>The hackathon is designed for students, creators, AI enthusiasts and creative professionals, subject to the published eligibility rules.</p></details>
+      <details><summary>Do I need previous AI video experience?</summary><p>No prior professional video production experience is required. Participants should be willing to explore AI tools, storytelling and creative video production.</p></details>
+      <details><summary>What should be the duration of the final video?</summary><p>The final AI-generated video must be at least 40 seconds and no longer than 60 seconds.</p></details>
+      <details><summary>Can I use different AI tools for video creation?</summary><p>Yes. Participants may use permitted AI tools for scriptwriting, visual generation, video creation, voice, sound and editing, while respecting copyright and content policies.</p></details>
+      <details><summary>Will I receive a participation certificate?</summary><p>Eligible participants who complete the required submissions will receive a digital certificate from THE AI SCHOOL, according to the published event rules.</p></details>
+    </div>
+  </div>
+<div class="wrap tagwrap"><p class="tagline">Still curious? Start anyway.</p></div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="sec final" id="cta">
+  <div class="wrap">
+    <div>
+      <h2>Your next big creation starts with one idea.</h2>
+      <p>Pick a challenge. Think differently. Create with AI. Show the world what you can make.</p>
+    </div>
+    <a class="btn" href="#join" data-form="register">Register &amp; Start Creating →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#home" data-go="home"><i>TAS</i>THE AI SCHOOL</a>
+        <p>AI Video Creation Hackathon 2026. An online, monthly creative challenge in AI video creation, with certificates and internship opportunities.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><span class="ph">hello@your-domain.com</span></li>
+          <li><span class="ph">www.your-domain.com</span></li>
+          <li><a href="#home" data-noop>Instagram</a></li>
+          <li><a href="#home" data-noop>LinkedIn</a></li>
+          <li><a href="#home" data-noop>YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="#home" data-noop>Terms &amp; Conditions</a></li><li><a href="#home" data-noop>Privacy Policy</a></li></ul>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 THE AI SCHOOL. All rights reserved.</span><span>Contact details, links and logo are placeholders until supplied.</span></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- CONFIG: edit here ---------- */
+const CONFIG = {
+  apiBase: '',                       // Legacy/optional backend base.
+  supabaseUrl: 'https://izyvlpzxksbbkozobchq.supabase.co',
+  supabaseAnonKey: 'sb_publishable_X2YT7YUlj4bC184ApIbWtg_TaKQ90cC',
+  prizePool: 100000,
+  prizes: [
+    {k:'Winner', amt:50000, note:'Best video of the edition.', win:true},
+    {k:'1st Runner-Up', amt:25000, note:'Second place.'},
+    {k:'2nd Runner-Up', amt:15000, note:'Third place.'},
+    {k:'Special Awards', amt:10000, note:'Standout categories chosen by the organiser.'}
+  ],
+  limits:{docMB:10, imgMB:25, clipMB:200, videoMB:200, videoMin:40, videoMax:60}
+};
+const TOOLS=['Veo','Sora','Runway','Kling','Pika','Luma Dream Machine','Midjourney','Hailuo','Higgsfield','ElevenLabs','Suno','CapCut','DaVinci Resolve','Premiere Pro'];
+const PS=[
+ {id:'PS01',name:'Sustainable Tomorrow',cat:'Climate & Future',d:'Create an AI-generated video imagining a sustainable future where technology and humanity work together to protect the environment.',
+  svg:'<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#BDEFC9"/></linearGradient></defs><rect width="400" height="220" fill="url(#a1)"/><circle cx="318" cy="56" r="28" fill="#FF8A3D" stroke="#111" stroke-width="3"/><path d="M0 170Q100 110 200 160T400 150V220H0Z" fill="#2E9E5B" stroke="#111" stroke-width="3"/><path d="M0 200Q120 160 240 195T400 185V220H0Z" fill="#1F7A44" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M130 160V84"/><path d="M130 84l0-34M130 84l30 17M130 84l-30 17"/><path d="M230 170V118M230 118l0-24M230 118l20 11M230 118l-20 11"/></g><circle cx="130" cy="84" r="6" fill="#E31B23" stroke="#111" stroke-width="3"/><circle cx="230" cy="118" r="5" fill="#E31B23" stroke="#111" stroke-width="3"/></svg>'},
+ {id:'PS02',name:'Life Beyond Earth',cat:'Sci-Fi & Space',d:'Create a cinematic story exploring life on another planet, space exploration or the future of humanity beyond Earth.',
+  svg:'<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#0d1126"/><g fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="120" cy="60" r="1.5"/><circle cx="210" cy="24" r="2"/><circle cx="300" cy="50" r="1.5"/><circle cx="360" cy="20" r="2"/><circle cx="70" cy="120" r="1.5"/><circle cx="330" cy="130" r="2"/><circle cx="180" cy="90" r="1.5"/></g><circle cx="250" cy="120" r="62" fill="#E31B23" stroke="#fff" stroke-width="3"/><path d="M200 100q50 20 100-4M196 130q56 22 112-6" stroke="#ff8f94" stroke-width="5" fill="none"/><ellipse cx="250" cy="122" rx="105" ry="16" fill="none" stroke="#FFD84D" stroke-width="5" transform="rotate(-14 250 122)"/><circle cx="90" cy="170" r="22" fill="#cfd6e4" stroke="#fff" stroke-width="3"/><circle cx="82" cy="164" r="5" fill="#9aa3b8"/><circle cx="100" cy="178" r="4" fill="#9aa3b8"/></svg>'},
+ {id:'PS03',name:'AI for a Better Society',cat:'AI for Good',d:'Show how artificial intelligence can positively transform education, healthcare, accessibility or everyday life.',
+  svg:'<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#FFF1F2"/><g stroke="#111" stroke-width="3"><path d="M200 110L90 50M200 110L310 50M200 110L90 175M200 110L310 175M90 50L50 112M310 50L350 112M90 175L50 112"/></g><g fill="#fff" stroke="#111" stroke-width="3"><circle cx="90" cy="50" r="17"/><circle cx="310" cy="50" r="17"/><circle cx="90" cy="175" r="17"/><circle cx="310" cy="175" r="17"/><circle cx="50" cy="112" r="13"/><circle cx="350" cy="112" r="13"/></g><circle cx="200" cy="110" r="46" fill="#E31B23" stroke="#111" stroke-width="3"/><path d="M200 128c-24-14-28-26-20-36 7-8 17-6 20 2 3-8 13-10 20-2 8 10 4 22-20 36Z" fill="#fff"/></svg>'},
+ {id:'PS04',name:'Reimagine Indian Heritage',cat:'Culture & Heritage',d:'Bring an Indian historical story, heritage monument, legend or cultural theme to life using AI-generated cinematic visuals.',
+  svg:'<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="400" height="220" fill="url(#a4)"/><circle cx="200" cy="96" r="70" fill="#fff" opacity=".35"/><g fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M200 44c-26 14-40 34-40 56h80c0-22-14-42-40-56Z"/><rect x="150" y="100" width="100" height="78"/><path d="M178 178v-34a22 22 0 0144 0v34Z" fill="#E31B23"/><rect x="100" y="80" width="14" height="98"/><rect x="286" y="80" width="14" height="98"/><path d="M100 80l7-18 7 18ZM286 80l7-18 7 18Z"/></g><path d="M200 44V30" stroke="#111" stroke-width="3"/><rect x="0" y="178" width="400" height="42" fill="#111"/></svg>'},
+ {id:'PS05',name:'Future of Education',cat:'EdTech',d:'Imagine how technology and artificial intelligence could transform classrooms and learning experiences.',
+  svg:'<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#d9ecff"/><rect x="70" y="36" width="260" height="140" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><rect x="86" y="52" width="140" height="108" rx="6" fill="#111"/><path d="M142 84v44l40-22Z" fill="#E31B23" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><g stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M246 66h66M246 88h50M246 110h66M246 132h40"/></g><path d="M40 196h320" stroke="#111" stroke-width="4"/><path d="M168 176h64l10 20h-84Z" fill="#FFD84D" stroke="#111" stroke-width="3"/></svg>'},
+ {id:'PS06',name:'The Future Is Now',cat:'Future Tech',d:'Create a futuristic cinematic video exploring how emerging technologies may reshape daily life.',
+  svg:'<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#7a0f14"/></linearGradient></defs><rect width="400" height="220" fill="url(#a6)"/><circle cx="200" cy="120" r="54" fill="#E31B23"/><g fill="#111" stroke="#FFD84D" stroke-width="2"><rect x="20" y="110" width="40" height="110"/><rect x="66" y="74" width="34" height="146"/><rect x="108" y="130" width="46" height="90"/><rect x="236" y="96" width="38" height="124"/><rect x="282" y="60" width="32" height="160"/><rect x="322" y="120" width="58" height="100"/></g><g stroke="#FFD84D" stroke-width="1.5" opacity=".7"><path d="M0 200h400M0 212h400"/></g><g fill="#FFD84D"><rect x="74" y="88" width="5" height="5"/><rect x="86" y="108" width="5" height="5"/><rect x="290" y="76" width="5" height="5"/><rect x="298" y="100" width="5" height="5"/></g></svg>'}
+];
+const STAGES={
+ 1:{title:'Stage 1: Concept to Screenplay',fields:[
+   {key:'document',label:'Upload Stage 1 Document (Idea, Script & Screenplay)',type:'doc'}]},
+ 2:{title:'Stage 2: Frames to Motion',fields:[
+   {key:'frames',label:'Upload Key Frames Document / Images',type:'frames'},
+   {key:'clips',label:'Upload AI Generated Video Clips or Media Link',type:'clips',link:true},
+   {key:'prompts',label:'Upload AI Prompts and Tools Report',type:'doc'}]},
+ 3:{title:'Stage 3: Sound to Screen',fields:[
+   {key:'video',label:'Upload Final MP4 Video',type:'video'},
+   {key:'voice',label:'Upload Voice & Sound Report',type:'doc'},
+   {key:'edit',label:'Upload Editing & Colour Grading Report',type:'doc'}]}
+};
+const TYPES={
+ doc:{ext:['pdf','docx'],mb:CONFIG.limits.docMB,hint:'PDF or DOCX'},
+ frames:{ext:['pdf','docx','jpg','jpeg','png','zip'],mb:CONFIG.limits.imgMB,hint:'PDF, DOCX, JPG, PNG or ZIP'},
+ clips:{ext:['mp4','mov','zip'],mb:CONFIG.limits.clipMB,hint:'MP4, MOV or ZIP'},
+ video:{ext:['mp4'],mb:CONFIG.limits.videoMB,hint:'MP4 only'}
+};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const state={ps:'',files:{},timers:{}};
+const mem={};
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||'null')}localStorage.setItem(k,JSON.stringify(v))}catch(e){if(v===undefined)return mem[k]||null;mem[k]=v}}
+function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});closeMenu()}
+function closeMenu(){$('#menu').classList.remove('open');const b=$('#burger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')}
+function setErr(wrap,msg){
+  const f=typeof wrap==='string'?$(`[data-f="${wrap}"]`):wrap;if(!f)return;
+  const e=$('.err',f);if(e)e.textContent=msg||'';f.classList.toggle('bad',!!msg);
+  const inp=$('input,select',f);if(inp){inp.setAttribute('aria-invalid',msg?'true':'false')}
+}
+function rid(n){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const c=window.crypto&&crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(n)):Array.from({length:n},()=>Math.random()*256);for(let i=0;i<n;i++)s+=a[c[i]%a.length];return s}
+
+/* API helper: Calls Supabase RPC directly when configured, otherwise fallback to apiBase or demo */
+async function api(path,body){
+  if(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey){
+    const rpcName = path.replace(/^\//,'');
+    const url = CONFIG.supabaseUrl.replace(/\/+$/,'') + '/rest/v1/rpc/' + rpcName;
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': CONFIG.supabaseAnonKey,
+        'Authorization': 'Bearer ' + CONFIG.supabaseAnonKey
+      },
+      body: JSON.stringify(body)
+    });
+    const resData = await r.json().catch(()=>null);
+    if(!r.ok){
+      const errMessage = (resData && (resData.message || resData.error || resData.hint)) || ('Error ' + r.status);
+      const e = new Error(errMessage);
+      e.response = resData;
+      throw e;
+    }
+    return resData;
+  }
+  if(!CONFIG.apiBase)return null;
+  const r=await fetch(CONFIG.apiBase+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){
+    const errText = await r.text().catch(()=>'');
+    throw new Error(errText || ('Server error '+r.status));
+  }
+  return r.json();
+}
+
+function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Select and copy'})}else{btn.textContent='Select and copy'}}
+
+/* ---------- static renders ---------- */
+$('#totalAmt').textContent=inr(CONFIG.prizePool);
+$('#pgrid').innerHTML=CONFIG.prizes.map((p,i)=>`<article class="pcard${p.win?' win':''}"><div class="medal">${i===0?'🏆 ':''}${p.k}</div><div class="amt">${inr(p.amt)}</div><p>${p.note}</p></article>`).join('');
+const tk=TOOLS.map(t=>`<span>${t}</span>`).join('');
+$('#lane').innerHTML=tk+tk;
+$('#psGrid').innerHTML=PS.map(p=>`<article class="ps" id="card-${p.id}"><span class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#E31B23" stroke="#111" stroke-width="2.5"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+ <div class="img" role="img" aria-label="Illustration for ${p.name}">${p.svg}<span class="id">${p.id}</span><span class="cat">${p.cat}</span></div>
+ <div class="body"><h3>${p.name}</h3><p>${p.d}</p><button class="btn" type="button" data-ps="${p.id}" aria-pressed="false">Select This Challenge</button></div></article>`).join('');
+$('#r-ps').innerHTML='<option value="">Select a problem statement</option>'+PS.map(p=>`<option value="${p.id}">${p.id}: ${p.name}</option>`).join('');
+
+function selectPS(id,fromCard){
+  state.ps=id;
+  $$('.ps').forEach(c=>{const on=c.id==='card-'+id;c.classList.toggle('sel',on);const b=$('button',c);b.setAttribute('aria-pressed',on);b.textContent=on?'Selected ✓':'Select This Challenge'});
+  $('#r-ps').value=id;setErr('ps','');
+  const p=PS.find(x=>x.id===id);
+  $('#psBar').innerHTML=p?`Selected: <b>${p.id} · ${p.name}</b>. You can change it any time before you register.`:'No challenge selected yet.';
+}
+
+/* ---------- navigation ---------- */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();go(g.dataset.go);return}
+  const f=e.target.closest('[data-form]');
+  if(f){e.preventDefault();showTab(f.dataset.form);go('join');return}
+  if(e.target.closest('[data-noop]')){e.preventDefault();return}
+  const b=e.target.closest('[data-ps]');
+  if(b){selectPS(b.dataset.ps,true);showTab('register');go('join')}
+});
+$('#burger').addEventListener('click',()=>{const m=$('#menu');const o=m.classList.toggle('open');const b=$('#burger');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
+$('#r-ps').addEventListener('change',e=>selectPS(e.target.value));
+
+/* ---------- tabs ---------- */
+const tabs=[$('#tab-register'),$('#tab-submit')];
+function showTab(name){
+  tabs.forEach(t=>{const on=t.id==='tab-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>showTab(t.id.replace('tab-','')));
+  t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Home'||e.key==='End'){
+      e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?1:(i+(e.key==='ArrowRight'?1:-1)+2)%2;
+      showTab(tabs[n].id.replace('tab-',''));tabs[n].focus();
+    }});
+});
+
+/* ---------- register ---------- */
+$$('input[name=ptype]').forEach(r=>r.addEventListener('change',()=>{const team=$('input[name=ptype]:checked').value==='Team';$('#teamWrap').hidden=!team;if(!team)setErr('team','')}));
+const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const phoneRe=/^(\+91|91|0)?[6-9]\d{9}$/;
+let lastReg=null;
+$('#regForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v={name:$('#r-name').value.trim(),email:$('#r-email').value.trim(),phone:$('#r-phone').value.replace(/[\s-]/g,''),cat:$('#r-cat').value,org:$('#r-org').value.trim(),
+    type:$('input[name=ptype]:checked').value,team:$('#r-team').value.trim(),ps:$('#r-ps').value,terms:$('#r-terms').checked};
+  const errs={
+    name:v.name.length<2?'Enter your full name.':'',
+    email:!v.email?'Enter your email address.':!emailRe.test(v.email)?'Enter a valid email, like you@example.com.':'',
+    phone:!v.phone?'Enter your mobile number.':!phoneRe.test(v.phone)?'Enter a valid 10-digit Indian mobile number.':'',
+    cat:!v.cat?'Choose the category that fits you best.':'',
+    team:v.type==='Team'&&v.team.length<2?'Enter your team name.':'',
+    ps:!v.ps?'Select a problem statement.':'',
+    terms:!v.terms?'Please accept the Terms & Conditions to register.':''
+  };
+  Object.keys(errs).forEach(k=>setErr(k,errs[k]));
+  const first=Object.keys(errs).find(k=>errs[k]);
+  if(first){const el=$(`[data-f="${first}"] input,[data-f="${first}"] select`);el&&el.focus();$('#regStatus').textContent='Fix the highlighted fields and try again.';return}
+  const btn=$('#regBtn');btn.disabled=true;btn.textContent='Registering…';$('#regStatus').textContent='';
+  try{
+    let id,demo=true;
+    let res;
+    if(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey){
+      res=await api('register_participant',{
+        name: v.name,
+        email: v.email,
+        phone: v.phone,
+        category: v.cat,
+        organisation: v.org || null,
+        participation_type: v.type,
+        team_name: v.team || null,
+        problem_statement: v.ps,
+        terms_accepted: v.terms
+      });
+    } else {
+      res=await api('/registrations',v);
+    }
+    if(res&&res.registrationId){id=res.registrationId;demo=false}else{id='DEMO-TAS-'+rid(6)}
+    if(demo){const reg=store('tas-demo-reg')||{};reg[id]={email:v.email.toLowerCase(),ps:v.ps};store('tas-demo-reg',reg)}
+    lastReg={id,email:v.email,ps:v.ps};
+    $('#doneName').textContent=v.name.split(' ')[0];$('#doneId').textContent=id;
+    $('#regForm').hidden=true;
+    const dNotice=$('#regDone .demo');if(dNotice)dNotice.hidden=!demo;
+    $('#regDone').hidden=false;
+    $('#regDone').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){
+    $('#regStatus').textContent = err.message || 'Could not register right now. Check your details and try again.';
+  }
+  finally{btn.disabled=false;btn.textContent='Register for Hackathon'}
+});
+$('#copyId').addEventListener('click',e=>copy($('#doneId').textContent,e.currentTarget));
+$('#goSubmit').addEventListener('click',()=>{
+  if(lastReg){$('#s-id').value=lastReg.id;$('#s-email').value=lastReg.email;lookup()}
+  showTab('submit');$('#s-stage').focus();
+});
+
+/* ---------- submit: verification ---------- */
+async function lookup(){
+  const id=$('#s-id').value.trim().toUpperCase(),em=$('#s-email').value.trim().toLowerCase();
+  const out=$('#s-ps');
+  if(!id || !em){
+    out.value='Shown after your registration is verified';
+    return null;
+  }
+  if(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey){
+    try{
+      const res = await api('lookup_registration', { registration_id: id, email: em });
+      if(res && res.problem_statement){
+        const p = PS.find(x=>x.id===res.problem_statement);
+        out.value = p ? `${p.id}: ${p.name}` : res.problem_statement;
+        return res;
+      }
+    }catch(err){
+      // not matched or lookup error
+    }
+  }
+  const reg=(store('tas-demo-reg')||{})[id];
+  if(reg&&reg.email===em){const p=PS.find(x=>x.id===reg.ps);out.value=p?`${p.id}: ${p.name}`:reg.ps;return reg}
+  out.value='Shown after your registration is verified';return null;
+}
+['#s-id','#s-email'].forEach(s=>$(s).addEventListener('input',lookup));
+
+/* ---------- submit: dynamic uploads with real XMLHttpRequest progress ---------- */
+$('#s-stage').addEventListener('change',()=>{renderUploads($('#s-stage').value);setErr('stage','')});
+function renderUploads(stage){
+  Object.values(state.timers).forEach(clearInterval);state.timers={};state.files={};
+  const box=$('#uploads');
+  if(!stage){box.innerHTML='';return}
+  const s=STAGES[stage];const L=CONFIG.limits;
+  let hint='';
+  if(stage==='3')hint=`<div class="stagehint"><b>Final video rules:</b> MP4, 1080p recommended, 9:16 preferred, clear synchronised audio.<br><b class="dur">Duration: ${L.videoMin} seconds minimum, ${L.videoMax} seconds maximum</b></div>`;
+  hint+=`<p class="help" style="margin-bottom:14px">Need a format? <button type="button" class="hintlink" data-sample="${stage}">See sample formats for this stage</button></p>`;
+  box.innerHTML=hint+s.fields.map(f=>{const t=TYPES[f.type];return `<div class="up" data-k="${f.key}">
+   <div class="up-h"><b>${f.label} <span class="star" style="color:var(--red)">*</span></b><span>${t.hint} · max ${t.mb} MB</span></div>
+   <div class="up-row"><input type="file" id="f-${f.key}" accept="${t.ext.map(x=>'.'+x).join(',')}" aria-describedby="fe-${f.key}"><label class="btn sm pick" for="f-${f.key}" id="pick-${f.key}">Choose file</label>${f.link?'<span class="or">or paste a link</span>':''}</div>
+   ${f.link?`<div class="linkin"><label class="sr" for="l-${f.key}" style="position:absolute;left:-9999px">Media link</label><input type="url" id="l-${f.key}" placeholder="https://drive.google.com/…  (shared with view access)"></div>`:''}
+   <div class="file" id="file-${f.key}"><div class="file-top"><div class="fname"></div><div class="file-acts"><button type="button" data-act="replace">Replace</button><button type="button" data-act="remove">Remove</button></div></div><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+   <div class="err" id="fe-${f.key}" role="alert"></div></div>`}).join('');
+  s.fields.forEach(f=>{
+    const up=$(`.up[data-k="${f.key}"]`);
+    $('input[type=file]',up).addEventListener('change',e=>onFile(f,e.target));
+    $('[data-act=remove]',up).addEventListener('click',()=>removeFile(f.key));
+    $('[data-act=replace]',up).addEventListener('click',()=>$(`#f-${f.key}`).click());
+  });
+}
+function upErr(key,msg){const up=$(`.up[data-k="${key}"]`);if(!up)return;$(`#fe-${key}`).textContent=msg||'';up.classList.toggle('bad',!!msg)}
+function ext(n){const i=n.lastIndexOf('.');return i<0?'':n.slice(i+1).toLowerCase()}
+function size(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function videoDuration(file){return new Promise((res,rej)=>{const v=document.createElement('video');v.preload='metadata';const u=URL.createObjectURL(file);
+  v.onloadedmetadata=()=>{URL.revokeObjectURL(u);res(v.duration)};v.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('meta'))};v.src=u})}
+async function onFile(f,input){
+  const file=input.files[0];input.value='';if(!file)return;
+  const t=TYPES[f.type];
+  if(!t.ext.includes(ext(file.name))){upErr(f.key,`That file type is not accepted. Use ${t.hint}.`);return}
+  if(file.size>t.mb*1048576){upErr(f.key,`File is ${size(file.size)}. The limit is ${t.mb} MB.`);return}
+  if(file.size===0){upErr(f.key,'This file is empty. Choose another file.');return}
+  let dur=null;
+  if(f.type==='video'){
+    upErr(f.key,'');$(`#pick-${f.key}`).textContent='Checking video…';
+    try{dur=await videoDuration(file)}catch(e){$(`#pick-${f.key}`).textContent='Choose file';upErr(f.key,'We could not read this video. Export it as an H.264 MP4 and try again.');return}
+    $(`#pick-${f.key}`).textContent='Choose file';
+    const {videoMin:mn,videoMax:mx}=CONFIG.limits;
+    if(dur<mn||dur>mx){upErr(f.key,`Your video is ${dur.toFixed(1)} seconds. It must be between ${mn} and ${mx} seconds.`);return}
+  }
+  upErr(f.key,'');startUpload(f.key,file,dur);
+}
+
+function startUpload(key,file,dur){
+  clearInterval(state.timers[key]);
+  const el=$(`#file-${key}`);el.classList.add('on');el.classList.remove('ok');
+  const bar=$('.prog',el),fill=$('.prog i',el);
+
+  // If Supabase is configured, use real XMLHttpRequest to Supabase Storage REST with progress
+  const regId = ($('#s-id').value.trim().toUpperCase()) || 'DEMO-REG';
+  const stage = $('#s-stage').value || '1';
+
+  if(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && regId && !regId.startsWith('DEMO-')){
+    const cleanFilename = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const storagePath = `${regId}/${stage}/${key}_${cleanFilename}`;
+    const uploadUrl = CONFIG.supabaseUrl.replace(/\/+$/,'') + '/storage/v1/object/submissions/' + storagePath;
+
+    state.files[key]={name:file.name,size:file.size,pct:0,done:false,storagePath:storagePath,file:file};
+    $('.fname',el).innerHTML=`${esc(file.name)} <small>· ${size(file.size)}${dur?` · ${dur.toFixed(1)}s`:''} · uploading…</small>`;
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', uploadUrl, true);
+    xhr.setRequestHeader('apikey', CONFIG.supabaseAnonKey);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + CONFIG.supabaseAnonKey);
+    xhr.setRequestHeader('x-upsert', 'true');
+    xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+
+    xhr.upload.onprogress = (e) => {
+      if(e.lengthComputable){
+        const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+        fill.style.width = pct + '%';
+        bar.setAttribute('aria-valuenow', pct);
+      }
+    };
+
+    xhr.onload = () => {
+      if(xhr.status >= 200 && xhr.status < 300){
+        state.files[key].done = true;
+        el.classList.add('ok');
+        fill.style.width = '100%';
+        bar.setAttribute('aria-valuenow', 100);
+        $('.fname',el).innerHTML=`${esc(file.name)} <small>· ${size(file.size)}${dur?` · ${dur.toFixed(1)}s`:''}</small> <span class="ok-tag">Ready</span>`;
+      } else {
+        upErr(key, 'Upload failed (' + xhr.status + '). Please check file size or try again.');
+        removeFile(key);
+      }
+    };
+
+    xhr.onerror = () => {
+      upErr(key, 'Network error during file upload.');
+      removeFile(key);
+    };
+
+    xhr.send(file);
+    return;
+  }
+
+  // Simulated demo upload fallback
+  state.files[key]={name:file.name,size:file.size,pct:0,done:false,storagePath:`${regId}/${stage}/${key}_${file.name}`};
+  $('.fname',el).innerHTML=`${esc(file.name)} <small>· ${size(file.size)}${dur?` · ${dur.toFixed(1)}s`:''} · demo upload</small>`;
+  state.timers[key]=setInterval(()=>{
+    const s=state.files[key];if(!s){clearInterval(state.timers[key]);return}
+    s.pct=Math.min(100,s.pct+8+Math.random()*14);fill.style.width=s.pct+'%';bar.setAttribute('aria-valuenow',Math.round(s.pct));
+    if(s.pct>=100){clearInterval(state.timers[key]);s.done=true;el.classList.add('ok');$('.fname',el).innerHTML=`${esc(file.name)} <small>· ${size(file.size)}${dur?` · ${dur.toFixed(1)}s`:''}</small> <span class="ok-tag">Ready</span>`}
+  },110);
+}
+
+function removeFile(key){clearInterval(state.timers[key]);delete state.files[key];const el=$(`#file-${key}`);if(el){el.classList.remove('on','ok');$('.prog i',el).style.width='0'}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+$('#subForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const id=$('#s-id').value.trim().toUpperCase(),em=$('#s-email').value.trim(),stage=$('#s-stage').value;
+  const isDemo = !CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey;
+  const idRegex = isDemo ? /^(DEMO-)?TAS-[A-Z0-9]{6}$/ : /^TAS-[A-Z0-9]{6}$/;
+
+  const errs={
+    sid:!id?'Enter your registration ID.':!idRegex.test(id)?'That ID does not look right. It looks like TAS-XXXXXX.':'',
+    semail:!em?'Enter the email you registered with.':!emailRe.test(em)?'Enter a valid email address.':'',
+    stage:!stage?'Choose the stage you are submitting.':''
+  };
+  Object.keys(errs).forEach(k=>setErr(k,errs[k]));
+  let bad=Object.keys(errs).find(k=>errs[k]);
+
+  if(!bad && isDemo){
+    const reg=await lookup();
+    if(!reg&&!CONFIG.apiBase){setErr('sid','We could not verify this ID and email in this demo. Register first on the other tab, or check for typos.');bad='sid'}
+  }
+  if(!bad&&stage){
+    STAGES[stage].fields.forEach(f=>{
+      const s=state.files[f.key];const link=f.link?$(`#l-${f.key}`).value.trim():'';
+      let m='';
+      if(f.link&&link&&!/^https:\/\/\S+\.\S+/.test(link))m='Enter a full link starting with https://.';
+      else if(!(s&&s.done)&&!(f.link&&link))m=s&&!s.done?'Wait for the upload to finish.':f.link?'Upload a file or paste a media link.':'This file is required.';
+      upErr(f.key,m);if(m&&!bad)bad=f.key;
+    });
+  }
+  if(bad){$('#subStatus').textContent='Fix the highlighted items and try again.';
+    const el=['sid','semail','stage'].includes(bad)?$(`[data-f="${bad}"]`):$(`.up[data-k="${bad}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const btn=$('#subBtn');btn.disabled=true;btn.textContent='Submitting…';$('#subStatus').textContent='';
+  try{
+    let ref,demo=isDemo;
+    let res;
+
+    // Prepare files json payload
+    const filesPayload = STAGES[stage].fields.map(f=>{
+      const sf = state.files[f.key];
+      return sf ? { key: f.key, storage_path: sf.storagePath, filename: sf.name } : null;
+    }).filter(Boolean);
+
+    const mediaLink = STAGES[stage].fields.some(f=>f.link) ? ($(`#l-${STAGES[stage].fields.find(f=>f.link).key}`)?.value?.trim() || null) : null;
+
+    if(!isDemo){
+      res = await api('submit_stage', {
+        registration_id: id,
+        email: em,
+        stage: Number(stage),
+        files: filesPayload,
+        media_link: mediaLink
+      });
+    } else {
+      res = await api('/submissions', { registrationId: id, email: em, stage: Number(stage) });
+    }
+
+    if(res&&res.submissionId){ref=res.submissionId;demo=false}else{ref='DEMO-SUB-S'+stage+'-'+rid(6)}
+    $('#subRef').textContent=ref;
+    $('#subDoneText').textContent=`${STAGES[stage].title} was recorded for ${id}. Keep this reference number.`;
+    const dSubNotice = $('#subDone .demo');
+    if(dSubNotice) dSubNotice.hidden=!demo;
+    $('#subForm').hidden=true;$('#subDone').hidden=false;$('#subDone').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){
+    $('#subStatus').textContent = err.message || 'Could not submit right now. Check your files and try again.';
+  }
+  finally{btn.disabled=false;btn.textContent='Submit My Work'}
+});
+$('#copyRef').addEventListener('click',e=>copy($('#subRef').textContent,e.currentTarget));
+$('#another').addEventListener('click',()=>{$('#subDone').hidden=true;$('#subForm').hidden=false;$('#s-stage').value='';renderUploads('');$('#subStatus').textContent='';$('#s-stage').focus()});
+
+/* ---------- sample formats ---------- */
+const SAMPLES={
+1:[
+{t:'Idea / Concept Document',x:`IDEA / CONCEPT DOCUMENT
+Problem statement: PS01 - Sustainable Tomorrow
+Title: Seeds of 2060
+
+Logline (one line):
+A city kid plants one seed on a grey rooftop and watches the whole skyline turn green.
+
+Core message:
+Small daily actions can rebuild a city.
+
+Target audience:
+Students and young creators, age 16-25, watching on social video platforms.
+
+Mood and visual style:
+Warm golden light, hopeful, soft cinematic colours, gentle camera moves.
+
+Setting and characters:
+A future Indian city in 2060. Mira, 12, curious, wears a yellow raincoat.
+
+Why it is unique:
+Shows the future through one child's everyday routine, not through big machines.
+
+Format: 50 seconds, 9:16, 1080p`},
+{t:'Script Document',x:`SCRIPT DOCUMENT  (target: 50 seconds)
+Title: Seeds of 2060
+
+SCENE 1  (0-8s)
+NARRATOR: "Every forest began with one small decision."
+
+SCENE 2  (8-20s)
+NARRATOR: "In 2060, Mira's city was grey. Roofs, roads, rust."
+MIRA (whispers): "Not for long."
+
+SCENE 3  (20-35s)
+NARRATOR: "One seed. One roof. Then a neighbour joined. Then a street."
+
+SCENE 4  (35-50s)
+NARRATOR: "The future is not built by machines alone. It is planted."
+TITLE CARD: "Seeds of 2060"`},
+{t:'Screenplay Document',x:`SCREENPLAY DOCUMENT
+Title: Seeds of 2060
+
+SCENE 1 | 0-8s | EXT. ROOFTOP, DAWN
+Visual:    Grey concrete rooftop, first sunlight, one small clay pot
+Action:    Mira kneels and presses a seed into the soil
+Camera:    Close-up, slow push-in, 35mm look
+Narration: "Every forest began with one small decision."
+Sound:     Soft wind, distant city hum
+
+SCENE 2 | 8-20s | EXT. CITY SKYLINE, MORNING
+Visual:    Wide shot of a grey city, tiny green sprout in the foreground
+Action:    Mira stands up and looks across the rooftops
+Camera:    Wide, slow pan left to right
+Dialogue:  MIRA: "Not for long."
+Sound:     Light piano begins
+
+SCENE 3 | 20-35s | EXT. NEIGHBOURHOOD, MIDDAY
+Visual:    Rooftops turning green one by one
+Action:    Neighbours carry pots, plants and watering cans
+Camera:    Drone-style rise, time-lapse feel
+Sound:     Music builds
+
+SCENE 4 | 35-50s | EXT. SKYLINE, GOLDEN HOUR
+Visual:    Green city glowing in warm light
+Action:    Mira smiles at a tall tree on her roof
+Camera:    Pull back to wide shot, hold on title card
+Narration: "The future is not built by machines alone. It is planted."`}
+],
+2:[
+{t:'Key Frames Document',x:`KEY FRAMES DOCUMENT
+Title: Seeds of 2060   |   Problem statement: PS01
+
+CHARACTER REFERENCE (paste this in every prompt)
+Mira, 12-year-old Indian girl, short black hair, yellow raincoat, curious eyes.
+
+STYLE REFERENCE (paste this in every prompt)
+Warm golden-hour light, soft grain, hopeful mood, 9:16 vertical.
+
+FRAME 1  | Scene 1 | file: frame01.png
+Tool:   Midjourney
+Prompt: Close-up of Mira planting a seed in a clay pot on a grey rooftop at dawn, warm golden light, 9:16
+Notes:  Matches Screenplay Scene 1
+
+FRAME 2  | Scene 2 | file: frame02.png
+Tool:   Midjourney
+Prompt: Wide shot of a grey future Indian city at morning, a tiny green sprout in foreground, Mira looking out, 9:16
+Notes:  Same raincoat and hair as Frame 1
+
+(Continue for every important scene. Attach the image files or paste them into this document.)`},
+{t:'AI Video Generation Report',x:`AI VIDEO GENERATION REPORT
+Title: Seeds of 2060
+
+SCENE | TOOL | PROMPT USED | LENGTH | ATTEMPTS | RESULT
+S1    | Veo    | Slow push-in on Mira planting a seed, golden dawn light | 8s  | 3 | Kept attempt 2
+S2    | Runway | Wide pan across a grey city, tiny sprout in foreground  | 12s | 2 | Kept attempt 1
+S3    | Kling  | Rooftops turning green one by one, rising camera        | 15s | 4 | Kept attempt 3
+S4    | Veo    | Pull back to green skyline at golden hour               | 15s | 2 | Kept attempt 2
+
+Consistency notes:
+Used the same character and style description in every prompt. Used Frame 1 as the reference image for S2 to S4.
+
+Clips folder or media link: (paste a shared link with view access)`},
+{t:'AI Prompts and Tools Report',x:`AI PROMPTS AND TOOLS REPORT
+Title: Seeds of 2060
+
+TOOLS USED
+- Gemini: brainstorming and script polish
+- Midjourney: key frames
+- Veo, Runway, Kling: video clips
+
+BEST PROMPTS (copy exactly as used)
+1. "Close-up of Mira planting a seed in a clay pot on a grey rooftop at dawn, warm golden light, soft grain, 9:16"
+2. "Wide pan across a grey future Indian city, tiny green sprout in the foreground, morning haze, 9:16"
+
+WHAT DID NOT WORK AND WHAT I CHANGED
+- Mira's raincoat changed colour between clips. Fix: added "yellow raincoat" to every prompt and used a reference image.
+
+TOTAL ATTEMPTS: 11 generations for 4 scenes`}
+],
+3:[
+{t:'Voice & Sound Report',x:`VOICE AND SOUND REPORT
+Title: Seeds of 2060
+
+VOICEOVER
+Tool or person: ElevenLabs (calm female voice) / my own recording
+Language: English
+Script file used: Script Document, final version
+
+MUSIC
+Track: "Morning Seeds" (instrumental)
+Source: Suno (my own generated track) / licence-free library
+Licence or terms: (state where it is from and what the licence allows)
+
+SOUND EFFECTS
+- Wind and city hum (Scene 1)
+- Soil and seed sounds (Scene 1)
+- Crowd and watering cans (Scene 3)
+
+MIX NOTES
+Voice sits above music. Music rises in Scene 3 and fades after the title card.`},
+{t:'Editing & Colour Grading Report',x:`EDITING AND COLOUR GRADING REPORT
+Title: Seeds of 2060
+
+EDITING TOOL: CapCut / DaVinci Resolve
+Final length: 50 seconds   |   Format: MP4   |   1080 x 1920 (9:16)
+
+EDIT DECISIONS
+- Cut on movement between Scenes 2 and 3 for smooth flow
+- Speed ramp in Scene 3 to build energy
+- Subtitles added for all narration
+
+COLOUR GRADING
+Warm golden look, slightly lifted shadows, same grade on every clip so scenes match.
+
+TITLES AND CREDITS
+Opening: none. Closing title card "Seeds of 2060" plus tools credit line.
+
+PROBLEMS AND FIXES
+Scene 2 clip was darker than the rest. Matched exposure and warmth in the grade.`},
+{t:'AI Tools and Credits Declaration',x:`AI TOOLS AND CREDITS DECLARATION
+
+I confirm that this video is my own original work and follows the hackathon rules.
+
+AI TOOLS USED
+Script and ideas: Gemini
+Images and key frames: Midjourney
+Video clips: Veo, Runway, Kling
+Voice: ElevenLabs
+Music: Suno
+Editing: CapCut
+
+THIRD-PARTY CONTENT
+Music, images or clips not made by me: (list source and licence, or write "None")
+
+Name:
+Registration ID:
+Date:`},
+{t:'Final video checklist',x:`FINAL VIDEO CHECKLIST
+[ ] Length is between 40 and 60 seconds
+[ ] Format is MP4
+[ ] 1080p, 9:16 vertical (preferred)
+[ ] Voice is clear and in sync with the picture
+[ ] Music and sound effects added, nothing copyrighted without permission
+[ ] Colour grade is consistent across all scenes
+[ ] Titles, subtitles or closing credits added
+[ ] Voice and Sound Report, Editing and Colour Grading Report and Credits Declaration ready`}
+]};
+function renderSamples(st){
+  $$('.sgroup button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sstage===String(st)));
+  $('#sampleList').innerHTML=SAMPLES[st].map((d,i)=>`<details><summary>${d.t}</summary><pre id="sp-${st}-${i}">${esc(d.x)}</pre><div class="sample-tools"><button type="button" class="btn sm" data-copysample="${st}-${i}">Copy template</button><span>Paste into Word or Google Docs, then export as PDF or DOCX.</span></div></details>`).join('');
+}
+$$('.sgroup button').forEach(b=>b.addEventListener('click',()=>renderSamples(b.dataset.sstage)));
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copysample]');
+  if(c){const [a,b]=c.dataset.copysample.split('-');copy(SAMPLES[a][b].x,c);return}
+  const h=e.target.closest('[data-sample]');
+  if(h){renderSamples(h.dataset.sample);const el=$('#samples');el.scrollIntoView({behavior:'smooth',block:'start'});const d=$('#sampleList details');if(d)d.open=true}
+});
+renderSamples(1);
+</script>
+
+</body></html>

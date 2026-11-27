@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  background-color: #f8f9fb;
+  color: #111827;
+  font-size: 0.965rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Playfair Display', 'Lora', Georgia, serif;
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
