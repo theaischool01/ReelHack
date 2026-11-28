@@ -4217,53 +4217,603 @@
       display: block
     }
 
-    .rcard {
+    /* ===== Interactive AI Reel Player inside Phone ===== */
+    .reel-card {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: #fff;
+      user-select: none;
+    }
+
+    .reel-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 20%, transparent 52%, rgba(0, 0, 0, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .reel-cam {
+      position: absolute;
+      inset: 0;
+      animation: reelCamZoom 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes reelCamZoom {
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.05);
+      }
+    }
+
+    .reel-art {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
-      padding: 22px 18px;
-      overflow: hidden
+      justify-content: center;
+      pointer-events: none;
     }
 
-    .rcard::after {
-      content: "";
+    /* 01: Chai Art */
+    .chai-glow {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 176, 58, 0.45) 0%, rgba(226, 116, 25, 0.15) 50%, transparent 70%);
+      filter: blur(12px);
+      animation: pulseGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+    }
+
+    .chai-bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 216, 77, 0.3);
+      filter: blur(4px);
+    }
+
+    .chai-bokeh.b1 {
+      width: 34px;
+      height: 34px;
+      top: 28%;
+      left: 20%;
+      animation: bokehFloat 5s ease-in-out infinite;
+    }
+
+    .chai-bokeh.b2 {
+      width: 22px;
+      height: 22px;
+      top: 45%;
+      right: 22%;
+      animation: bokehFloat 4s ease-in-out infinite 1s;
+    }
+
+    .chai-bokeh.b3 {
+      width: 16px;
+      height: 16px;
+      top: 22%;
+      right: 35%;
+      animation: bokehFloat 6s ease-in-out infinite 2s;
+    }
+
+    @keyframes bokehFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .chai-cup {
+      position: relative;
+      width: 100px;
+      height: 130px;
+      margin-top: 15px;
+    }
+
+    .cup-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+    }
+
+    .steam-wrap {
+      position: absolute;
+      top: -24px;
+      left: 20px;
+      right: 20px;
+      height: 36px;
+      pointer-events: none;
+    }
+
+    .steam-wrap .st {
+      position: absolute;
+      bottom: 0;
+      width: 5px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.7), transparent);
+      filter: blur(2px);
+      animation: steamRise 2.4s ease-out infinite;
+    }
+
+    .steam-wrap .st1 {
+      left: 18px;
+      animation-delay: 0s;
+    }
+
+    .steam-wrap .st2 {
+      left: 32px;
+      animation-delay: 0.8s;
+      height: 34px;
+    }
+
+    .steam-wrap .st3 {
+      left: 46px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes steamRise {
+      0% {
+        transform: translateY(0) scaleX(0.7);
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 0.65;
+      }
+
+      100% {
+        transform: translateY(-38px) scaleX(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* 02: Sneaker Art */
+    .cyber-grid {
+      position: absolute;
+      bottom: 0;
+      left: -20%;
+      right: -20%;
+      height: 48%;
+      background: linear-gradient(transparent, rgba(0, 242, 254, 0.08)),
+        repeating-linear-gradient(0deg, transparent 0 16px, rgba(0, 242, 254, 0.22) 16px 17px),
+        repeating-linear-gradient(90deg, transparent 0 18px, rgba(0, 242, 254, 0.22) 18px 19px);
+      transform: perspective(160px) rotateX(60deg);
+      transform-origin: bottom center;
+      animation: gridTravel 2.5s linear infinite;
+    }
+
+    @keyframes gridTravel {
+      0% {
+        background-position: 0 0;
+      }
+
+      100% {
+        background-position: 0 17px;
+      }
+    }
+
+    .cyber-laser {
+      position: absolute;
+      top: 42%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00F2FE 30%, #FF2A55 70%, transparent);
+      box-shadow: 0 0 10px #00F2FE;
+      animation: laserSweep 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes laserSweep {
+      0% {
+        transform: translateY(-24px) scaleX(0.7);
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: translateY(28px) scaleX(1.1);
+        opacity: 0.9;
+      }
+    }
+
+    .sneaker-wrap {
+      position: relative;
+      width: 160px;
+      height: 100px;
+      animation: sneakerHover 3.5s ease-in-out infinite;
+    }
+
+    .sneaker-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 20px rgba(255, 42, 85, 0.5));
+    }
+
+    @keyframes sneakerHover {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-6deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(-2deg);
+      }
+    }
+
+    /* 03: Space Art */
+    .stars-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(transparent 60%, rgba(0, 0, 0, .45))
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, #fff 100%, transparent),
+        radial-gradient(1.5px 1.5px at 45% 15%, #fff 100%, transparent),
+        radial-gradient(1px 1px at 75% 25%, #FFD84D 100%, transparent),
+        radial-gradient(1.5px 1.5px at 85% 65%, #fff 100%, transparent),
+        radial-gradient(1px 1px at 25% 60%, #fff 100%, transparent),
+        radial-gradient(2px 2px at 60% 40%, #00F2FE 100%, transparent),
+        radial-gradient(1px 1px at 35% 85%, #fff 100%, transparent);
+      animation: starTwinkle 3s ease-in-out infinite alternate;
     }
 
-    .rtag {
-      position: absolute;
-      top: 36px;
-      left: 14px;
-      z-index: 2;
-      font: 700 10px/1 var(--mono);
-      letter-spacing: .12em;
-      color: var(--sun)
-    }
+    @keyframes starTwinkle {
+      0% {
+        opacity: 0.6;
+      }
 
-    .rwords {
-      position: relative;
-      z-index: 1;
-      font: 800 clamp(18px, 2.1vw, 26px)/1.08 var(--display);
-      letter-spacing: -.02em;
-      color: #fff;
-      text-shadow: 2px 2px 0 var(--ink)
-    }
-
-    .rwords span {
-      display: inline-block;
-      margin-right: .24em;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: rw .45s cubic-bezier(.2, .9, .3, 1) forwards
-    }
-
-    @keyframes rw {
-      to {
+      100% {
         opacity: 1;
-        transform: none
+      }
+    }
+
+    .earth-sphere {
+      position: absolute;
+      top: 15%;
+      left: 12%;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #00d2ff 0%, #0051a8 55%, #02163b 100%);
+      box-shadow: 0 0 16px rgba(0, 210, 255, 0.45), inset -6px -6px 12px rgba(0, 0, 0, 0.8);
+      animation: earthFloat 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes earthFloat {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .moon-ground {
+      position: absolute;
+      bottom: -40px;
+      left: -20px;
+      right: -20px;
+      height: 100px;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, #606877 0%, #303540 100%);
+      border-top: 2px solid #8d98ab;
+    }
+
+    .astronaut-wrap {
+      position: relative;
+      width: 90px;
+      height: 110px;
+      margin-top: 30px;
+      animation: astroFloat 4s ease-in-out infinite;
+    }
+
+    .astro-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.8));
+    }
+
+    @keyframes astroFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(3deg);
+      }
+    }
+
+    /* 04: Sizzle Art */
+    .ember {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #FFD84D;
+      box-shadow: 0 0 6px #FF5722;
+      animation: emberFly 2.2s ease-out infinite;
+    }
+
+    .ember.e1 {
+      bottom: 35%;
+      left: 35%;
+      --dx: -14px;
+      animation-delay: 0s;
+    }
+
+    .ember.e2 {
+      bottom: 34%;
+      left: 52%;
+      --dx: 16px;
+      animation-delay: 0.6s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .ember.e3 {
+      bottom: 38%;
+      left: 44%;
+      --dx: -8px;
+      animation-delay: 1.2s;
+    }
+
+    .ember.e4 {
+      bottom: 36%;
+      left: 60%;
+      --dx: 12px;
+      animation-delay: 1.7s;
+    }
+
+    @keyframes emberFly {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(var(--dx, 10px), -65px) scale(0.2);
+        opacity: 0;
+      }
+    }
+
+    .sizzle-pan {
+      position: relative;
+      width: 140px;
+      height: 100px;
+      margin-top: 30px;
+      animation: panSizzle 2s ease-in-out infinite alternate;
+    }
+
+    .pan-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85));
+    }
+
+    @keyframes panSizzle {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Reel Social Overlay UI */
+    .reel-top-bar {
+      position: relative;
+      z-index: 3;
+      padding: 26px 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .reel-pill {
+      font: 800 9.5px/1 var(--mono);
+      letter-spacing: 0.08em;
+      color: #FFD84D;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 216, 77, 0.4);
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .reel-center {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .reel-rail {
+      position: absolute;
+      right: 8px;
+      bottom: 74px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rail-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      color: #fff;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .rail-btn svg {
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .rail-btn:hover svg {
+      transform: scale(1.18);
+    }
+
+    .rail-btn span {
+      font: 700 9.5px/1 var(--mono);
+      color: #f0f2f5;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    }
+
+    .vinyl-disc {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #111 0 3px, #2a2a2a 3px 5px, #111 5px 7px);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+      display: grid;
+      place-content: center;
+      margin-top: 4px;
+      animation: vinylSpin 3s linear infinite;
+    }
+
+    @keyframes vinylSpin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vinyl-core {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .reel-bottom {
+      position: relative;
+      z-index: 3;
+      padding: 0 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reel-creator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font: 700 11.5px/1 var(--body);
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #00d2ff;
+      color: #000;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .reel-caption-txt {
+      font: 500 11px/1.35 var(--body);
+      color: #f3f5f8;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .reel-audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font: 600 9.5px/1 var(--mono);
+      color: #cbd2de;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    }
+
+    .eq-waves {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+
+    .eq-bar {
+      width: 2px;
+      background: #FFD84D;
+      border-radius: 1px;
+      animation: eqBounce 1s ease-in-out infinite alternate;
+    }
+
+    .eq-bar:nth-child(1) {
+      height: 6px;
+      animation-delay: 0.1s;
+    }
+
+    .eq-bar:nth-child(2) {
+      height: 10px;
+      animation-delay: 0.3s;
+    }
+
+    .eq-bar:nth-child(3) {
+      height: 4px;
+      animation-delay: 0.2s;
+    }
+
+    .eq-bar:nth-child(4) {
+      height: 8px;
+      animation-delay: 0.4s;
+    }
+
+    @keyframes eqBounce {
+      0% {
+        height: 3px;
+      }
+
+      100% {
+        height: 10px;
       }
     }
 
@@ -6352,7 +6902,7 @@
 
     /* ---------- static renders ---------- */
     $('#totalAmt').textContent = inr(CONFIG.prizePool);
-    $('#pgrid').innerHTML = CONFIG.prizes.map((p, i) => `<article class="pcard${p.win ? ' win' : ''}"><div class="medal">${i === 0 ? '🏆 ' : ''}${p.k}</div><div class="amt">${inr(p.amt)}</div><p>${p.note}</p></article>`).join('');
+    if ($('#pgrid')) if ($('#pgrid')) $('#pgrid').innerHTML = CONFIG.prizes.map((p, i) => `<article class="pcard${p.win ? ' win' : ''}"><div class="medal">${i === 0 ? '🏆 ' : ''}${p.k}</div><div class="amt">${inr(p.amt)}</div><p>${p.note}</p></article>`).join('');
     const tk = TOOLS.map(t => `<span>${t}</span>`).join('');
     $('#lane').innerHTML = tk + tk;
     $('#psGrid').innerHTML = PS.map(p => `<article class="ps ps3" id="card-${p.id}"><span class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#E31B23" stroke="#111" stroke-width="2.5"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6898,32 +7448,83 @@ Tip: do not change or delete the file after you submit.`}
       ]
     };
     function renderSamples(st) {
-      $('.sgroup button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sstage === String(st)));
+      if (!$('#sampleList')) return;
+      $('.sgroup button').forEach(b => { if (b && b.dataset) b.setAttribute('aria-pressed', b.dataset.sstage === String(st)); });
       $('#sampleList').innerHTML = SAMPLES[st].map((d, i) => `<details><summary>${d.t}</summary><pre id="sp-${st}-${i}">${esc(d.x)}</pre><div class="sample-tools"><button type="button" class="btn sm" data-copysample="${st}-${i}">Copy template</button><span>Paste into Word or Google Docs, then export as PDF or DOCX.</span></div></details>`).join('');
     }
-    $('.sgroup button').forEach(b => b.addEventListener('click', () => renderSamples(b.dataset.sstage)));
+    $('.sgroup button').forEach(b => { if (b && b.dataset) b.addEventListener('click', () => renderSamples(b.dataset.sstage)); });
     document.addEventListener('click', e => {
       const c = e.target.closest('[data-copysample]');
       if (c) { const [a, b] = c.dataset.copysample.split('-'); copy(SAMPLES[a][b].x, c); return }
       const h = e.target.closest('[data-sample]');
-      if (h) { renderSamples(h.dataset.sample); const el = $('#samples'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); const d = $('#sampleList details'); if (d) d.open = true }
+      if (h && $('#sampleList')) { renderSamples(h.dataset.sample); const el = $('#samples'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); const d = $('#sampleList details'); if (d) d.open = true }
     });
-    renderSamples(1);
+    if ($('#sampleList')) renderSamples(1);
     $('[data-up]').forEach(l => { l.innerHTML = Array.from({ length: 8 }, () => '<span>Build</span><span>Prove</span><span>Earn</span>').join('') });
 
     $('[data-hk]').forEach(l => { const t = Array.from({ length: 14 }, () => '<span>Hackathon</span>').join(''); l.innerHTML = t });
 
     /* ================= UpShift fox: writes the prompt, the phone plays the reel ================= */
-    /* Real reels for the phone. Put MP4 files beside this page and fill src, e.g. {prompt:'…',src:'reels/01.mp4',by:'@creator'}.
-       Until a src is set, the phone shows the prompt as a text preview. */
-    const REELS = [
-      { prompt: 'Hyderabad at 2 a.m., rain on neon signboards, slow dolly through an empty street, anamorphic flare', src: '', by: '' },
-      { prompt: 'A grandmother\'s hands rolling rotis at sunrise, golden light, steam rising in slow motion', src: '', by: '' },
-      { prompt: 'A paper boat drifts down a flooded lane and the lane quietly becomes an ocean', src: '', by: '' },
-      { prompt: 'An astronaut dunking Osmania biscuits into Irani chai on the moon, Earth glowing behind', src: '', by: '' },
-      { prompt: 'Macro shot of a mango splitting open in slow motion, juice catching studio light', src: '', by: '' },
-      { prompt: 'A tiny robot learns to dance in a crowded old-city bazaar, handheld, festival colours', src: '', by: '' }
+    /* 4 Interactive Prompt-to-Reel Sessions in a continuous cycle */
+    const SESSIONS = [
+      {
+        num: 1,
+        category: '04 COFFEE & TEA CAFÉ',
+        prompt: 'Cinematic neon slow-mo: Pouring steaming hot Irani chai into a glass cup at midnight, amber reflections, 4k',
+        foxComment: 'Boom! Steaming Irani chai in 4K! ☕',
+        caption: 'Midnight Irani Chai ✨ The authentic aroma that wakes up the street.',
+        audio: 'Late Night Chai Lo-Fi • Trending',
+        likes: '28.4K',
+        comments: '1.2K',
+        shares: '4.5K',
+        bg: 'radial-gradient(circle at 50% 45%, #7a3106 0%, #2e1102 55%, #0d0501 100%)',
+        artClass: 'chai-art',
+        artHtml: '<div class="chai-glow"></div><div class="chai-bokeh b1"></div><div class="chai-bokeh b2"></div><div class="chai-bokeh b3"></div><div class="chai-cup"><div class="steam-wrap"><span class="st st1"></span><span class="st st2"></span><span class="st st3"></span></div><svg viewBox="0 0 100 130" class="cup-svg"><defs><linearGradient id="teaGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD84D"/><stop offset="40%" stop-color="#E27419"/><stop offset="100%" stop-color="#732504"/></linearGradient><linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="rgba(255,255,255,0.45)"/><stop offset="25%" stop-color="rgba(255,255,255,0.1)"/><stop offset="75%" stop-color="rgba(255,255,255,0.05)"/><stop offset="100%" stop-color="rgba(255,255,255,0.35)"/></linearGradient></defs><path d="M18 20 L25 115 Q26 122 36 122 L64 122 Q74 122 75 115 L82 20 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/><path d="M22 42 L26 114 Q27 119 36 119 L64 119 Q73 119 74 114 L78 42 Z" fill="url(#teaGrad)"/><line x1="26" y1="48" x2="74" y2="48" stroke="#FFE79A" stroke-width="2.5" stroke-linecap="round"/><line x1="28" y1="30" x2="33" y2="110" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-linecap="round"/></svg></div>'
+      },
+      {
+        num: 2,
+        category: '07 SNEAKER & FOOTWEAR',
+        prompt: 'Futuristic holographic sneaker floating in neon grid space, electric light streaks, 3D commercial',
+        foxComment: 'Check out that neon cyber sneaker drop! 🔥',
+        caption: 'Air Neo 2026 Drop 👟 Zero-gravity comfort meets cyber style.',
+        audio: 'Cyber Bass 2026 • UpShift Audio',
+        likes: '52.1K',
+        comments: '3.4K',
+        shares: '9.1K',
+        bg: 'radial-gradient(circle at 50% 45%, #800b21 0%, #200412 55%, #05040a 100%)',
+        artClass: 'sneaker-art',
+        artHtml: '<div class="cyber-grid"></div><div class="cyber-laser"></div><div class="sneaker-wrap"><svg viewBox="0 0 160 100" class="sneaker-svg"><defs><linearGradient id="snkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF2A55"/><stop offset="50%" stop-color="#E31B23"/><stop offset="100%" stop-color="#4A00E0"/></linearGradient><filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M15 65 Q25 45 60 42 Q85 32 105 20 Q120 18 128 32 L142 55 Q150 72 140 76 L25 76 Q12 76 15 65 Z" fill="url(#snkGrad)" filter="url(#neonGlow)"/><path d="M12 76 L145 76 Q150 76 148 83 L138 87 L20 87 Q12 87 12 76 Z" fill="#00F2FE" filter="url(#neonGlow)"/><path d="M45 42 L70 58 L115 48" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><circle cx="118" cy="38" r="4" fill="#00F2FE"/></svg></div>'
+      },
+      {
+        num: 3,
+        category: '05 SOLAR & CREATIVE',
+        prompt: 'Astronaut sitting on the moon drinking chai, Earth glowing blue in cosmic sky, photorealistic 8k',
+        foxComment: 'Chai in zero gravity! Unbelievable. 🚀',
+        caption: 'Chai on the Moon 🌕 Drinking Irani chai with Earth in the sky.',
+        audio: 'Cosmic Ambience • Viral Sound',
+        likes: '76.3K',
+        comments: '5.8K',
+        shares: '15.2K',
+        bg: 'radial-gradient(circle at 50% 40%, #1e1250 0%, #0d0b28 55%, #02020a 100%)',
+        artClass: 'space-art',
+        artHtml: '<div class="stars-bg"></div><div class="earth-sphere"></div><div class="moon-ground"></div><div class="astronaut-wrap"><svg viewBox="0 0 90 110" class="astro-svg"><circle cx="45" cy="28" r="18" fill="#E8EDF5" stroke="#fff" stroke-width="1.5"/><ellipse cx="48" cy="27" rx="11" ry="8" fill="#FFB300"/><ellipse cx="46" cy="25" rx="9" ry="6" fill="#1A237E"/><path d="M26 48 Q22 75 32 95 L40 95 L40 68 L50 68 L50 95 L58 95 Q68 75 64 48 Z" fill="#FFFFFF"/><rect x="28" y="44" width="34" height="26" rx="6" fill="#D6DEEB"/><path d="M22 50 L12 65 Q10 70 16 72 L26 58 Z" fill="#FFFFFF"/><path d="M68 50 L78 60 Q82 66 76 68 L64 56 Z" fill="#FFFFFF"/><circle cx="80" cy="62" r="4" fill="#FFD84D"/></svg></div>'
+      },
+      {
+        num: 4,
+        category: '01 RESTAURANT & DINING',
+        prompt: 'Macro slow-motion: Sizzling hot butter melting over tandoori paneer tikka, embers glowing, 120fps',
+        foxComment: 'Sizzling hot restaurant commercial ready! 🍢',
+        caption: 'Smoky Tandoori Perfection 🔥 Sizzling fresh from clay charcoal embers.',
+        audio: 'Sizzle & Beats • Restaurant Anthem',
+        likes: '41.8K',
+        comments: '2.1K',
+        shares: '6.7K',
+        bg: 'radial-gradient(circle at 50% 45%, #731304 0%, #350802 55%, #0a0201 100%)',
+        artClass: 'sizzle-art',
+        artHtml: '<div class="ember e1"></div><div class="ember e2"></div><div class="ember e3"></div><div class="ember e4"></div><div class="sizzle-pan"><svg viewBox="0 0 140 100" class="pan-svg"><ellipse cx="70" cy="65" rx="58" ry="24" fill="#1C1817" stroke="#3A3230" stroke-width="3"/><ellipse cx="70" cy="63" rx="50" ry="18" fill="#8B1E0F"/><ellipse cx="70" cy="63" rx="44" ry="14" fill="#D84315"/><rect x="42" y="52" width="16" height="15" rx="3" fill="#FF8F00" stroke="#BF360C" stroke-width="1.5"/><rect x="62" y="50" width="16" height="15" rx="3" fill="#FFA000" stroke="#BF360C" stroke-width="1.5"/><rect x="82" y="53" width="16" height="15" rx="3" fill="#FF8F00" stroke="#BF360C" stroke-width="1.5"/><circle cx="50" cy="56" r="2" fill="#2E110A"/><circle cx="70" cy="54" r="2" fill="#2E110A"/><circle cx="90" cy="57" r="2" fill="#2E110A"/><ellipse cx="65" cy="58" rx="8" ry="3" fill="#FFF59D" opacity="0.8"/></svg></div>'
+      }
     ];
+
     {
       const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -6951,73 +7552,223 @@ Tip: do not change or delete the file after you submit.`}
       document.addEventListener('click', e => { if (e.target.closest('[data-replay]')) { e.preventDefault(); scrollTo(0, 0); playIntro() } });
 
       /* ---- fox speech: plain lines and the live prompt card ---- */
-      const say = t => { bubble.classList.remove('prompt'); bubble.textContent = t; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop') };
-      function promptCard(label, txt, caret) { bubble.classList.add('prompt'); bubble.textContent = ''; const l = document.createElement('small'); l.textContent = label; const p = document.createElement('span'); p.textContent = txt; if (caret) p.appendChild(document.createElement('i')); bubble.append(l, p) }
-      function hop() { fox.classList.remove('cheer'); void fox.getBoundingClientRect(); fox.classList.add('cheer'); setTimeout(() => fox.classList.remove('cheer'), 1000) }
+      const say = t => {
+        bubble.classList.remove('prompt');
+        bubble.textContent = t;
+        bubble.classList.remove('pop');
+        void bubble.offsetWidth;
+        bubble.classList.add('pop');
+      };
+
+      function promptCard(label, txt, caret) {
+        bubble.classList.add('prompt');
+        bubble.textContent = '';
+        const l = document.createElement('small');
+        l.textContent = label;
+        const p = document.createElement('span');
+        p.textContent = txt;
+        if (caret) {
+          const c = document.createElement('i');
+          p.appendChild(c);
+        }
+        bubble.append(l, p);
+      }
+
+      function hop() {
+        fox.classList.remove('cheer');
+        void fox.getBoundingClientRect();
+        fox.classList.add('cheer');
+        setTimeout(() => fox.classList.remove('cheer'), 1000);
+      }
 
       /* ---- sparkles from the fox's hand to the phone while it builds ---- */
       let beamT = 0;
       const beamOff = () => clearInterval(beamT);
       function beamOn() {
-        beamOff(); if (RM) return; const cols = ['#FFD84D', '#E31B23', '#fff', '#FF6B1F']; let n = 0;
+        beamOff();
+        if (RM) return;
+        const cols = ['#FFD84D', '#E31B23', '#fff', '#FF6B1F'];
+        let n = 0;
         beamT = setInterval(() => {
-          const f = fox.getBoundingClientRect(), p = $('#screen').getBoundingClientRect(); if (f.bottom < 0 || f.top > innerHeight) return;
-          const x0 = f.left + f.width * .74, y0 = f.top + f.height * .4, x1 = p.left + p.width * (.3 + Math.random() * .4), y1 = p.top + p.height * (.3 + Math.random() * .4);
-          const b = document.createElement('span'); b.className = 'beam'; b.style.background = cols[n++ % 4]; document.body.appendChild(b);
+          const f = fox.getBoundingClientRect(), p = $('#screen').getBoundingClientRect();
+          if (f.bottom < 0 || f.top > innerHeight) return;
+          const x0 = f.left + f.width * .74, y0 = f.top + f.height * .4;
+          const x1 = p.left + p.width * (.3 + Math.random() * .4), y1 = p.top + p.height * (.3 + Math.random() * .4);
+          const b = document.createElement('span');
+          b.className = 'beam';
+          b.style.background = cols[n++ % 4];
+          document.body.appendChild(b);
           const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 60 - Math.random() * 60;
-          b.animate([{ transform: `translate(${x0}px,${y0}px) scale(.4)`, opacity: 1 }, { transform: `translate(${mx}px,${my}px) scale(1.1) rotate(180deg)`, opacity: 1, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(.5) rotate(360deg)`, opacity: 0 }], { duration: 700, easing: 'ease-in-out' }).onfinish = () => b.remove()
-        }, 90)
+          b.animate([
+            { transform: `translate(${x0}px,${y0}px) scale(.4)`, opacity: 1 },
+            { transform: `translate(${mx}px,${my}px) scale(1.1) rotate(180deg)`, opacity: 1, offset: .5 },
+            { transform: `translate(${x1}px,${y1}px) scale(.5) rotate(360deg)`, opacity: 0 }
+          ], { duration: 700, easing: 'ease-in-out' }).onfinish = () => b.remove();
+        }, 90);
       }
 
-      /* ---- the phone ---- */
-      const media = $('#media'), empty = $('#empty'), renderEl = $('#render'), rlabel = $('#rlabel'), rfill = $('#rfill'), rpct = $('#rpct'), capt = $('#capt'), cap = $('#cap'), hudPs = $('#hudPs'), loopbar = $('#loopbar'), tl = $('#tl'), segs = $('.segs b'), sound = $('#sound');
-      const PAL = ['linear-gradient(160deg,#1a0b12,#E31B23 60%,#FF9A4D)', 'linear-gradient(160deg,#111,#243B6B 55%,#FFD84D)', 'linear-gradient(160deg,#1a0b12,#6b3d1e 55%,#FFD84D)', 'linear-gradient(160deg,#0a0a14,#3a1650 55%,#FF6B1F)', 'linear-gradient(160deg,#2b0a0a,#FF8A00 55%,#FFE08A)', 'linear-gradient(160deg,#111,#E31B23 50%,#FFD84D)'];
-      const STEPS = ['Reading the prompt', 'Writing the shot list', 'Generating shots', 'Adding sound and captions'];
-      let gen = 0, ri = 0, heroVis = true, timer = 0, muted = true, flip = false;
-      new IntersectionObserver(es => { heroVis = es[0].isIntersecting; const v = $('video', media); if (v) { heroVis ? v.play().catch(() => { }) : v.pause() } }).observe($('#screen'));
-      async function typePrompt(t, my) {
-        if (RM) { promptCard('PROMPT', t, false); return true } let s = '';
-        for (const ch of t) { if (my !== gen) return false; s += ch; promptCard('WRITING PROMPT', s, true); await wait(18 + Math.random() * 26) }
-        promptCard('PROMPT SENT', t, false); return my === gen
+      /* ---- the phone controller ---- */
+      const media = $('#media'), empty = $('#empty'), renderEl = $('#render');
+      const rlabel = $('#rlabel'), rfill = $('#rfill'), rpct = $('#rpct');
+      const hudPs = $('#hudPs'), segs = $('.segs b');
+      let gen = 0, currentIdx = 0, heroVis = true, timer = 0;
+
+      heroVis = true;
+
+      function showReel(s) {
+        media.textContent = '';
+        const card = document.createElement('div');
+        card.className = 'reel-card';
+        card.style.background = s.bg;
+
+        card.innerHTML = `
+          <div class="reel-cam">
+            <div class="reel-art ${s.artClass}">${s.artHtml}</div>
+          </div>
+          <div class="reel-top-bar">
+            <div class="reel-pill">${s.category}</div>
+          </div>
+          <div class="reel-center"></div>
+          <div class="reel-rail">
+            <button class="rail-btn" type="button" aria-label="Like reel">
+              <svg viewBox="0 0 24 24" fill="#FF2A55"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>${s.likes}</span>
+            </button>
+            <button class="rail-btn" type="button" aria-label="Comments">
+              <svg viewBox="0 0 24 24" fill="#fff"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>${s.comments}</span>
+            </button>
+            <button class="rail-btn" type="button" aria-label="Share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>${s.shares}</span>
+            </button>
+            <div class="vinyl-disc">
+              <div class="vinyl-core"></div>
+            </div>
+          </div>
+          <div class="reel-bottom">
+            <div class="reel-creator">
+              <span>@theaischool</span>
+              <span class="creator-badge">✓</span>
+            </div>
+            <p class="reel-caption-txt">${s.caption}</p>
+            <div class="reel-audio-bar">
+              <div class="eq-waves">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+              <span>${s.audio}</span>
+            </div>
+          </div>
+        `;
+        media.appendChild(card);
+        hudPs.textContent = `Reel 0${s.num} / 04`;
+
+        // Animate story progress bar
+        const dur = 6500;
+        const t0 = performance.now();
+        const tick = () => {
+          const k = Math.min(1, (performance.now() - t0) / dur);
+          segs.forEach((b, j) => b.style.width = Math.max(0, Math.min(1, k * 3 - j)) * 100 + '%');
+          if (k < 1 && media.firstChild) requestAnimationFrame(tick);
+        };
+        tick();
       }
-      async function render(my) {
-        empty.classList.add('off'); renderEl.classList.add('on'); beamOn();
-        for (let i = 0; i < STEPS.length; i++) { if (my !== gen) { beamOff(); return false } rlabel.textContent = STEPS[i]; const pc = Math.round((i + 1) / STEPS.length * 100); rfill.style.width = pc + '%'; rpct.textContent = pc + '%'; await wait(RM ? 60 : 520) }
-        beamOff(); renderEl.classList.remove('on'); return my === gen
-      }
-      function show(r, i) {
-        media.textContent = ''; let dur = 8000;
-        if (r.src) {
-          const v = document.createElement('video'); v.src = r.src; v.muted = muted; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); media.appendChild(v); v.play().catch(() => { }); sound.hidden = false; dur = 12000;
-          capt.textContent = r.by || 'Made with AI'; cap.hidden = false
+
+      async function runSession(idx) {
+        clearTimeout(timer);
+        const my = ++gen;
+        currentIdx = idx;
+        // Keep animation running smoothly
+
+        const s = SESSIONS[idx % SESSIONS.length];
+
+        // 1. Reset state: show empty slate on phone
+        empty.classList.remove('off');
+        renderEl.classList.remove('on');
+        media.textContent = '';
+        hudPs.textContent = 'Writing...';
+
+        // 2. Fox types the prompt in the bubble
+        const label = `SESSION ${s.num} OF 4 · PROMPT`;
+        if (RM) {
+          promptCard(label, s.prompt, false);
+        } else {
+          let typed = '';
+          for (const ch of s.prompt) {
+            if (my !== gen) return;
+            typed += ch;
+            promptCard(label, typed, true);
+            await wait(18 + Math.random() * 20);
+          }
         }
-        else {
-          sound.hidden = true; const c = document.createElement('div'); c.className = 'rcard'; c.style.background = PAL[i % PAL.length];
-          const tag = document.createElement('span'); tag.className = 'rtag'; tag.textContent = 'PROMPT PREVIEW';
-          const w = document.createElement('div'); w.className = 'rwords'; r.prompt.split(/\s+/).slice(0, 11).forEach((x, k) => { const s = document.createElement('span'); s.textContent = x; s.style.animationDelay = (k * .15) + 's'; w.appendChild(s) });
-          c.append(tag, w); media.appendChild(c); cap.hidden = true
+        if (my !== gen) return;
+
+        // Prompt finished typing!
+        promptCard('PROMPT SENT ⚡', s.prompt, false);
+        hop();
+        await wait(RM ? 0 : 350);
+        if (my !== gen) return;
+
+        // 3. Phone loading for 1 second
+        empty.classList.add('off');
+        renderEl.classList.add('on');
+        rlabel.textContent = 'Generating Reel...';
+        rfill.style.width = '0%';
+        rpct.textContent = '0%';
+        beamOn();
+
+        const loadStart = performance.now();
+        const loadDuration = 1000; // Exactly 1.0s loading
+        while (performance.now() - loadStart < loadDuration) {
+          if (my !== gen) { beamOff(); return; }
+          const p = Math.min(100, Math.round(((performance.now() - loadStart) / loadDuration) * 100));
+          rfill.style.width = p + '%';
+          rpct.textContent = p + '%';
+          await wait(30);
         }
-        hudPs.textContent = 'Reel ' + String(i + 1).padStart(2, '0');
-        [loopbar, tl].forEach(el => el.style.setProperty('--dur', dur + 'ms')); flip = !flip; loopbar.classList.toggle('b', flip); tl.classList.toggle('b', flip);
-        const t0 = performance.now(); const tick = () => { const k = Math.min(1, (performance.now() - t0) / dur); segs.forEach((b, j) => b.style.width = Math.max(0, Math.min(1, k * 3 - j)) * 100 + '%'); if (k < 1 && media.firstChild) requestAnimationFrame(tick) }; tick();
-        return dur
+        rfill.style.width = '100%';
+        rpct.textContent = '100%';
+        beamOff();
+        renderEl.classList.remove('on');
+        if (my !== gen) return;
+
+        // 4. Show the animated reel
+        showReel(s);
+        say(s.foxComment);
+
+        // Play reel for 6.5s then loop to next session
+        timer = setTimeout(() => {
+          if (my === gen) {
+            runSession((idx + 1) % SESSIONS.length);
+          }
+        }, 6500);
       }
-      async function nextReel() {
-        clearTimeout(timer); const my = ++gen;
-        if (!heroVis) { timer = setTimeout(nextReel, 1200); return }
-        const i = ri++ % REELS.length, r = REELS[i];
-        if (!(await typePrompt(r.prompt, my))) return; await wait(RM ? 0 : 350); if (my !== gen) return;
-        if (!(await render(my))) return; hop();
-        const dur = show(r, i); timer = setTimeout(() => { if (my === gen) nextReel() }, dur)
-      }
-      foxbtn.addEventListener('click', () => { say('Okay, new idea coming up…'); setTimeout(nextReel, 500) });
-      sound.addEventListener('click', () => { muted = !muted; const v = $('video', media); if (v) { v.muted = muted; if (!muted) v.play().catch(() => { }) } sound.textContent = muted ? 'Sound on' : 'Mute' });
-      $('#screen').addEventListener('dblclick', e => { if (RM || e.target.closest('button')) return; const sc = $('#screen'), r = sc.getBoundingClientRect(), h = document.createElement('span'); h.className = 'hrt'; h.textContent = '♥'; h.style.left = (e.clientX - r.left) + 'px'; h.style.top = (e.clientY - r.top) + 'px'; sc.appendChild(h); setTimeout(() => h.remove(), 850) });
-      say("Hi! I'm the UpShift fox. I write the first prompt.");
-      introDone.then(() => wait(RM ? 0 : 700)).then(nextReel);
+
+      foxbtn.addEventListener('click', () => {
+        say('Skipping to next prompt… ⚡');
+        setTimeout(() => runSession((currentIdx + 1) % SESSIONS.length), 400);
+      });
+
+      $('#screen').addEventListener('dblclick', e => {
+        if (RM || e.target.closest('button')) return;
+        const sc = $('#screen'), r = sc.getBoundingClientRect(), h = document.createElement('span');
+        h.className = 'hrt';
+        h.textContent = '♥';
+        h.style.left = (e.clientX - r.left) + 'px';
+        h.style.top = (e.clientY - r.top) + 'px';
+        sc.appendChild(h);
+        setTimeout(() => h.remove(), 850);
+      });
+
+      // Initial state: Fox greets initially, phone shows empty placeholder
+      say("Hi! I'm the UpShift fox. Watch me turn a prompt into a reel.");
+      setTimeout(() => runSession(0), 1200);
 
       /* ---- slate claps when it comes into view; prize pool from CONFIG ---- */
-      const slate = $('#slate'); if (slate) {
+      const slate = document.getElementById('slate'); if (slate) {
         $('#slatePool').textContent = inr(CONFIG.prizePool);
         new IntersectionObserver(es => { if (es[0].isIntersecting) { slate.classList.remove('clapped'); void slate.offsetWidth; slate.classList.add('clapped') } }, { threshold: .6 }).observe(slate);
         slate.addEventListener('mouseenter', () => { slate.classList.remove('clapped'); void slate.offsetWidth; slate.classList.add('clapped') })
