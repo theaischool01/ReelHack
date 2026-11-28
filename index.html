@@ -1145,12 +1145,12 @@
     }
 
     .node.dark {
-      background: var(--ink);
-      color: #fff
+      background: var(--blush);
+      color: var(--slate);
     }
 
     .node.dark p {
-      color: #b4bccb
+      color: var(--slate);
     }
 
     .node.dark .tag {
@@ -4364,7 +4364,15 @@
     }
 
     .hk2 .sticker {
-      background: var(--paper)
+      background: var(--paper);
+      font-size: 19px;
+      padding: 12px 28px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: .08em;
+      display: inline-block;
     }
 
     .hk2 h2 {
@@ -4408,24 +4416,48 @@
       border: 2px solid var(--ink);
       background: repeating-linear-gradient(-45deg, #fff 0 22px, #111 22px 44px);
       transform-origin: 8% 100%;
-      transform: rotate(-12deg)
+      transform: rotate(0deg);
+      transition: transform .15s ease-out;
     }
 
-    .slate.clapped .clapbar {
-      animation: clap .55s cubic-bezier(.5, 0, .4, 1.6) forwards
+    .slate.clapped .clapbar,
+    .slate.clapping .clapbar {
+      animation: clapperSlap .65s cubic-bezier(.17, .89, .32, 1.4) forwards;
+    }
+
+    @keyframes clapperSlap {
+      0% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(-32deg);
+      }
+      50% {
+        transform: rotate(3deg);
+      }
+      72% {
+        transform: rotate(-4deg);
+      }
+      100% {
+        transform: rotate(0deg);
+      }
     }
 
     @keyframes clap {
       0% {
-        transform: rotate(-12deg)
+        transform: rotate(0deg);
       }
-
-      60% {
-        transform: rotate(1deg)
+      25% {
+        transform: rotate(-32deg);
       }
-
+      50% {
+        transform: rotate(3deg);
+      }
+      72% {
+        transform: rotate(-4deg);
+      }
       100% {
-        transform: rotate(0)
+        transform: rotate(0deg);
       }
     }
 
@@ -4964,10 +4996,10 @@
           <h1><span class="event"><span class="ev-name">ReelHack <em>Season 01</em></span><span class="ev-sub">UpShift's
                 AI video <b class="hkw">hackathon</b> for ReelRush talent · THE AI SCHOOL</span></span>Don't just scroll
             videos, <mark>make one.</mark></h1>
-          <p class="sub">Pick a challenge and turn your idea into a 60-second reel with AI.
-            Showcase your creativity and compete for cash rewards and exciting internship opportunities.</p>
-          <p class="desc">No editing background needed. Pick a challenge, write your script, build frames, generate
-            clips with AI, add sound and finish a video made to stop the scroll, in three simple stages.</p>
+          <p class="sub">Turn your ideas into 60-second AI reels and compete for cash rewards and exciting internship
+            opportunities.</p>
+          <p class="desc">No editing experience needed. Bring your creativity to life using AI in three simple stages.
+          </p>
           <div class="cta-row">
             <a class="btn red" href="#join" data-form="register">Register Now →</a>
             <a class="btn" href="#problems" data-go="problems">Explore Problem Statements</a>
@@ -5033,7 +5065,7 @@
             <span class="eyebrow">Prize pool</span>
             <h2 class="h2">Get Paid & Unlock Internship Opportunities</h2>
             <div class="total" id="total"><small>Proposed total prize pool</small><span id="totalAmt"></span></div>
-            <p class="lead">Cash rewards for the best videos, plus a shot at internship opportunities every season.</p>
+            <p class="lead">Showcase your talent, win cash rewards and explore exiting internship opportunities.</p>
           </div>
           <svg class="trophy" viewBox="0 0 200 240" role="img" aria-label="Golden trophy">
             <path d="M48 30h104v50c0 30-22 52-52 52S48 110 48 80Z" fill="#FFD84D" stroke="#fff" stroke-width="5"
@@ -5049,7 +5081,7 @@
         </div>
         <div class="intern">
           <div>
-            <h3>Get Paid & Unlock Internship Opportunities</h3>
+            <h3>Internship shortlist, every season</h3>
             <p>Standout creators from each season get a chance to win cash rewards and unlock exciting internship
               opportunities based on their creativity and performance.</p>
           </div>
@@ -5086,8 +5118,8 @@
               <li>Your challenge is locked in</li>
             </ul><span class="chipo">Nothing to upload yet</span>
           </li>
-          <li class="node"><span class="tag">Stage 1</span>
-            <div class="ico" style="background:#FFF1F2"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <li class="node dark"><span class="tag">Stage 1</span>
+            <div class="ico" style="background:#ca2c37"><svg viewBox="0 0 56 56" aria-hidden="true">
                 <rect x="12" y="6" width="32" height="44" rx="5" fill="#fff" stroke="#111" stroke-width="3" />
                 <path d="M19 18h18M19 26h18M19 34h11" stroke="#111" stroke-width="3" stroke-linecap="round" />
                 <path d="M36 38l9-9 4 4-9 9-5 1Z" fill="#E31B23" stroke="#111" stroke-width="2.5"
@@ -5887,61 +5919,7 @@
       </div>
     </section>
 
-    <!-- CERTIFICATES -->
-    <section class="sec" id="certificates">
-      <div class="wrap cert-grid">
-        <div class="cert-art">
-          <svg viewBox="0 0 480 340" role="img" aria-label="Sample participation certificate">
-            <rect width="480" height="340" rx="10" fill="#fff" />
-            <rect x="14" y="14" width="452" height="312" rx="6" fill="none" stroke="#111" stroke-width="3" />
-            <rect x="24" y="24" width="432" height="292" rx="3" fill="none" stroke="#E31B23" stroke-width="1.5"
-              stroke-dasharray="5 5" />
-            <rect x="40" y="42" width="30" height="30" rx="8" fill="#E31B23" stroke="#111" stroke-width="2.5" /><text
-              x="55" y="62" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="10"
-              fill="#fff">TAS</text>
-            <text x="80" y="62" font-family="Arial Black,sans-serif" font-size="13" fill="#111">THE AI SCHOOL</text>
-            <text x="240" y="118" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="26"
-              fill="#111">CERTIFICATE</text>
-            <text x="240" y="140" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3"
-              fill="#E31B23">OF PARTICIPATION</text>
-            <text x="240" y="176" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748B">This
-              certifies that</text>
-            <text x="240" y="208" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26"
-              fill="#111">Your Name Here</text>
-            <line x1="130" y1="218" x2="350" y2="218" stroke="#111" stroke-width="1.5" />
-            <text x="240" y="242" text-anchor="middle" font-family="sans-serif" font-size="10.5"
-              fill="#64748B">completed ReelHack, the AI Video Hackathon</text>
-            <circle cx="400" cy="262" r="26" fill="#FFD84D" stroke="#111" stroke-width="2.5" />
-            <path d="M400 248l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#E31B23" />
-            <line x1="60" y1="282" x2="160" y2="282" stroke="#111" /><text x="110" y="298" text-anchor="middle"
-              font-family="monospace" font-size="8.5" fill="#64748B">PROGRAMME LEAD, THE AI SCHOOL</text>
-            <text x="240" y="40" text-anchor="middle" font-family="monospace" font-size="9" fill="#E31B23"
-              opacity=".0">.</text>
-            <g transform="rotate(-14 110 160)">
-              <rect x="52" y="146" width="116" height="26" rx="5" fill="none" stroke="#E31B23" stroke-width="2.5" />
-              <text x="110" y="165" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13"
-                letter-spacing="3" fill="#E31B23">SAMPLE</text>
-            </g>
-          </svg>
-        </div>
-        <div>
-          <span class="eyebrow">Certificates</span>
-          <h2 class="h2">Create something amazing. Get recognised.</h2>
-          <p class="lead">Eligible participants receive a digital participation certificate from THE AI SCHOOL, a proof
-            of work you can add to LinkedIn and your portfolio.</p>
-          <ul class="ticks">
-            <li>Complete the required submissions for the season you joined.</li>
-            <li>Follow the content and originality rules in the published ReelHack terms.</li>
-            <li>Receive your digital certificate by email once eligibility is verified.</li>
-          </ul>
-          <p class="disc">Certificate eligibility is subject to successful submission and the organiser's rules. It is
-            confirmed only after verification.</p>
-        </div>
-      </div>
-      <div class="wrap tagwrap">
-        <p class="tagline alt">Proof of work beats a bullet point on your CV.</p>
-      </div>
-    </section>
+    
 
     <!-- RULES -->
     <section class="sec" id="rules">
@@ -6087,600 +6065,617 @@
   <script>
 
 
-/* ---------- CONFIG: edit here ---------- */
-const CONFIG = {
-  supabaseUrl: 'https://izyvlpzxksbbkozobchq.supabase.co',
-  supabaseAnonKey: 'sb_publishable_X2YT7YUlj4bC184ApIbWtg_TaKQ90cC',
-  apiBase: '',
-  prizePool: 100000,
-  prizes: [
-    {k:'Winner', amt:50000, note:'Best video of the season.', win:true},
-    {k:'1st Runner-Up', amt:25000, note:'Second place.'},
-    {k:'2nd Runner-Up', amt:15000, note:'Third place.'},
-    {k:'Special Awards', amt:10000, note:'Standout categories chosen by the organiser.'}
-  ],
-  dates:{regOpens:'',regCloses:'',results:'',submitDays:10,cutoff:'11:59 PM IST'},
-  limits:{docMB:50, imgMB:50, clipMB:200, videoMB:200, videoMin:40, videoMax:60}
-};
-const TOOLS=['Veo','Sora','Runway','Kling','Pika','Luma Dream Machine','Midjourney','Hailuo','Higgsfield','ElevenLabs','Suno','CapCut','DaVinci Resolve','Premiere Pro'];
-const PS=[
- {id:'PS01',name:'Restaurant',cat:'Food & Drink',tone:'#FFD84D',prob:'Great food. Empty tables on weeknights.',d:'Make a mouth-watering reel that gets people to book a table.',tip:'Open on the empty table. End on a full one.'},
- {id:'PS02',name:'Coffee & Tea Café',cat:'Food & Drink',tone:'#FFF1F2',prob:'People come once for the photo and never come back.',d:'Show the vibe, the brew and the reason to visit again.',tip:'Show the second visit, not the first.'},
- {id:'PS03',name:'Car Decors',cat:'Automotive',tone:'#D9ECFF',prob:"Customers can't picture the upgrade until it's done.",d:'Turn car accessories and interiors into a scroll-stopping reveal.',tip:'A before-and-after in one swipe does the selling.'},
- {id:'PS04',name:'Sneaker & Footwear Store',cat:'Fashion & Retail',tone:'#E31B23',dark:true,prob:'New stock lands and nobody hears about it.',d:'Build the hype for a fresh sneaker drop.',tip:'Treat the drop like a countdown.'},
- {id:'PS05',name:'Beauty Salon',cat:'Beauty & Wellness',tone:'#FFE0EC',prob:"Nobody trusts a salon they haven't tried.",d:'Show the glow-up with a before-and-after story.',tip:"Let the customer's reaction do the talking."},
- {id:'PS06',name:'Furniture Store',cat:'Home & Living',tone:'#111111',dark:true,prob:'Sofas look boring online. In the store, people love them.',d:'Make a room feel like home before anyone walks in.',tip:'Build the whole room around one cosy moment.'},
- {id:'PS07',name:'Clothing Boutique',cat:'Fashion & Retail',tone:'#FFF1F2',prob:"Big brands get the attention. Local designers don't.",d:'Showcase a new collection with a fashion-forward reel.',tip:'Give the designer a face and a story.'},
- {id:'PS08',name:'Solar Solutions',cat:'Clean Energy',tone:'#CFEBFF',prob:'People think solar is expensive and complicated.',d:'Explain solar savings in a clear, engaging 60 seconds.',tip:'Make the savings real: one bill, one family.'},
- {id:'PS09',name:'Gym & Fitness Centre',cat:'Health & Fitness',tone:'#FFD84D',prob:'Sign-ups spike in January, then everyone quits.',d:'Motivate people to join, and stay, with a transformation story.',tip:'Day 1 versus day 30 beats any slogan.'},
- {id:'PS10',name:'Laundry Services',cat:'Home Services',tone:'#D9ECFF',prob:"Nobody thinks laundry is worth paying for, until they try it.",d:'Make everyday laundry fresh, fast and fun to watch.',tip:'Make the time saved the hero, not the machine.'}
-];
-const STAGES={
- 1:{title:'Stage 1: Concept to Screenplay',fields:[
-   {key:'doc1',label:'Upload Stage 1 Document',type:'doc',help:'One file with your idea, script and screenplay.'}]},
- 2:{title:'Stage 2: Frames to Motion',fields:[
-   {key:'doc2',label:'Upload Stage 2 Document',type:'doc',help:'One file with your key frames, links to your AI video clips, and the prompts and tools you used.'}]},
- 3:{title:'Stage 3: Sound to Screen',fields:[
-   {key:'video',label:'Final Video: Upload MP4 or Paste a Drive Link',type:'video',link:true,help:'Upload your MP4, or paste a Google Drive link set to "Anyone with the link can view". Uploaded videos must be 40–60 seconds.'}]}
-};
-const TYPES={
- doc:{ext:['pdf','docx'],mb:CONFIG.limits.docMB,hint:'PDF or DOCX'},
- frames:{ext:['pdf','docx','jpg','jpeg','png','zip'],mb:CONFIG.limits.imgMB,hint:'PDF, DOCX, JPG, PNG or ZIP'},
- clips:{ext:['mp4','mov','zip'],mb:CONFIG.limits.clipMB,hint:'MP4, MOV or ZIP'},
- video:{ext:['mp4'],mb:CONFIG.limits.videoMB,hint:'MP4 only'}
-};
-
-/* ---------- helpers ---------- */
-const $$ = (s, r = document) => [...(r || document).querySelectorAll(s)];
-const $ = (s, r = document) => {
-  const root = r || document;
-  const all = [...root.querySelectorAll(s)];
-  const first = all[0];
-  if (!first) {
-    const dummy = {
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false },
-      setAttribute: () => {},
-      getAttribute: () => null,
-      removeAttribute: () => {},
-      style: {},
-      scrollIntoView: () => {},
-      focus: () => {},
-      blur: () => {},
-      click: () => {},
-      value: '',
-      checked: false,
-      hidden: false,
-      textContent: '',
-      innerHTML: '',
-      innerText: '',
-      disabled: false
+    /* ---------- CONFIG: edit here ---------- */
+    const CONFIG = {
+      supabaseUrl: 'https://izyvlpzxksbbkozobchq.supabase.co',
+      supabaseAnonKey: 'sb_publishable_X2YT7YUlj4bC184ApIbWtg_TaKQ90cC',
+      apiBase: '',
+      prizePool: 100000,
+      prizes: [
+        { k: 'Winner', amt: 50000, note: 'Best video of the season.', win: true },
+        { k: '1st Runner-Up', amt: 25000, note: 'Second place.' },
+        { k: '2nd Runner-Up', amt: 15000, note: 'Third place.' },
+        { k: 'Special Awards', amt: 10000, note: 'Standout categories chosen by the organiser.' }
+      ],
+      dates: { regOpens: '', regCloses: '', results: '', submitDays: 10, cutoff: '11:59 PM IST' },
+      limits: { docMB: 50, imgMB: 50, clipMB: 200, videoMB: 200, videoMin: 40, videoMax: 60 }
     };
-    return new Proxy(dummy, {
-      get(t, prop) {
-        if (prop === 'forEach') return (fn, thisArg) => all.forEach(fn, thisArg);
-        if (prop === 'map') return (fn, thisArg) => all.map(fn, thisArg);
-        if (prop === 'filter') return (fn, thisArg) => all.filter(fn, thisArg);
-        if (prop === 'length') return 0;
-        if (prop === Symbol.iterator) return () => all[Symbol.iterator]();
-        const val = t[prop];
-        if (typeof val === 'function') return val.bind(t);
-        return val;
+    const TOOLS = ['Veo', 'Sora', 'Runway', 'Kling', 'Pika', 'Luma Dream Machine', 'Midjourney', 'Hailuo', 'Higgsfield', 'ElevenLabs', 'Suno', 'CapCut', 'DaVinci Resolve', 'Premiere Pro'];
+    const PS = [
+      { id: 'PS01', name: 'Restaurant', cat: 'Food & Drink', tone: '#FFD84D', prob: 'Great food. Empty tables on weeknights.', d: 'Make a mouth-watering reel that gets people to book a table.', tip: 'Open on the empty table. End on a full one.' },
+      { id: 'PS02', name: 'Coffee & Tea Café', cat: 'Food & Drink', tone: '#FFF1F2', prob: 'People come once for the photo and never come back.', d: 'Show the vibe, the brew and the reason to visit again.', tip: 'Show the second visit, not the first.' },
+      { id: 'PS03', name: 'Car Decors', cat: 'Automotive', tone: '#D9ECFF', prob: "Customers can't picture the upgrade until it's done.", d: 'Turn car accessories and interiors into a scroll-stopping reveal.', tip: 'A before-and-after in one swipe does the selling.' },
+      { id: 'PS04', name: 'Sneaker & Footwear Store', cat: 'Fashion & Retail', tone: '#E31B23', dark: true, prob: 'New stock lands and nobody hears about it.', d: 'Build the hype for a fresh sneaker drop.', tip: 'Treat the drop like a countdown.' },
+      { id: 'PS05', name: 'Beauty Salon', cat: 'Beauty & Wellness', tone: '#FFE0EC', prob: "Nobody trusts a salon they haven't tried.", d: 'Show the glow-up with a before-and-after story.', tip: "Let the customer's reaction do the talking." },
+      { id: 'PS06', name: 'Furniture Store', cat: 'Home & Living', tone: '#111111', dark: true, prob: 'Sofas look boring online. In the store, people love them.', d: 'Make a room feel like home before anyone walks in.', tip: 'Build the whole room around one cosy moment.' },
+      { id: 'PS07', name: 'Clothing Boutique', cat: 'Fashion & Retail', tone: '#FFF1F2', prob: "Big brands get the attention. Local designers don't.", d: 'Showcase a new collection with a fashion-forward reel.', tip: 'Give the designer a face and a story.' },
+      { id: 'PS08', name: 'Solar Solutions', cat: 'Clean Energy', tone: '#CFEBFF', prob: 'People think solar is expensive and complicated.', d: 'Explain solar savings in a clear, engaging 60 seconds.', tip: 'Make the savings real: one bill, one family.' },
+      { id: 'PS09', name: 'Gym & Fitness Centre', cat: 'Health & Fitness', tone: '#FFD84D', prob: 'Sign-ups spike in January, then everyone quits.', d: 'Motivate people to join, and stay, with a transformation story.', tip: 'Day 1 versus day 30 beats any slogan.' },
+      { id: 'PS10', name: 'Laundry Services', cat: 'Home Services', tone: '#D9ECFF', prob: "Nobody thinks laundry is worth paying for, until they try it.", d: 'Make everyday laundry fresh, fast and fun to watch.', tip: 'Make the time saved the hero, not the machine.' }
+    ];
+    const STAGES = {
+      1: {
+        title: 'Stage 1: Concept to Screenplay', fields: [
+          { key: 'doc1', label: 'Upload Stage 1 Document', type: 'doc', help: 'One file with your idea, script and screenplay.' }]
       },
-      set(t, prop, val) {
-        t[prop] = val;
-        return true;
+      2: {
+        title: 'Stage 2: Frames to Motion', fields: [
+          { key: 'doc2', label: 'Upload Stage 2 Document', type: 'doc', help: 'One file with your key frames, links to your AI video clips, and the prompts and tools you used.' }]
+      },
+      3: {
+        title: 'Stage 3: Sound to Screen', fields: [
+          { key: 'video', label: 'Final Video: Upload MP4 or Paste a Drive Link', type: 'video', link: true, help: 'Upload your MP4, or paste a Google Drive link set to "Anyone with the link can view". Uploaded videos must be 40–60 seconds.' }]
       }
-    });
-  }
-  return new Proxy(first, {
-    get(t, prop) {
-      if (prop === 'forEach') return (fn, thisArg) => all.forEach(fn, thisArg);
-      if (prop === 'map') return (fn, thisArg) => all.map(fn, thisArg);
-      if (prop === 'filter') return (fn, thisArg) => all.filter(fn, thisArg);
-      if (prop === 'length') return all.length;
-      if (typeof prop === 'string' && !isNaN(prop)) return all[prop];
-      if (prop === Symbol.iterator) return () => all[Symbol.iterator]();
-      const val = t[prop];
-      if (typeof val === 'function') return val.bind(t);
-      return val;
-    },
-    set(t, prop, value) {
-      t[prop] = value;
-      return true;
-    }
-  });
-};
-const inr=n=>'₹'+n.toLocaleString('en-IN');
-const state={ps:'',files:{},timers:{}};
-const mem={};
-function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||'null')}localStorage.setItem(k,JSON.stringify(v))}catch(e){if(v===undefined)return mem[k]||null;mem[k]=v}}
-function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});closeMenu()}
-function closeMenu(){$('#menu').classList.remove('open');const b=$('#burger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')}
-function setErr(wrap,msg){
-  const f=typeof wrap==='string'?$(`[data-f="${wrap}"]`):wrap;if(!f)return;
-  const e=$('.err',f);if(e)e.textContent=msg||'';f.classList.toggle('bad',!!msg);
-  const inp=$('input,select',f);if(inp){inp.setAttribute('aria-invalid',msg?'true':'false')}
-}
-function rid(n){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const c=window.crypto&&crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(n)):Array.from({length:n},()=>Math.random()*256);for(let i=0;i<n;i++)s+=a[c[i]%a.length];return s}
-/* Supabase RPC API caller */
-async function api(path, body) {
-  if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
-    const rpcName = path.replace(/^\//, '');
-    const url = CONFIG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/' + rpcName;
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': CONFIG.supabaseAnonKey,
-        'Authorization': 'Bearer ' + CONFIG.supabaseAnonKey
-      },
-      body: JSON.stringify(body)
-    });
-    const resData = await r.json().catch(() => null);
-    if (!r.ok) {
-      const errMessage = (resData && (resData.message || resData.error || resData.hint)) || ('Error ' + r.status);
-      const e = new Error(errMessage);
-      e.response = resData;
-      throw e;
-    }
-    return resData;
-  }
-  if (!CONFIG.apiBase) return null;
-  const r = await fetch(CONFIG.apiBase + path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  });
-  if (!r.ok) throw new Error('Server error ' + r.status);
-  return r.json();
-}
-function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1500)};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Select and copy'})}else{btn.textContent='Select and copy'}}
+    };
+    const TYPES = {
+      doc: { ext: ['pdf', 'docx'], mb: CONFIG.limits.docMB, hint: 'PDF or DOCX' },
+      frames: { ext: ['pdf', 'docx', 'jpg', 'jpeg', 'png', 'zip'], mb: CONFIG.limits.imgMB, hint: 'PDF, DOCX, JPG, PNG or ZIP' },
+      clips: { ext: ['mp4', 'mov', 'zip'], mb: CONFIG.limits.clipMB, hint: 'MP4, MOV or ZIP' },
+      video: { ext: ['mp4'], mb: CONFIG.limits.videoMB, hint: 'MP4 only' }
+    };
 
-/* ---------- static renders ---------- */
-$('#totalAmt').textContent=inr(CONFIG.prizePool);
-$('#pgrid').innerHTML=CONFIG.prizes.map((p,i)=>`<article class="pcard${p.win?' win':''}"><div class="medal">${i===0?'🏆 ':''}${p.k}</div><div class="amt">${inr(p.amt)}</div><p>${p.note}</p></article>`).join('');
-const tk=TOOLS.map(t=>`<span>${t}</span>`).join('');
-$('#lane').innerHTML=tk+tk;
-$('#psGrid').innerHTML=PS.map(p=>`<article class="ps ps3" id="card-${p.id}"><span class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#E31B23" stroke="#111" stroke-width="2.5"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
- <div class="ps-top${p.dark?' dk':''}" style="background:${p.tone}"><span class="id">${p.id}</span><span class="cat">${p.cat}</span><span class="big" aria-hidden="true">${p.id.slice(2)}</span></div>
+    /* ---------- helpers ---------- */
+    const $$ = (s, r = document) => [...(r || document).querySelectorAll(s)];
+    const $ = (s, r = document) => {
+      const root = r || document;
+      const all = [...root.querySelectorAll(s)];
+      const first = all[0];
+      if (!first) {
+        const dummy = {
+          addEventListener: () => { },
+          removeEventListener: () => { },
+          classList: { add: () => { }, remove: () => { }, toggle: () => { }, contains: () => false },
+          setAttribute: () => { },
+          getAttribute: () => null,
+          removeAttribute: () => { },
+          style: {},
+          scrollIntoView: () => { },
+          focus: () => { },
+          blur: () => { },
+          click: () => { },
+          value: '',
+          checked: false,
+          hidden: false,
+          textContent: '',
+          innerHTML: '',
+          innerText: '',
+          disabled: false
+        };
+        return new Proxy(dummy, {
+          get(t, prop) {
+            if (prop === 'forEach') return (fn, thisArg) => all.forEach(fn, thisArg);
+            if (prop === 'map') return (fn, thisArg) => all.map(fn, thisArg);
+            if (prop === 'filter') return (fn, thisArg) => all.filter(fn, thisArg);
+            if (prop === 'length') return 0;
+            if (prop === Symbol.iterator) return () => all[Symbol.iterator]();
+            const val = t[prop];
+            if (typeof val === 'function') return val.bind(t);
+            return val;
+          },
+          set(t, prop, val) {
+            t[prop] = val;
+            return true;
+          }
+        });
+      }
+      return new Proxy(first, {
+        get(t, prop) {
+          if (prop === 'forEach') return (fn, thisArg) => all.forEach(fn, thisArg);
+          if (prop === 'map') return (fn, thisArg) => all.map(fn, thisArg);
+          if (prop === 'filter') return (fn, thisArg) => all.filter(fn, thisArg);
+          if (prop === 'length') return all.length;
+          if (typeof prop === 'string' && !isNaN(prop)) return all[prop];
+          if (prop === Symbol.iterator) return () => all[Symbol.iterator]();
+          const val = t[prop];
+          if (typeof val === 'function') return val.bind(t);
+          return val;
+        },
+        set(t, prop, value) {
+          t[prop] = value;
+          return true;
+        }
+      });
+    };
+    const inr = n => '₹' + n.toLocaleString('en-IN');
+    const state = { ps: '', files: {}, timers: {} };
+    const mem = {};
+    function store(k, v) { try { if (v === undefined) { return JSON.parse(localStorage.getItem(k) || 'null') } localStorage.setItem(k, JSON.stringify(v)) } catch (e) { if (v === undefined) return mem[k] || null; mem[k] = v } }
+    function go(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); closeMenu() }
+    function closeMenu() { $('#menu').classList.remove('open'); const b = $('#burger'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Open menu') }
+    function setErr(wrap, msg) {
+      const f = typeof wrap === 'string' ? $(`[data-f="${wrap}"]`) : wrap; if (!f) return;
+      const e = $('.err', f); if (e) e.textContent = msg || ''; f.classList.toggle('bad', !!msg);
+      const inp = $('input,select', f); if (inp) { inp.setAttribute('aria-invalid', msg ? 'true' : 'false') }
+    }
+    function rid(n) { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; const c = window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(n)) : Array.from({ length: n }, () => Math.random() * 256); for (let i = 0; i < n; i++)s += a[c[i] % a.length]; return s }
+    /* Supabase RPC API caller */
+    async function api(path, body) {
+      if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
+        const rpcName = path.replace(/^\//, '');
+        const url = CONFIG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/' + rpcName;
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': CONFIG.supabaseAnonKey,
+            'Authorization': 'Bearer ' + CONFIG.supabaseAnonKey
+          },
+          body: JSON.stringify(body)
+        });
+        const resData = await r.json().catch(() => null);
+        if (!r.ok) {
+          const errMessage = (resData && (resData.message || resData.error || resData.hint)) || ('Error ' + r.status);
+          const e = new Error(errMessage);
+          e.response = resData;
+          throw e;
+        }
+        return resData;
+      }
+      if (!CONFIG.apiBase) return null;
+      const r = await fetch(CONFIG.apiBase + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!r.ok) throw new Error('Server error ' + r.status);
+      return r.json();
+    }
+    function copy(text, btn) {
+      const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = o, 1500) };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, () => { btn.textContent = 'Select and copy' }) } else { btn.textContent = 'Select and copy' }
+    }
+
+    /* ---------- static renders ---------- */
+    $('#totalAmt').textContent = inr(CONFIG.prizePool);
+    $('#pgrid').innerHTML = CONFIG.prizes.map((p, i) => `<article class="pcard${p.win ? ' win' : ''}"><div class="medal">${i === 0 ? '🏆 ' : ''}${p.k}</div><div class="amt">${inr(p.amt)}</div><p>${p.note}</p></article>`).join('');
+    const tk = TOOLS.map(t => `<span>${t}</span>`).join('');
+    $('#lane').innerHTML = tk + tk;
+    $('#psGrid').innerHTML = PS.map(p => `<article class="ps ps3" id="card-${p.id}"><span class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#E31B23" stroke="#111" stroke-width="2.5"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+ <div class="ps-top${p.dark ? ' dk' : ''}" style="background:${p.tone}"><span class="cat">${p.cat}</span><span class="big" aria-hidden="true">${p.id.slice(2)}</span></div>
  <div class="body"><h3>${p.name}</h3>
   <div class="prob"><small>Their problem</small><span>${p.prob}</span></div>
   <div class="mis"><small>Your mission</small><p>${p.d}</p></div>
-  <div class="ftip"><img class="fhead" alt="" width="40" height="40"><span><small>Fox's tip</small>${p.tip}</span></div>
-  <button class="btn" type="button" data-ps="${p.id}" aria-pressed="false">Select This Challenge</button></div></article>`).join('')+`<article class="ps-end"><img class="fhead big" alt="" width="96" height="96"><div><h3>Can't decide? Ask yourself three things.</h3><ul><li>Which problem have you seen with your own eyes?</li><li>Which one would you actually tell a friend about?</li><li>Which one can you picture in the first 3 seconds?</li></ul><a class="btn red" href="#join" data-form="register">Go to registration →</a></div></article>`;
-$('#r-ps').innerHTML='<option value="">Select a challenge</option>'+PS.map(p=>`<option value="${p.id}">${p.id}: ${p.name}</option>`).join('');
+  <button class="btn" type="button" data-ps="${p.id}" aria-pressed="false">Select This Challenge</button></div></article>`).join('') + `<article class="ps-end"><img class="fhead big" alt="" width="96" height="96"><div><h3>Can't decide? Ask yourself three things.</h3><ul><li>Which problem have you seen with your own eyes?</li><li>Which one would you actually tell a friend about?</li><li>Which one can you picture in the first 3 seconds?</li></ul><a class="btn red" href="#join" data-form="register">Go to registration →</a></div></article>`;
+    $('#r-ps').innerHTML = '<option value="">Select a challenge</option>' + PS.map(p => `<option value="${p.id}">${p.id}: ${p.name}</option>`).join('');
 
-function selectPS(id,fromCard){
-  state.ps=id;
-  $('.ps').forEach(c=>{const on=c.id==='card-'+id;c.classList.toggle('sel',on);const b=$('button',c);b.setAttribute('aria-pressed',on);b.textContent=on?'Selected ✓':'Select This Challenge'});
-  $('#r-ps').value=id;setErr('ps','');
-  const p=PS.find(x=>x.id===id);
-  $('#psBar').innerHTML=p?`Selected: <b>${p.id} · ${p.name}</b>. You can change it any time before you register.`:'No challenge selected yet.';
-}
-
-/* ---------- navigation ---------- */
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');
-  if(g){e.preventDefault();go(g.dataset.go);return}
-  const f=e.target.closest('[data-form]');
-  if(f){e.preventDefault();showTab(f.dataset.form);go('join');return}
-  if(e.target.closest('[data-noop]')){e.preventDefault();return}
-  const b=e.target.closest('[data-ps]');
-  if(b){selectPS(b.dataset.ps,true);showTab('register');go('join')}
-});
-$('#burger').addEventListener('click',()=>{const m=$('#menu');const o=m.classList.toggle('open');const b=$('#burger');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
-$('#r-ps').addEventListener('change',e=>selectPS(e.target.value));
-
-/* ---------- tabs ---------- */
-const tabs=[$('#tab-register'),$('#tab-submit')];
-function showTab(name){
-  tabs.forEach(t=>{const on=t.id==='tab-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});
-}
-tabs.forEach((t,i)=>{
-  t.addEventListener('click',()=>showTab(t.id.replace('tab-','')));
-  t.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Home'||e.key==='End'){
-      e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?1:(i+(e.key==='ArrowRight'?1:-1)+2)%2;
-      showTab(tabs[n].id.replace('tab-',''));tabs[n].focus();
-    }});
-});
-
-/* ---------- register ---------- */
-// Dynamic Team Fields Management
-function renderTeamMembers() {
-  const container = $('#teamMembersContainer');
-  if (!container) return;
-  const size = parseInt($('#r-teamsize') ? $('#r-teamsize').value : '3', 10) || 3;
-  const numAdditional = Math.max(1, size - 1);
-  let teamHtml = '<div style="background:#FFF1F2; border:2px solid #111; border-radius:10px; padding:14px; margin-top:10px;">';
-  teamHtml += '<p style="font-size:13px; font-weight:800; margin:0 0 10px 0; text-transform:uppercase; color:#E31B23;">Team Members (Leader: ' + ($('#r-name').value.trim() || 'You') + ')</p>';
-  teamHtml += '<div class="grid2">';
-  for (let i = 1; i <= numAdditional; i++) {
-    teamHtml += '<div class="field" data-f="member_' + i + '">';
-    teamHtml += '<label for="r-member-' + i + '">Member ' + (i + 1) + ' Name <span class="star">*</span></label>';
-    teamHtml += '<input id="r-member-' + i + '" class="team-member-input" type="text" placeholder="Full name of member ' + (i + 1) + '" aria-describedby="e-member-' + i + '">';
-    teamHtml += '<div class="err" id="e-member-' + i + '" role="alert"></div>';
-    teamHtml += '</div>';
-  }
-  teamHtml += '</div></div>';
-  container.innerHTML = teamHtml;
-}
-
-$('input[name=ptype]').forEach(r => r.addEventListener('change', () => {
-  const team = $('input[name=ptype]:checked').value === 'Team';
-  const tw = $('#teamWrap');
-  if (tw) tw.hidden = !team;
-  if (team) {
-    renderTeamMembers();
-  } else {
-    setErr('team', '');
-    const container = $('#teamMembersContainer');
-    if (container) container.innerHTML = '';
-  }
-}));
-
-if ($('#r-teamsize')) {
-  $('#r-teamsize').addEventListener('change', renderTeamMembers);
-}
-if ($('#r-name')) {
-  $('#r-name').addEventListener('input', () => {
-    if ($('input[name=ptype]:checked') && $('input[name=ptype]:checked').value === 'Team') {
-      const p = $('#teamMembersContainer p');
-      if (p) p.textContent = 'Team Members (Leader: ' + ($('#r-name').value.trim() || 'You') + ')';
+    function selectPS(id, fromCard) {
+      state.ps = id;
+      $('.ps').forEach(c => { const on = c.id === 'card-' + id; c.classList.toggle('sel', on); const b = $('button', c); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Selected ✓' : 'Select This Challenge' });
+      $('#r-ps').value = id; setErr('ps', '');
+      const p = PS.find(x => x.id === id);
+      $('#psBar').innerHTML = p ? `Selected: <b>${p.id} · ${p.name}</b>. You can change it any time before you register.` : 'No challenge selected yet.';
     }
-  });
-}
-const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const phoneRe=/^(\+91|91|0)?[6-9]\d{9}$/;
-let lastReg=null;
-$('#regForm').addEventListener('submit', async e => {
-  if (e && e.preventDefault) e.preventDefault();
-  const isTeam = $('input[name=ptype]:checked') ? $('input[name=ptype]:checked').value === 'Team' : false;
-  
-  // Collect team members if applicable
-  const memberInputs = isTeam ? $('.team-member-input') : [];
-  const memberNames = memberInputs.map(inp => inp.value.trim()).filter(Boolean);
 
-  const v = {
-    name: $('#r-name').value.trim(),
-    email: $('#r-email').value.trim(),
-    phone: $('#r-phone').value.replace(/[\s-]/g, ''),
-    cat: $('#r-cat').value,
-    org: $('#r-org').value.trim(),
-    type: isTeam ? 'Team' : 'Individual',
-    team: isTeam ? $('#r-team').value.trim() : '',
-    members: memberNames,
-    ps: $('#r-ps').value,
-    terms: $('#r-terms').checked
-  };
-  const errs = {
-    name: v.name.length < 2 ? 'Enter your full name.' : '',
-    email: !v.email ? 'Enter your email address.' : !emailRe.test(v.email) ? 'Enter a valid email, like you@example.com.' : '',
-    phone: !v.phone ? 'Enter your mobile number.' : !phoneRe.test(v.phone) ? 'Enter a valid 10-digit Indian mobile number.' : '',
-    cat: !v.cat ? 'Choose the category that fits you best.' : '',
-    team: v.type === 'Team' && v.team.length < 2 ? 'Enter your team name.' : '',
-    ps: !v.ps ? 'Select a problem statement.' : '',
-    terms: !v.terms ? 'Please accept the Terms & Conditions to register.' : ''
-  };
-
-  // Validate each team member name
-  if (v.type === 'Team') {
-    const memberInputs = $('.team-member-input');
-    memberInputs.forEach((inp, idx) => {
-      const mVal = inp.value.trim();
-      const mKey = 'member_' + (idx + 1);
-      errs[mKey] = mVal.length < 2 ? ('Enter name for Member ' + (idx + 2) + '.') : '';
+    /* ---------- navigation ---------- */
+    document.addEventListener('click', e => {
+      const g = e.target.closest('[data-go]');
+      if (g) { e.preventDefault(); go(g.dataset.go); return }
+      const f = e.target.closest('[data-form]');
+      if (f) { e.preventDefault(); showTab(f.dataset.form); go('join'); return }
+      if (e.target.closest('[data-noop]')) { e.preventDefault(); return }
+      const b = e.target.closest('[data-ps]');
+      if (b) { selectPS(b.dataset.ps, true); showTab('register'); go('join') }
     });
-  }
-  Object.keys(errs).forEach(k=>setErr(k,errs[k]));
-  const first=Object.keys(errs).find(k=>errs[k]);
-  if(first){const el=$(`[data-f="${first}"] input,[data-f="${first}"] select`);el&&el.focus();$('#regStatus').textContent='Fix the highlighted fields and try again.';return}
-  const btn=$('#regBtn');btn.disabled=true;btn.textContent='Registering…';$('#regStatus').textContent='';
-  try{
-    let id, demo = true;
-    let res;
-    if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
-      const fullTeamInfo = v.type === 'Team' 
-        ? (v.members.length > 0 ? (v.team + ' (Members: ' + v.members.join(', ') + ')') : v.team)
-        : null;
+    $('#burger').addEventListener('click', () => { const m = $('#menu'); const o = m.classList.toggle('open'); const b = $('#burger'); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu') });
+    $('#r-ps').addEventListener('change', e => selectPS(e.target.value));
 
-      res = await api('register_participant', {
-        name: v.name,
-        email: v.email,
-        phone: v.phone,
-        category: v.cat,
-        organisation: v.org || null,
-        participation_type: v.type,
-        team_name: fullTeamInfo,
-        problem_statement: v.ps,
-        terms_accepted: v.terms
+    /* ---------- tabs ---------- */
+    const tabs = [$('#tab-register'), $('#tab-submit')];
+    function showTab(name) {
+      tabs.forEach(t => { const on = t.id === 'tab-' + name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => showTab(t.id.replace('tab-', '')));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault(); const n = e.key === 'Home' ? 0 : e.key === 'End' ? 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + 2) % 2;
+          showTab(tabs[n].id.replace('tab-', '')); tabs[n].focus();
+        }
       });
-    } else {
-      res = await api('/registrations', v);
-    }
+    });
 
-    if (res && res.registrationId) {
-      id = res.registrationId;
-      demo = false;
-    } else {
-      id = 'DEMO-TAS-' + rid(6);
-    }
-
-    if (demo) {
-      const reg = store('tas-demo-reg') || {};
-      reg[id] = { email: v.email.toLowerCase(), ps: v.ps, at: Date.now() };
-      store('tas-demo-reg', reg);
-    }
-
-    lastReg = { id, email: v.email, ps: v.ps };
-    $('#doneName').textContent = v.name.split(' ')[0];
-    if ($('#doneDeadline')) {
-      $('#doneDeadline').textContent = 'Your submission deadline: ' + deadlineOf(Date.now()) + ' (' + CONFIG.dates.submitDays + ' days from today).';
-    }
-    $('#doneId').textContent = id;
-    $('#regForm').hidden = true;
-    if ($('#demoReg')) $('#demoReg').hidden = true;
-    $('#regDone').hidden = false;
-    const dNotice = $('#regDone .demo');
-    if (dNotice) dNotice.hidden = !demo;
-    $('#regDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } catch (err) {
-    $('#regStatus').textContent = err.message || 'Could not register right now. Check your details and try again.';
-  }
-  finally {
-    btn.disabled = false;
-    btn.textContent = 'Register for Hackathon';
-  }
-});
-$('#copyId').addEventListener('click',e=>copy($('#doneId').textContent,e.currentTarget));
-$('#goSubmit').addEventListener('click',()=>{
-  if(lastReg){$('#s-id').value=lastReg.id;$('#s-email').value=lastReg.email;lookup()}
-  showTab('submit');$('#s-stage').focus();
-});
-
-/* ---------- submit: verification (demo) ---------- */
-async function lookup(){
-  const id = $('#s-id').value.trim().toUpperCase(), em = $('#s-email').value.trim().toLowerCase();
-  const out = $('#s-ps');
-  if (!id || !em) {
-    out.value = 'Shown after your registration is verified';
-    if ($('#s-deadline')) $('#s-deadline').textContent = '';
-    return null;
-  }
-
-  // Real Supabase verification lookup
-  if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
-    try {
-      const res = await api('lookup_registration', { registration_id: id, email: em });
-      if (res && res.problem_statement) {
-        const p = PS.find(x => x.id === res.problem_statement);
-        out.value = p ? `${p.id}: ${p.name}` : res.problem_statement;
-        return res;
+    /* ---------- register ---------- */
+    // Dynamic Team Fields Management
+    function renderTeamMembers() {
+      const container = $('#teamMembersContainer');
+      if (!container) return;
+      const size = parseInt($('#r-teamsize') ? $('#r-teamsize').value : '3', 10) || 3;
+      const numAdditional = Math.max(1, size - 1);
+      let teamHtml = '<div style="background:#FFF1F2; border:2px solid #111; border-radius:10px; padding:14px; margin-top:10px;">';
+      teamHtml += '<p style="font-size:13px; font-weight:800; margin:0 0 10px 0; text-transform:uppercase; color:#E31B23;">Team Members (Leader: ' + ($('#r-name').value.trim() || 'You') + ')</p>';
+      teamHtml += '<div class="grid2">';
+      for (let i = 1; i <= numAdditional; i++) {
+        teamHtml += '<div class="field" data-f="member_' + i + '">';
+        teamHtml += '<label for="r-member-' + i + '">Member ' + (i + 1) + ' Name <span class="star">*</span></label>';
+        teamHtml += '<input id="r-member-' + i + '" class="team-member-input" type="text" placeholder="Full name of member ' + (i + 1) + '" aria-describedby="e-member-' + i + '">';
+        teamHtml += '<div class="err" id="e-member-' + i + '" role="alert"></div>';
+        teamHtml += '</div>';
       }
-    } catch (err) {
-      // Not found or error
+      teamHtml += '</div></div>';
+      container.innerHTML = teamHtml;
     }
-  }
 
-  const reg = (store('tas-demo-reg') || {})[id];
-  if (reg && reg.email === em) {
-    const p = PS.find(x => x.id === reg.ps);
-    out.value = p ? `${p.id}: ${p.name}` : reg.ps;
-    if (reg.at && $('#s-deadline')) $('#s-deadline').textContent = 'Submit all 3 stages by ' + deadlineOf(reg.at) + '.';
-    return reg;
-  }
-  out.value = 'Shown after your registration is verified';
-  if ($('#s-deadline')) $('#s-deadline').textContent = '';
-  return null;
-}
-['#s-id','#s-email'].forEach(s=>$(s).addEventListener('input',lookup));
-
-/* ---------- submit: dynamic uploads ---------- */
-$('#s-stage').addEventListener('change',()=>{renderUploads($('#s-stage').value);setErr('stage','')});
-function renderUploads(stage){
-  Object.values(state.timers).forEach(clearInterval);state.timers={};state.files={};
-  const box=$('#uploads');
-  if(!stage){box.innerHTML='';return}
-  const s=STAGES[stage];const L=CONFIG.limits;
-  let hint='';
-  if(stage==='3')hint=`<div class="stagehint"><b>Final video rules:</b> MP4, 1080p recommended, 9:16 preferred, clear synchronised audio.<br><b class="dur">Duration: ${L.videoMin} seconds minimum, ${L.videoMax} seconds maximum</b></div>`;
-  hint+=`<p class="help" style="margin-bottom:14px">Need a format? <button type="button" class="hintlink" data-sample="${stage}">See sample formats for this stage</button></p>`;
-  box.innerHTML=hint+s.fields.map(f=>{const t=TYPES[f.type];return `<div class="up" data-k="${f.key}">
-   <div class="up-h"><b>${f.label} <span class="star" style="color:var(--red)">*</span></b><span>${t.hint} · max ${t.mb} MB</span></div>
-   ${f.help?`<p class="help" style="margin-top:8px">${f.help}</p>`:''}
-   <div class="up-row"><input type="file" id="f-${f.key}" accept="${t.ext.map(x=>'.'+x).join(',')}" aria-describedby="fe-${f.key}"><label class="btn sm pick" for="f-${f.key}" id="pick-${f.key}">Choose file</label>${f.link?'<span class="or">or paste a link</span>':''}</div>
-   ${f.link?`<div class="linkin"><label class="sr" for="l-${f.key}" style="position:absolute;left:-9999px">Media link</label><input type="url" id="l-${f.key}" placeholder="https://drive.google.com/…  (shared with view access)"></div>`:''}
-   <div class="file" id="file-${f.key}"><div class="file-top"><div class="fname"></div><div class="file-acts"><button type="button" data-act="replace">Replace</button><button type="button" data-act="remove">Remove</button></div></div><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
-   <div class="err" id="fe-${f.key}" role="alert"></div></div>`}).join('');
-  s.fields.forEach(f=>{
-    const up=$(`.up[data-k="${f.key}"]`);
-    $('input[type=file]',up).addEventListener('change',e=>onFile(f,e.target));
-    $('[data-act=remove]',up).addEventListener('click',()=>removeFile(f.key));
-    $('[data-act=replace]',up).addEventListener('click',()=>$(`#f-${f.key}`).click());
-  });
-}
-function upErr(key,msg){const up=$(`.up[data-k="${key}"]`);if(!up)return;$(`#fe-${key}`).textContent=msg||'';up.classList.toggle('bad',!!msg)}
-function ext(n){const i=n.lastIndexOf('.');return i<0?'':n.slice(i+1).toLowerCase()}
-function size(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
-function videoDuration(file){return new Promise((res,rej)=>{const v=document.createElement('video');v.preload='metadata';const u=URL.createObjectURL(file);
-  v.onloadedmetadata=()=>{URL.revokeObjectURL(u);res(v.duration)};v.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('meta'))};v.src=u})}
-async function onFile(f,input){
-  const file=input.files[0];input.value='';if(!file)return;
-  const t=TYPES[f.type];
-  if(!t.ext.includes(ext(file.name))){upErr(f.key,`That file type is not accepted. Use ${t.hint}.`);return}
-  if(file.size>t.mb*1048576){upErr(f.key,`File is ${size(file.size)}. The limit is ${t.mb} MB.`);return}
-  if(file.size===0){upErr(f.key,'This file is empty. Choose another file.');return}
-  let dur=null;
-  if(f.type==='video'){
-    upErr(f.key,'');$(`#pick-${f.key}`).textContent='Checking video…';
-    try{dur=await videoDuration(file)}catch(e){$(`#pick-${f.key}`).textContent='Choose file';upErr(f.key,'We could not read this video. Export it as an H.264 MP4 and try again.');return}
-    $(`#pick-${f.key}`).textContent='Choose file';
-    const {videoMin:mn,videoMax:mx}=CONFIG.limits;
-    if(dur<mn||dur>mx){upErr(f.key,`Your video is ${dur.toFixed(1)} seconds. It must be between ${mn} and ${mx} seconds.`);return}
-  }
-  upErr(f.key,'');startUpload(f.key,file,dur);
-}
-function startUpload(key, file, dur) {
-  clearInterval(state.timers[key]);
-  const el = $(`#file-${key}`); el.classList.add('on'); el.classList.remove('ok');
-  const bar = $('.prog', el), fill = $('.prog i', el);
-
-  const regId = ($('#s-id').value.trim().toUpperCase()) || 'DEMO-REG';
-  const stage = $('#s-stage').value || '1';
-
-  // Live Supabase Storage upload via XMLHttpRequest with accurate progress tracking
-  if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && regId && !regId.startsWith('DEMO-')) {
-    const cleanFilename = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const storagePath = `${regId}/${stage}/${key}_${cleanFilename}`;
-    const uploadUrl = CONFIG.supabaseUrl.replace(/\/+$/, '') + '/storage/v1/object/submissions/' + storagePath;
-
-    state.files[key] = { name: file.name, size: file.size, pct: 0, done: false, storagePath: storagePath, file: file };
-    $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''} · uploading…</small>`;
-
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', uploadUrl, true);
-    xhr.setRequestHeader('apikey', CONFIG.supabaseAnonKey);
-    xhr.setRequestHeader('Authorization', 'Bearer ' + CONFIG.supabaseAnonKey);
-    xhr.setRequestHeader('x-upsert', 'true');
-    xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
-
-    xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable) {
-        const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
-        fill.style.width = pct + '%';
-        bar.setAttribute('aria-valuenow', pct);
-      }
-    };
-
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        state.files[key].done = true;
-        el.classList.add('ok');
-        fill.style.width = '100%';
-        bar.setAttribute('aria-valuenow', 100);
-        $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''}</small> <span class="ok-tag">Ready</span>`;
+    $('input[name=ptype]').forEach(r => r.addEventListener('change', () => {
+      const team = $('input[name=ptype]:checked').value === 'Team';
+      const tw = $('#teamWrap');
+      if (tw) tw.hidden = !team;
+      if (team) {
+        renderTeamMembers();
       } else {
-        upErr(key, 'Upload failed (' + xhr.status + '). Please check file size or try again.');
-        removeFile(key);
+        setErr('team', '');
+        const container = $('#teamMembersContainer');
+        if (container) container.innerHTML = '';
       }
-    };
+    }));
 
-    xhr.onerror = () => {
-      upErr(key, 'Network error during file upload. Please try again.');
-      removeFile(key);
-    };
-
-    xhr.send(file);
-    return;
-  }
-
-  // Fallback demo simulation
-  state.files[key] = { name: file.name, size: file.size, pct: 0, done: false, storagePath: `${regId}/${stage}/${key}_${file.name}` };
-  $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''} · demo upload</small>`;
-  state.timers[key] = setInterval(() => {
-    const s = state.files[key]; if (!s) { clearInterval(state.timers[key]); return; }
-    s.pct = Math.min(100, s.pct + 8 + Math.random() * 14); fill.style.width = s.pct + '%'; bar.setAttribute('aria-valuenow', Math.round(s.pct));
-    if (s.pct >= 100) {
-      clearInterval(state.timers[key]); s.done = true; el.classList.add('ok');
-      $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''}</small> <span class="ok-tag">Ready</span>`;
+    if ($('#r-teamsize')) {
+      $('#r-teamsize').addEventListener('change', renderTeamMembers);
     }
-  }, 110);
-}
-function removeFile(key){clearInterval(state.timers[key]);delete state.files[key];const el=$(`#file-${key}`);el.classList.remove('on','ok');$('.prog i',el).style.width='0'}
-function deadlineOf(t){return new Date(t+CONFIG.dates.submitDays*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+', '+CONFIG.dates.cutoff}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
-$('#subForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const id=$('#s-id').value.trim().toUpperCase(),em=$('#s-email').value.trim(),stage=$('#s-stage').value;
-  const isDemo = !CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey;
-  const idRegex = isDemo ? /^(DEMO-)?TAS-[A-Z0-9]{6}$/ : /^TAS-[A-Z0-9]{6}$/;
-
-  const errs={
-    sid:!id?'Enter your registration ID.':!idRegex.test(id)?'That ID does not look right. It looks like TAS-XXXXXX.':'',
-    semail:!em?'Enter the email you registered with.':!emailRe.test(em)?'Enter a valid email address.':'',
-    stage:!stage?'Choose the stage you are submitting.':''
-  };
-  Object.keys(errs).forEach(k=>setErr(k,errs[k]));
-  let bad=Object.keys(errs).find(k=>errs[k]);
-
-  if(!bad){
-    const reg = await lookup();
-    if(!reg && isDemo){
-      setErr('sid','We could not verify this ID and email. Register first on the other tab, or check for typos.');
-      bad='sid';
-    }
-  }
-  if(!bad&&stage){
-    STAGES[stage].fields.forEach(f=>{
-      const s=state.files[f.key];const link=f.link?$(`#l-${f.key}`).value.trim():'';
-      let m='';
-      if(f.link&&link&&!/^https:\/\/\S+\.\S+/.test(link))m='Enter a full link starting with https://.';
-      else if(!(s&&s.done)&&!(f.link&&link))m=s&&!s.done?'Wait for the upload to finish.':f.link?'Upload a file or paste a media link.':'This file is required.';
-      upErr(f.key,m);if(m&&!bad)bad=f.key;
-    });
-  }
-  if(bad){$('#subStatus').textContent='Fix the highlighted items and try again.';
-    const el=['sid','semail','stage'].includes(bad)?$(`[data-f="${bad}"]`):$(`.up[data-k="${bad}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'});return}
-  const btn=$('#subBtn');btn.disabled=true;btn.textContent='Submitting…';$('#subStatus').textContent='';
-  try{
-    let ref, demo = isDemo;
-    let res;
-
-    // Collect files payload from uploaded state
-    const filesPayload = STAGES[stage].fields.map(f => {
-      const sf = state.files[f.key];
-      return sf ? { key: f.key, storage_path: sf.storagePath, filename: sf.name } : null;
-    }).filter(Boolean);
-
-    // Collect optional media link if present
-    const linkField = STAGES[stage].fields.find(f => f.link);
-    const mediaLink = linkField ? ($(`#l-${linkField.key}`)?.value?.trim() || null) : null;
-
-    if (!isDemo) {
-      res = await api('submit_stage', {
-        registration_id: id,
-        email: em,
-        stage: Number(stage),
-        files: filesPayload,
-        media_link: mediaLink
+    if ($('#r-name')) {
+      $('#r-name').addEventListener('input', () => {
+        if ($('input[name=ptype]:checked') && $('input[name=ptype]:checked').value === 'Team') {
+          const p = $('#teamMembersContainer p');
+          if (p) p.textContent = 'Team Members (Leader: ' + ($('#r-name').value.trim() || 'You') + ')';
+        }
       });
-    } else {
-      res = await api('/submissions', { registrationId: id, email: em, stage: Number(stage) });
     }
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const phoneRe = /^(\+91|91|0)?[6-9]\d{9}$/;
+    let lastReg = null;
+    $('#regForm').addEventListener('submit', async e => {
+      if (e && e.preventDefault) e.preventDefault();
+      const isTeam = $('input[name=ptype]:checked') ? $('input[name=ptype]:checked').value === 'Team' : false;
 
-    if (res && res.submissionId) {
-      ref = res.submissionId;
-      demo = false;
-    } else {
-      ref = 'DEMO-SUB-S' + stage + '-' + rid(6);
+      // Collect team members if applicable
+      const memberInputs = isTeam ? $('.team-member-input') : [];
+      const memberNames = memberInputs.map(inp => inp.value.trim()).filter(Boolean);
+
+      const v = {
+        name: $('#r-name').value.trim(),
+        email: $('#r-email').value.trim(),
+        phone: $('#r-phone').value.replace(/[\s-]/g, ''),
+        cat: $('#r-cat').value,
+        org: $('#r-org').value.trim(),
+        type: isTeam ? 'Team' : 'Individual',
+        team: isTeam ? $('#r-team').value.trim() : '',
+        members: memberNames,
+        ps: $('#r-ps').value,
+        terms: $('#r-terms').checked
+      };
+      const errs = {
+        name: v.name.length < 2 ? 'Enter your full name.' : '',
+        email: !v.email ? 'Enter your email address.' : !emailRe.test(v.email) ? 'Enter a valid email, like you@example.com.' : '',
+        phone: !v.phone ? 'Enter your mobile number.' : !phoneRe.test(v.phone) ? 'Enter a valid 10-digit Indian mobile number.' : '',
+        cat: !v.cat ? 'Choose the category that fits you best.' : '',
+        team: v.type === 'Team' && v.team.length < 2 ? 'Enter your team name.' : '',
+        ps: !v.ps ? 'Select a problem statement.' : '',
+        terms: !v.terms ? 'Please accept the Terms & Conditions to register.' : ''
+      };
+
+      // Validate each team member name
+      if (v.type === 'Team') {
+        const memberInputs = $('.team-member-input');
+        memberInputs.forEach((inp, idx) => {
+          const mVal = inp.value.trim();
+          const mKey = 'member_' + (idx + 1);
+          errs[mKey] = mVal.length < 2 ? ('Enter name for Member ' + (idx + 2) + '.') : '';
+        });
+      }
+      Object.keys(errs).forEach(k => setErr(k, errs[k]));
+      const first = Object.keys(errs).find(k => errs[k]);
+      if (first) { const el = $(`[data-f="${first}"] input,[data-f="${first}"] select`); el && el.focus(); $('#regStatus').textContent = 'Fix the highlighted fields and try again.'; return }
+      const btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'Registering…'; $('#regStatus').textContent = '';
+      try {
+        let id, demo = true;
+        let res;
+        if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
+          const fullTeamInfo = v.type === 'Team'
+            ? (v.members.length > 0 ? (v.team + ' (Members: ' + v.members.join(', ') + ')') : v.team)
+            : null;
+
+          res = await api('register_participant', {
+            name: v.name,
+            email: v.email,
+            phone: v.phone,
+            category: v.cat,
+            organisation: v.org || null,
+            participation_type: v.type,
+            team_name: fullTeamInfo,
+            problem_statement: v.ps,
+            terms_accepted: v.terms
+          });
+        } else {
+          res = await api('/registrations', v);
+        }
+
+        if (res && res.registrationId) {
+          id = res.registrationId;
+          demo = false;
+        } else {
+          id = 'DEMO-TAS-' + rid(6);
+        }
+
+        if (demo) {
+          const reg = store('tas-demo-reg') || {};
+          reg[id] = { email: v.email.toLowerCase(), ps: v.ps, at: Date.now() };
+          store('tas-demo-reg', reg);
+        }
+
+        lastReg = { id, email: v.email, ps: v.ps };
+        $('#doneName').textContent = v.name.split(' ')[0];
+        if ($('#doneDeadline')) {
+          $('#doneDeadline').textContent = 'Your submission deadline: ' + deadlineOf(Date.now()) + ' (' + CONFIG.dates.submitDays + ' days from today).';
+        }
+        $('#doneId').textContent = id;
+        $('#regForm').hidden = true;
+        if ($('#demoReg')) $('#demoReg').hidden = true;
+        $('#regDone').hidden = false;
+        const dNotice = $('#regDone .demo');
+        if (dNotice) dNotice.hidden = !demo;
+        $('#regDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        $('#regStatus').textContent = err.message || 'Could not register right now. Check your details and try again.';
+      }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Register for Hackathon';
+      }
+    });
+    $('#copyId').addEventListener('click', e => copy($('#doneId').textContent, e.currentTarget));
+    $('#goSubmit').addEventListener('click', () => {
+      if (lastReg) { $('#s-id').value = lastReg.id; $('#s-email').value = lastReg.email; lookup() }
+      showTab('submit'); $('#s-stage').focus();
+    });
+
+    /* ---------- submit: verification (demo) ---------- */
+    async function lookup() {
+      const id = $('#s-id').value.trim().toUpperCase(), em = $('#s-email').value.trim().toLowerCase();
+      const out = $('#s-ps');
+      if (!id || !em) {
+        out.value = 'Shown after your registration is verified';
+        if ($('#s-deadline')) $('#s-deadline').textContent = '';
+        return null;
+      }
+
+      // Real Supabase verification lookup
+      if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
+        try {
+          const res = await api('lookup_registration', { registration_id: id, email: em });
+          if (res && res.problem_statement) {
+            const p = PS.find(x => x.id === res.problem_statement);
+            out.value = p ? `${p.id}: ${p.name}` : res.problem_statement;
+            return res;
+          }
+        } catch (err) {
+          // Not found or error
+        }
+      }
+
+      const reg = (store('tas-demo-reg') || {})[id];
+      if (reg && reg.email === em) {
+        const p = PS.find(x => x.id === reg.ps);
+        out.value = p ? `${p.id}: ${p.name}` : reg.ps;
+        if (reg.at && $('#s-deadline')) $('#s-deadline').textContent = 'Submit all 3 stages by ' + deadlineOf(reg.at) + '.';
+        return reg;
+      }
+      out.value = 'Shown after your registration is verified';
+      if ($('#s-deadline')) $('#s-deadline').textContent = '';
+      return null;
     }
+    ['#s-id', '#s-email'].forEach(s => $(s).addEventListener('input', lookup));
 
-    $('#subRef').textContent = ref;
-    $('#subDoneText').textContent = `${STAGES[stage].title} was recorded for ${id}. Keep this reference number.`;
-    const dSubNotice = $('#subDone .demo');
-    if (dSubNotice) dSubNotice.hidden = !demo;
-    $('#subForm').hidden = true;
-    $('#subDone').hidden = false;
-    $('#subDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } catch (err) {
-    $('#subStatus').textContent = err.message || 'Could not submit right now. Check your files and try again.';
-  }
-  finally {
-    btn.disabled = false;
-    btn.textContent = 'Submit My Work';
-  }
-});
-$('#copyRef').addEventListener('click',e=>copy($('#subRef').textContent,e.currentTarget));
-$('#another').addEventListener('click',()=>{$('#subDone').hidden=true;$('#subForm').hidden=false;$('#s-stage').value='';renderUploads('');$('#subStatus').textContent='';$('#s-stage').focus()});
+    /* ---------- submit: dynamic uploads ---------- */
+    $('#s-stage').addEventListener('change', () => { renderUploads($('#s-stage').value); setErr('stage', '') });
+    function renderUploads(stage) {
+      Object.values(state.timers).forEach(clearInterval); state.timers = {}; state.files = {};
+      const box = $('#uploads');
+      if (!stage) { box.innerHTML = ''; return }
+      const s = STAGES[stage]; const L = CONFIG.limits;
+      let hint = '';
+      if (stage === '3') hint = `<div class="stagehint"><b>Final video rules:</b> MP4, 1080p recommended, 9:16 preferred, clear synchronised audio.<br><b class="dur">Duration: ${L.videoMin} seconds minimum, ${L.videoMax} seconds maximum</b></div>`;
+      hint += `<p class="help" style="margin-bottom:14px">Need a format? <button type="button" class="hintlink" data-sample="${stage}">See sample formats for this stage</button></p>`;
+      box.innerHTML = hint + s.fields.map(f => {
+        const t = TYPES[f.type]; return `<div class="up" data-k="${f.key}">
+   <div class="up-h"><b>${f.label} <span class="star" style="color:var(--red)">*</span></b><span>${t.hint} · max ${t.mb} MB</span></div>
+   ${f.help ? `<p class="help" style="margin-top:8px">${f.help}</p>` : ''}
+   <div class="up-row"><input type="file" id="f-${f.key}" accept="${t.ext.map(x => '.' + x).join(',')}" aria-describedby="fe-${f.key}"><label class="btn sm pick" for="f-${f.key}" id="pick-${f.key}">Choose file</label>${f.link ? '<span class="or">or paste a link</span>' : ''}</div>
+   ${f.link ? `<div class="linkin"><label class="sr" for="l-${f.key}" style="position:absolute;left:-9999px">Media link</label><input type="url" id="l-${f.key}" placeholder="https://drive.google.com/…  (shared with view access)"></div>` : ''}
+   <div class="file" id="file-${f.key}"><div class="file-top"><div class="fname"></div><div class="file-acts"><button type="button" data-act="replace">Replace</button><button type="button" data-act="remove">Remove</button></div></div><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+   <div class="err" id="fe-${f.key}" role="alert"></div></div>`
+      }).join('');
+      s.fields.forEach(f => {
+        const up = $(`.up[data-k="${f.key}"]`);
+        $('input[type=file]', up).addEventListener('change', e => onFile(f, e.target));
+        $('[data-act=remove]', up).addEventListener('click', () => removeFile(f.key));
+        $('[data-act=replace]', up).addEventListener('click', () => $(`#f-${f.key}`).click());
+      });
+    }
+    function upErr(key, msg) { const up = $(`.up[data-k="${key}"]`); if (!up) return; $(`#fe-${key}`).textContent = msg || ''; up.classList.toggle('bad', !!msg) }
+    function ext(n) { const i = n.lastIndexOf('.'); return i < 0 ? '' : n.slice(i + 1).toLowerCase() }
+    function size(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB' }
+    function videoDuration(file) {
+      return new Promise((res, rej) => {
+        const v = document.createElement('video'); v.preload = 'metadata'; const u = URL.createObjectURL(file);
+        v.onloadedmetadata = () => { URL.revokeObjectURL(u); res(v.duration) }; v.onerror = () => { URL.revokeObjectURL(u); rej(new Error('meta')) }; v.src = u
+      })
+    }
+    async function onFile(f, input) {
+      const file = input.files[0]; input.value = ''; if (!file) return;
+      const t = TYPES[f.type];
+      if (!t.ext.includes(ext(file.name))) { upErr(f.key, `That file type is not accepted. Use ${t.hint}.`); return }
+      if (file.size > t.mb * 1048576) { upErr(f.key, `File is ${size(file.size)}. The limit is ${t.mb} MB.`); return }
+      if (file.size === 0) { upErr(f.key, 'This file is empty. Choose another file.'); return }
+      let dur = null;
+      if (f.type === 'video') {
+        upErr(f.key, ''); $(`#pick-${f.key}`).textContent = 'Checking video…';
+        try { dur = await videoDuration(file) } catch (e) { $(`#pick-${f.key}`).textContent = 'Choose file'; upErr(f.key, 'We could not read this video. Export it as an H.264 MP4 and try again.'); return }
+        $(`#pick-${f.key}`).textContent = 'Choose file';
+        const { videoMin: mn, videoMax: mx } = CONFIG.limits;
+        if (dur < mn || dur > mx) { upErr(f.key, `Your video is ${dur.toFixed(1)} seconds. It must be between ${mn} and ${mx} seconds.`); return }
+      }
+      upErr(f.key, ''); startUpload(f.key, file, dur);
+    }
+    function startUpload(key, file, dur) {
+      clearInterval(state.timers[key]);
+      const el = $(`#file-${key}`); el.classList.add('on'); el.classList.remove('ok');
+      const bar = $('.prog', el), fill = $('.prog i', el);
 
-/* ---------- sample formats ---------- */
-const SAMPLES={
-1:[
-{t:'Stage 1 Document (idea + script + screenplay)',x:`STAGE 1 DOCUMENT
+      const regId = ($('#s-id').value.trim().toUpperCase()) || 'DEMO-REG';
+      const stage = $('#s-stage').value || '1';
+
+      // Live Supabase Storage upload via XMLHttpRequest with accurate progress tracking
+      if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && regId && !regId.startsWith('DEMO-')) {
+        const cleanFilename = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const storagePath = `${regId}/${stage}/${key}_${cleanFilename}`;
+        const uploadUrl = CONFIG.supabaseUrl.replace(/\/+$/, '') + '/storage/v1/object/submissions/' + storagePath;
+
+        state.files[key] = { name: file.name, size: file.size, pct: 0, done: false, storagePath: storagePath, file: file };
+        $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''} · uploading…</small>`;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', uploadUrl, true);
+        xhr.setRequestHeader('apikey', CONFIG.supabaseAnonKey);
+        xhr.setRequestHeader('Authorization', 'Bearer ' + CONFIG.supabaseAnonKey);
+        xhr.setRequestHeader('x-upsert', 'true');
+        xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) {
+            const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+            fill.style.width = pct + '%';
+            bar.setAttribute('aria-valuenow', pct);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            state.files[key].done = true;
+            el.classList.add('ok');
+            fill.style.width = '100%';
+            bar.setAttribute('aria-valuenow', 100);
+            $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''}</small> <span class="ok-tag">Ready</span>`;
+          } else {
+            upErr(key, 'Upload failed (' + xhr.status + '). Please check file size or try again.');
+            removeFile(key);
+          }
+        };
+
+        xhr.onerror = () => {
+          upErr(key, 'Network error during file upload. Please try again.');
+          removeFile(key);
+        };
+
+        xhr.send(file);
+        return;
+      }
+
+      // Fallback demo simulation
+      state.files[key] = { name: file.name, size: file.size, pct: 0, done: false, storagePath: `${regId}/${stage}/${key}_${file.name}` };
+      $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''} · demo upload</small>`;
+      state.timers[key] = setInterval(() => {
+        const s = state.files[key]; if (!s) { clearInterval(state.timers[key]); return; }
+        s.pct = Math.min(100, s.pct + 8 + Math.random() * 14); fill.style.width = s.pct + '%'; bar.setAttribute('aria-valuenow', Math.round(s.pct));
+        if (s.pct >= 100) {
+          clearInterval(state.timers[key]); s.done = true; el.classList.add('ok');
+          $('.fname', el).innerHTML = `${esc(file.name)} <small>· ${size(file.size)}${dur ? ` · ${dur.toFixed(1)}s` : ''}</small> <span class="ok-tag">Ready</span>`;
+        }
+      }, 110);
+    }
+    function removeFile(key) { clearInterval(state.timers[key]); delete state.files[key]; const el = $(`#file-${key}`); el.classList.remove('on', 'ok'); $('.prog i', el).style.width = '0' }
+    function deadlineOf(t) { return new Date(t + CONFIG.dates.submitDays * 864e5).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + CONFIG.dates.cutoff }
+    function esc(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+
+    $('#subForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = $('#s-id').value.trim().toUpperCase(), em = $('#s-email').value.trim(), stage = $('#s-stage').value;
+      const isDemo = !CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey;
+      const idRegex = isDemo ? /^(DEMO-)?TAS-[A-Z0-9]{6}$/ : /^TAS-[A-Z0-9]{6}$/;
+
+      const errs = {
+        sid: !id ? 'Enter your registration ID.' : !idRegex.test(id) ? 'That ID does not look right. It looks like TAS-XXXXXX.' : '',
+        semail: !em ? 'Enter the email you registered with.' : !emailRe.test(em) ? 'Enter a valid email address.' : '',
+        stage: !stage ? 'Choose the stage you are submitting.' : ''
+      };
+      Object.keys(errs).forEach(k => setErr(k, errs[k]));
+      let bad = Object.keys(errs).find(k => errs[k]);
+
+      if (!bad) {
+        const reg = await lookup();
+        if (!reg && isDemo) {
+          setErr('sid', 'We could not verify this ID and email. Register first on the other tab, or check for typos.');
+          bad = 'sid';
+        }
+      }
+      if (!bad && stage) {
+        STAGES[stage].fields.forEach(f => {
+          const s = state.files[f.key]; const link = f.link ? $(`#l-${f.key}`).value.trim() : '';
+          let m = '';
+          if (f.link && link && !/^https:\/\/\S+\.\S+/.test(link)) m = 'Enter a full link starting with https://.';
+          else if (!(s && s.done) && !(f.link && link)) m = s && !s.done ? 'Wait for the upload to finish.' : f.link ? 'Upload a file or paste a media link.' : 'This file is required.';
+          upErr(f.key, m); if (m && !bad) bad = f.key;
+        });
+      }
+      if (bad) {
+        $('#subStatus').textContent = 'Fix the highlighted items and try again.';
+        const el = ['sid', 'semail', 'stage'].includes(bad) ? $(`[data-f="${bad}"]`) : $(`.up[data-k="${bad}"]`); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return
+      }
+      const btn = $('#subBtn'); btn.disabled = true; btn.textContent = 'Submitting…'; $('#subStatus').textContent = '';
+      try {
+        let ref, demo = isDemo;
+        let res;
+
+        // Collect files payload from uploaded state
+        const filesPayload = STAGES[stage].fields.map(f => {
+          const sf = state.files[f.key];
+          return sf ? { key: f.key, storage_path: sf.storagePath, filename: sf.name } : null;
+        }).filter(Boolean);
+
+        // Collect optional media link if present
+        const linkField = STAGES[stage].fields.find(f => f.link);
+        const mediaLink = linkField ? ($(`#l-${linkField.key}`)?.value?.trim() || null) : null;
+
+        if (!isDemo) {
+          res = await api('submit_stage', {
+            registration_id: id,
+            email: em,
+            stage: Number(stage),
+            files: filesPayload,
+            media_link: mediaLink
+          });
+        } else {
+          res = await api('/submissions', { registrationId: id, email: em, stage: Number(stage) });
+        }
+
+        if (res && res.submissionId) {
+          ref = res.submissionId;
+          demo = false;
+        } else {
+          ref = 'DEMO-SUB-S' + stage + '-' + rid(6);
+        }
+
+        $('#subRef').textContent = ref;
+        $('#subDoneText').textContent = `${STAGES[stage].title} was recorded for ${id}. Keep this reference number.`;
+        const dSubNotice = $('#subDone .demo');
+        if (dSubNotice) dSubNotice.hidden = !demo;
+        $('#subForm').hidden = true;
+        $('#subDone').hidden = false;
+        $('#subDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        $('#subStatus').textContent = err.message || 'Could not submit right now. Check your files and try again.';
+      }
+      finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit My Work';
+      }
+    });
+    $('#copyRef').addEventListener('click', e => copy($('#subRef').textContent, e.currentTarget));
+    $('#another').addEventListener('click', () => { $('#subDone').hidden = true; $('#subForm').hidden = false; $('#s-stage').value = ''; renderUploads(''); $('#subStatus').textContent = ''; $('#s-stage').focus() });
+
+    /* ---------- sample formats ---------- */
+    const SAMPLES = {
+      1: [
+        {
+          t: 'Stage 1 Document (idea + script + screenplay)', x: `STAGE 1 DOCUMENT
 Challenge: PS01 - Restaurant
 Setting (made-up example): Spice Lane Kitchen, a family restaurant
 
@@ -6723,9 +6718,10 @@ Visual:    Student smiling, phone face down on the table
 Action:    First bite, eyes light up
 Camera:    Slow pull-back, end on logo card
 Narration: "Spice Lane Kitchen. Put the phone down. Pick the fork up."`}
-],
-2:[
-{t:'Stage 2 Document (key frames + clips + prompts)',x:`STAGE 2 DOCUMENT
+      ],
+      2: [
+        {
+          t: 'Stage 2 Document (key frames + clips + prompts)', x: `STAGE 2 DOCUMENT
 Challenge: PS01 - Restaurant   |   Title: One Bite Away
 
 A. KEY FRAMES (paste the images here, or add links)
@@ -6752,9 +6748,10 @@ C. TOOLS AND PROMPTS
 Tools used: Gemini (script help), Midjourney (key frames), Veo, Runway, Kling (clips)
 What did not work and what I changed:
   Aarav's hoodie changed colour between clips. Fix: added "black hoodie" to every prompt.`}
-],
-3:[
-{t:'Final video checklist',x:`FINAL VIDEO CHECKLIST
+      ],
+      3: [
+        {
+          t: 'Final video checklist', x: `FINAL VIDEO CHECKLIST
 [ ] Length is between 40 and 60 seconds
 [ ] Format is MP4
 [ ] 1080p, 9:16 vertical (preferred)
@@ -6763,7 +6760,8 @@ What did not work and what I changed:
 [ ] Colour look is consistent across all scenes
 [ ] Titles, subtitles or closing credits added
 [ ] File uploaded, or Drive link opens without asking for access`},
-{t:'How to share your Drive link',x:`SHARING YOUR VIDEO FROM GOOGLE DRIVE
+        {
+          t: 'How to share your Drive link', x: `SHARING YOUR VIDEO FROM GOOGLE DRIVE
 1. Upload your MP4 to Google Drive.
 2. Right-click the file and choose Share.
 3. Under General access, choose "Anyone with the link".
@@ -6772,143 +6770,230 @@ What did not work and what I changed:
 6. Open the link in a private browser window to check that it plays.
 
 Tip: do not change or delete the file after you submit.`}
-]};
-function renderSamples(st){
-  $('.sgroup button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sstage===String(st)));
-  $('#sampleList').innerHTML=SAMPLES[st].map((d,i)=>`<details><summary>${d.t}</summary><pre id="sp-${st}-${i}">${esc(d.x)}</pre><div class="sample-tools"><button type="button" class="btn sm" data-copysample="${st}-${i}">Copy template</button><span>Paste into Word or Google Docs, then export as PDF or DOCX.</span></div></details>`).join('');
-}
-$('.sgroup button').forEach(b=>b.addEventListener('click',()=>renderSamples(b.dataset.sstage)));
-document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-copysample]');
-  if(c){const [a,b]=c.dataset.copysample.split('-');copy(SAMPLES[a][b].x,c);return}
-  const h=e.target.closest('[data-sample]');
-  if(h){renderSamples(h.dataset.sample);const el=$('#samples');el.scrollIntoView({behavior:'smooth',block:'start'});const d=$('#sampleList details');if(d)d.open=true}
-});
-renderSamples(1);
-$('[data-up]').forEach(l=>{l.innerHTML=Array.from({length:8},()=>'<span>Build</span><span>Prove</span><span>Earn</span>').join('')});
+      ]
+    };
+    function renderSamples(st) {
+      $('.sgroup button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sstage === String(st)));
+      $('#sampleList').innerHTML = SAMPLES[st].map((d, i) => `<details><summary>${d.t}</summary><pre id="sp-${st}-${i}">${esc(d.x)}</pre><div class="sample-tools"><button type="button" class="btn sm" data-copysample="${st}-${i}">Copy template</button><span>Paste into Word or Google Docs, then export as PDF or DOCX.</span></div></details>`).join('');
+    }
+    $('.sgroup button').forEach(b => b.addEventListener('click', () => renderSamples(b.dataset.sstage)));
+    document.addEventListener('click', e => {
+      const c = e.target.closest('[data-copysample]');
+      if (c) { const [a, b] = c.dataset.copysample.split('-'); copy(SAMPLES[a][b].x, c); return }
+      const h = e.target.closest('[data-sample]');
+      if (h) { renderSamples(h.dataset.sample); const el = $('#samples'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); const d = $('#sampleList details'); if (d) d.open = true }
+    });
+    renderSamples(1);
+    $('[data-up]').forEach(l => { l.innerHTML = Array.from({ length: 8 }, () => '<span>Build</span><span>Prove</span><span>Earn</span>').join('') });
 
-$('[data-hk]').forEach(l=>{const t=Array.from({length:14},()=>'<span>Hackathon</span>').join('');l.innerHTML=t});
+    $('[data-hk]').forEach(l => { const t = Array.from({ length: 14 }, () => '<span>Hackathon</span>').join(''); l.innerHTML = t });
 
-/* ================= UpShift fox: writes the prompt, the phone plays the reel ================= */
-/* Real reels for the phone. Put MP4 files beside this page and fill src, e.g. {prompt:'…',src:'reels/01.mp4',by:'@creator'}.
-   Until a src is set, the phone shows the prompt as a text preview. */
-const REELS=[
- {prompt:'Hyderabad at 2 a.m., rain on neon signboards, slow dolly through an empty street, anamorphic flare',src:'',by:''},
- {prompt:'A grandmother\'s hands rolling rotis at sunrise, golden light, steam rising in slow motion',src:'',by:''},
- {prompt:'A paper boat drifts down a flooded lane and the lane quietly becomes an ocean',src:'',by:''},
- {prompt:'An astronaut dunking Osmania biscuits into Irani chai on the moon, Earth glowing behind',src:'',by:''},
- {prompt:'Macro shot of a mango splitting open in slow motion, juice catching studio light',src:'',by:''},
- {prompt:'A tiny robot learns to dance in a crowded old-city bazaar, handheld, festival colours',src:'',by:''}
-];
-{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-try{history.scrollRestoration='manual'}catch(e){}
-const TPL=$('#mascotTpl').innerHTML;
-const foxbtn=$('#foxbtn');foxbtn.innerHTML=TPL;foxbtn.firstElementChild.id='fox';
-const fox=$('#fox'),bubble=$('#bubble');
+    /* ================= UpShift fox: writes the prompt, the phone plays the reel ================= */
+    /* Real reels for the phone. Put MP4 files beside this page and fill src, e.g. {prompt:'…',src:'reels/01.mp4',by:'@creator'}.
+       Until a src is set, the phone shows the prompt as a text preview. */
+    const REELS = [
+      { prompt: 'Hyderabad at 2 a.m., rain on neon signboards, slow dolly through an empty street, anamorphic flare', src: '', by: '' },
+      { prompt: 'A grandmother\'s hands rolling rotis at sunrise, golden light, steam rising in slow motion', src: '', by: '' },
+      { prompt: 'A paper boat drifts down a flooded lane and the lane quietly becomes an ocean', src: '', by: '' },
+      { prompt: 'An astronaut dunking Osmania biscuits into Irani chai on the moon, Earth glowing behind', src: '', by: '' },
+      { prompt: 'Macro shot of a mango splitting open in slow motion, juice catching studio light', src: '', by: '' },
+      { prompt: 'A tiny robot learns to dance in a crowded old-city bazaar, handheld, festival colours', src: '', by: '' }
+    ];
+    {
+      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      try { history.scrollRestoration = 'manual' } catch (e) { }
+      const TPL = $('#mascotTpl').innerHTML;
+      const foxbtn = $('#foxbtn'); foxbtn.innerHTML = TPL; foxbtn.firstElementChild.id = 'fox';
+      const fox = $('#fox'), bubble = $('#bubble');
 
-/* ---- opening intro ---- */
-const introTpl=$('#intro')?$('#intro').outerHTML:'';
-function playIntro(){return new Promise(res=>{let el=$('#intro');
- if(!el){document.body.insertAdjacentHTML('afterbegin',introTpl);el=$('#intro')}
- if(RM){el.remove();res();return}
- $('#introFox').innerHTML=TPL;document.documentElement.style.overflow='hidden';
- let ended=false;const t1=setTimeout(()=>{$('#introBubble').textContent="Let's build your reel →";el.classList.add('go')},3300);
- const end=()=>{if(ended)return;ended=true;clearTimeout(t1);clearTimeout(t2);el.classList.add('out');document.documentElement.style.overflow='';scrollTo(0,0);try{sessionStorage.setItem('reelhack-intro','1')}catch(e){}setTimeout(()=>{el.remove();res()},700)};
- const t2=setTimeout(end,4600);$('#introSkip').addEventListener('click',end)})}
-let seenIntro=false;try{seenIntro=sessionStorage.getItem('reelhack-intro')==='1'}catch(e){}
-if(!location.hash)scrollTo(0,0);
-const introDone=(RM||seenIntro)?(($('#intro')&&$('#intro').remove()),Promise.resolve()):playIntro();
-document.addEventListener('click',e=>{if(e.target.closest('[data-replay]')){e.preventDefault();scrollTo(0,0);playIntro()}});
+      /* ---- opening intro ---- */
+      const introTpl = $('#intro') ? $('#intro').outerHTML : '';
+      function playIntro() {
+        return new Promise(res => {
+          let el = $('#intro');
+          if (!el) { document.body.insertAdjacentHTML('afterbegin', introTpl); el = $('#intro') }
+          if (RM) { el.remove(); res(); return }
+          $('#introFox').innerHTML = TPL; document.documentElement.style.overflow = 'hidden';
+          let ended = false; const t1 = setTimeout(() => { $('#introBubble').textContent = "Let's build your reel →"; el.classList.add('go') }, 3300);
+          const end = () => { if (ended) return; ended = true; clearTimeout(t1); clearTimeout(t2); el.classList.add('out'); document.documentElement.style.overflow = ''; scrollTo(0, 0); try { sessionStorage.setItem('reelhack-intro', '1') } catch (e) { } setTimeout(() => { el.remove(); res() }, 700) };
+          const t2 = setTimeout(end, 4600); $('#introSkip').addEventListener('click', end)
+        })
+      }
+      let seenIntro = false; try { seenIntro = sessionStorage.getItem('reelhack-intro') === '1' } catch (e) { }
+      if (!location.hash) scrollTo(0, 0);
+      const introDone = (RM || seenIntro) ? (($('#intro') && $('#intro').remove()), Promise.resolve()) : playIntro();
+      document.addEventListener('click', e => { if (e.target.closest('[data-replay]')) { e.preventDefault(); scrollTo(0, 0); playIntro() } });
 
-/* ---- fox speech: plain lines and the live prompt card ---- */
-const say=t=>{bubble.classList.remove('prompt');bubble.textContent=t;bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop')};
-function promptCard(label,txt,caret){bubble.classList.add('prompt');bubble.textContent='';const l=document.createElement('small');l.textContent=label;const p=document.createElement('span');p.textContent=txt;if(caret)p.appendChild(document.createElement('i'));bubble.append(l,p)}
-function hop(){fox.classList.remove('cheer');void fox.getBoundingClientRect();fox.classList.add('cheer');setTimeout(()=>fox.classList.remove('cheer'),1000)}
+      /* ---- fox speech: plain lines and the live prompt card ---- */
+      const say = t => { bubble.classList.remove('prompt'); bubble.textContent = t; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop') };
+      function promptCard(label, txt, caret) { bubble.classList.add('prompt'); bubble.textContent = ''; const l = document.createElement('small'); l.textContent = label; const p = document.createElement('span'); p.textContent = txt; if (caret) p.appendChild(document.createElement('i')); bubble.append(l, p) }
+      function hop() { fox.classList.remove('cheer'); void fox.getBoundingClientRect(); fox.classList.add('cheer'); setTimeout(() => fox.classList.remove('cheer'), 1000) }
 
-/* ---- sparkles from the fox's hand to the phone while it builds ---- */
-let beamT=0;
-const beamOff=()=>clearInterval(beamT);
-function beamOn(){beamOff();if(RM)return;const cols=['#FFD84D','#E31B23','#fff','#FF6B1F'];let n=0;
- beamT=setInterval(()=>{const f=fox.getBoundingClientRect(),p=$('#screen').getBoundingClientRect();if(f.bottom<0||f.top>innerHeight)return;
-  const x0=f.left+f.width*.74,y0=f.top+f.height*.4,x1=p.left+p.width*(.3+Math.random()*.4),y1=p.top+p.height*(.3+Math.random()*.4);
-  const b=document.createElement('span');b.className='beam';b.style.background=cols[n++%4];document.body.appendChild(b);
-  const mx=(x0+x1)/2,my=Math.min(y0,y1)-60-Math.random()*60;
-  b.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.1) rotate(180deg)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.5) rotate(360deg)`,opacity:0}],{duration:700,easing:'ease-in-out'}).onfinish=()=>b.remove()},90)}
+      /* ---- sparkles from the fox's hand to the phone while it builds ---- */
+      let beamT = 0;
+      const beamOff = () => clearInterval(beamT);
+      function beamOn() {
+        beamOff(); if (RM) return; const cols = ['#FFD84D', '#E31B23', '#fff', '#FF6B1F']; let n = 0;
+        beamT = setInterval(() => {
+          const f = fox.getBoundingClientRect(), p = $('#screen').getBoundingClientRect(); if (f.bottom < 0 || f.top > innerHeight) return;
+          const x0 = f.left + f.width * .74, y0 = f.top + f.height * .4, x1 = p.left + p.width * (.3 + Math.random() * .4), y1 = p.top + p.height * (.3 + Math.random() * .4);
+          const b = document.createElement('span'); b.className = 'beam'; b.style.background = cols[n++ % 4]; document.body.appendChild(b);
+          const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 60 - Math.random() * 60;
+          b.animate([{ transform: `translate(${x0}px,${y0}px) scale(.4)`, opacity: 1 }, { transform: `translate(${mx}px,${my}px) scale(1.1) rotate(180deg)`, opacity: 1, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(.5) rotate(360deg)`, opacity: 0 }], { duration: 700, easing: 'ease-in-out' }).onfinish = () => b.remove()
+        }, 90)
+      }
 
-/* ---- the phone ---- */
-const media=$('#media'),empty=$('#empty'),renderEl=$('#render'),rlabel=$('#rlabel'),rfill=$('#rfill'),rpct=$('#rpct'),capt=$('#capt'),cap=$('#cap'),hudPs=$('#hudPs'),loopbar=$('#loopbar'),tl=$('#tl'),segs=$('.segs b'),sound=$('#sound');
-const PAL=['linear-gradient(160deg,#1a0b12,#E31B23 60%,#FF9A4D)','linear-gradient(160deg,#111,#243B6B 55%,#FFD84D)','linear-gradient(160deg,#1a0b12,#6b3d1e 55%,#FFD84D)','linear-gradient(160deg,#0a0a14,#3a1650 55%,#FF6B1F)','linear-gradient(160deg,#2b0a0a,#FF8A00 55%,#FFE08A)','linear-gradient(160deg,#111,#E31B23 50%,#FFD84D)'];
-const STEPS=['Reading the prompt','Writing the shot list','Generating shots','Adding sound and captions'];
-let gen=0,ri=0,heroVis=true,timer=0,muted=true,flip=false;
-new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;const v=$('video',media);if(v){heroVis?v.play().catch(()=>{}):v.pause()}}).observe($('#screen'));
-async function typePrompt(t,my){if(RM){promptCard('PROMPT',t,false);return true}let s='';
- for(const ch of t){if(my!==gen)return false;s+=ch;promptCard('WRITING PROMPT',s,true);await wait(18+Math.random()*26)}
- promptCard('PROMPT SENT',t,false);return my===gen}
-async function render(my){empty.classList.add('off');renderEl.classList.add('on');beamOn();
- for(let i=0;i<STEPS.length;i++){if(my!==gen){beamOff();return false}rlabel.textContent=STEPS[i];const pc=Math.round((i+1)/STEPS.length*100);rfill.style.width=pc+'%';rpct.textContent=pc+'%';await wait(RM?60:520)}
- beamOff();renderEl.classList.remove('on');return my===gen}
-function show(r,i){media.textContent='';let dur=8000;
- if(r.src){const v=document.createElement('video');v.src=r.src;v.muted=muted;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');media.appendChild(v);v.play().catch(()=>{});sound.hidden=false;dur=12000;
-  capt.textContent=r.by||'Made with AI';cap.hidden=false}
- else{sound.hidden=true;const c=document.createElement('div');c.className='rcard';c.style.background=PAL[i%PAL.length];
-  const tag=document.createElement('span');tag.className='rtag';tag.textContent='PROMPT PREVIEW';
-  const w=document.createElement('div');w.className='rwords';r.prompt.split(/\s+/).slice(0,11).forEach((x,k)=>{const s=document.createElement('span');s.textContent=x;s.style.animationDelay=(k*.15)+'s';w.appendChild(s)});
-  c.append(tag,w);media.appendChild(c);cap.hidden=true}
- hudPs.textContent='Reel '+String(i+1).padStart(2,'0');
- [loopbar,tl].forEach(el=>el.style.setProperty('--dur',dur+'ms'));flip=!flip;loopbar.classList.toggle('b',flip);tl.classList.toggle('b',flip);
- const t0=performance.now();const tick=()=>{const k=Math.min(1,(performance.now()-t0)/dur);segs.forEach((b,j)=>b.style.width=Math.max(0,Math.min(1,k*3-j))*100+'%');if(k<1&&media.firstChild)requestAnimationFrame(tick)};tick();
- return dur}
-async function nextReel(){clearTimeout(timer);const my=++gen;
- if(!heroVis){timer=setTimeout(nextReel,1200);return}
- const i=ri++%REELS.length,r=REELS[i];
- if(!(await typePrompt(r.prompt,my)))return;await wait(RM?0:350);if(my!==gen)return;
- if(!(await render(my)))return;hop();
- const dur=show(r,i);timer=setTimeout(()=>{if(my===gen)nextReel()},dur)}
-foxbtn.addEventListener('click',()=>{say('Okay, new idea coming up…');setTimeout(nextReel,500)});
-sound.addEventListener('click',()=>{muted=!muted;const v=$('video',media);if(v){v.muted=muted;if(!muted)v.play().catch(()=>{})}sound.textContent=muted?'Sound on':'Mute'});
-$('#screen').addEventListener('dblclick',e=>{if(RM||e.target.closest('button'))return;const sc=$('#screen'),r=sc.getBoundingClientRect(),h=document.createElement('span');h.className='hrt';h.textContent='♥';h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';sc.appendChild(h);setTimeout(()=>h.remove(),850)});
-say("Hi! I'm the UpShift fox. I write the first prompt.");
-introDone.then(()=>wait(RM?0:700)).then(nextReel);
+      /* ---- the phone ---- */
+      const media = $('#media'), empty = $('#empty'), renderEl = $('#render'), rlabel = $('#rlabel'), rfill = $('#rfill'), rpct = $('#rpct'), capt = $('#capt'), cap = $('#cap'), hudPs = $('#hudPs'), loopbar = $('#loopbar'), tl = $('#tl'), segs = $('.segs b'), sound = $('#sound');
+      const PAL = ['linear-gradient(160deg,#1a0b12,#E31B23 60%,#FF9A4D)', 'linear-gradient(160deg,#111,#243B6B 55%,#FFD84D)', 'linear-gradient(160deg,#1a0b12,#6b3d1e 55%,#FFD84D)', 'linear-gradient(160deg,#0a0a14,#3a1650 55%,#FF6B1F)', 'linear-gradient(160deg,#2b0a0a,#FF8A00 55%,#FFE08A)', 'linear-gradient(160deg,#111,#E31B23 50%,#FFD84D)'];
+      const STEPS = ['Reading the prompt', 'Writing the shot list', 'Generating shots', 'Adding sound and captions'];
+      let gen = 0, ri = 0, heroVis = true, timer = 0, muted = true, flip = false;
+      new IntersectionObserver(es => { heroVis = es[0].isIntersecting; const v = $('video', media); if (v) { heroVis ? v.play().catch(() => { }) : v.pause() } }).observe($('#screen'));
+      async function typePrompt(t, my) {
+        if (RM) { promptCard('PROMPT', t, false); return true } let s = '';
+        for (const ch of t) { if (my !== gen) return false; s += ch; promptCard('WRITING PROMPT', s, true); await wait(18 + Math.random() * 26) }
+        promptCard('PROMPT SENT', t, false); return my === gen
+      }
+      async function render(my) {
+        empty.classList.add('off'); renderEl.classList.add('on'); beamOn();
+        for (let i = 0; i < STEPS.length; i++) { if (my !== gen) { beamOff(); return false } rlabel.textContent = STEPS[i]; const pc = Math.round((i + 1) / STEPS.length * 100); rfill.style.width = pc + '%'; rpct.textContent = pc + '%'; await wait(RM ? 60 : 520) }
+        beamOff(); renderEl.classList.remove('on'); return my === gen
+      }
+      function show(r, i) {
+        media.textContent = ''; let dur = 8000;
+        if (r.src) {
+          const v = document.createElement('video'); v.src = r.src; v.muted = muted; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); media.appendChild(v); v.play().catch(() => { }); sound.hidden = false; dur = 12000;
+          capt.textContent = r.by || 'Made with AI'; cap.hidden = false
+        }
+        else {
+          sound.hidden = true; const c = document.createElement('div'); c.className = 'rcard'; c.style.background = PAL[i % PAL.length];
+          const tag = document.createElement('span'); tag.className = 'rtag'; tag.textContent = 'PROMPT PREVIEW';
+          const w = document.createElement('div'); w.className = 'rwords'; r.prompt.split(/\s+/).slice(0, 11).forEach((x, k) => { const s = document.createElement('span'); s.textContent = x; s.style.animationDelay = (k * .15) + 's'; w.appendChild(s) });
+          c.append(tag, w); media.appendChild(c); cap.hidden = true
+        }
+        hudPs.textContent = 'Reel ' + String(i + 1).padStart(2, '0');
+        [loopbar, tl].forEach(el => el.style.setProperty('--dur', dur + 'ms')); flip = !flip; loopbar.classList.toggle('b', flip); tl.classList.toggle('b', flip);
+        const t0 = performance.now(); const tick = () => { const k = Math.min(1, (performance.now() - t0) / dur); segs.forEach((b, j) => b.style.width = Math.max(0, Math.min(1, k * 3 - j)) * 100 + '%'); if (k < 1 && media.firstChild) requestAnimationFrame(tick) }; tick();
+        return dur
+      }
+      async function nextReel() {
+        clearTimeout(timer); const my = ++gen;
+        if (!heroVis) { timer = setTimeout(nextReel, 1200); return }
+        const i = ri++ % REELS.length, r = REELS[i];
+        if (!(await typePrompt(r.prompt, my))) return; await wait(RM ? 0 : 350); if (my !== gen) return;
+        if (!(await render(my))) return; hop();
+        const dur = show(r, i); timer = setTimeout(() => { if (my === gen) nextReel() }, dur)
+      }
+      foxbtn.addEventListener('click', () => { say('Okay, new idea coming up…'); setTimeout(nextReel, 500) });
+      sound.addEventListener('click', () => { muted = !muted; const v = $('video', media); if (v) { v.muted = muted; if (!muted) v.play().catch(() => { }) } sound.textContent = muted ? 'Sound on' : 'Mute' });
+      $('#screen').addEventListener('dblclick', e => { if (RM || e.target.closest('button')) return; const sc = $('#screen'), r = sc.getBoundingClientRect(), h = document.createElement('span'); h.className = 'hrt'; h.textContent = '♥'; h.style.left = (e.clientX - r.left) + 'px'; h.style.top = (e.clientY - r.top) + 'px'; sc.appendChild(h); setTimeout(() => h.remove(), 850) });
+      say("Hi! I'm the UpShift fox. I write the first prompt.");
+      introDone.then(() => wait(RM ? 0 : 700)).then(nextReel);
 
-/* ---- slate claps when it comes into view; prize pool from CONFIG ---- */
-const slate=$('#slate');if(slate){$('#slatePool').textContent=inr(CONFIG.prizePool);
- new IntersectionObserver(es=>{if(es[0].isIntersecting){slate.classList.remove('clapped');void slate.offsetWidth;slate.classList.add('clapped')}},{threshold:.6}).observe(slate);
- slate.addEventListener('mouseenter',()=>{slate.classList.remove('clapped');void slate.offsetWidth;slate.classList.add('clapped')})}
+      /* ---- slate claps when it comes into view; prize pool from CONFIG ---- */
+      const slate = $('#slate'); if (slate) {
+        $('#slatePool').textContent = inr(CONFIG.prizePool);
+        new IntersectionObserver(es => { if (es[0].isIntersecting) { slate.classList.remove('clapped'); void slate.offsetWidth; slate.classList.add('clapped') } }, { threshold: .6 }).observe(slate);
+        slate.addEventListener('mouseenter', () => { slate.classList.remove('clapped'); void slate.offsetWidth; slate.classList.add('clapped') })
+      }
 
-/* ---- fox as ambassador in the challenge section ---- */
-const amb=$('#ambFox');if(amb)amb.innerHTML=TPL;
-const headSrc=($('#ghead img')||{}).src||'';$('.fhead').forEach(i=>{if(headSrc)i.src=headSrc});
+      /* ---- fox as ambassador in the challenge section ---- */
+      const amb = $('#ambFox'); if (amb) amb.innerHTML = TPL;
+      const headSrc = ($('#ghead img') || {}).src || ''; $('.fhead').forEach(i => { if (headSrc) i.src = headSrc });
 
-/* ---- idea slate: type an idea, the slate claps ---- */
-const IDEAS=['A chai stall that wakes up the whole street','The last bus home, told by the bus','Grandma\'s recipe goes viral overnight','Monsoon in Hyderabad through a raindrop\'s eyes','The street dog who runs the neighbourhood','A library book that misses its reader','Exam night, but the coffee is talking'];
-let take=1,ri2=0;
-function clapIdea(t){const idea=$('#slateIdea');if(!idea||!slate)return;idea.textContent=t;take++;$('#slateTake').textContent=String(take).padStart(2,'0');slate.classList.remove('clapped');void slate.offsetWidth;slate.classList.add('clapped')}
-const sf=$('#slateForm');if(sf){sf.addEventListener('submit',e=>{e.preventDefault();const v=$('#ideaIn').value.trim();clapIdea(v||IDEAS[ri2++%IDEAS.length])});
- $('#ideaRand').addEventListener('click',()=>{const t=IDEAS[++ri2%IDEAS.length];$('#ideaIn').value=t;clapIdea(t)})}
+      /* ---- idea slate: type an idea, the slate claps ---- */
+      const IDEAS = ['A chai stall that wakes up the whole street', 'The last bus home, told by the bus', 'Grandma\'s recipe goes viral overnight', 'Monsoon in Hyderabad through a raindrop\'s eyes', 'The street dog who runs the neighbourhood', 'A library book that misses its reader', 'Exam night, but the coffee is talking'];
+      let take = 1, ri2 = 0;
+      function clapIdea(t) {
+        const s = document.getElementById('slate');
+        if (!s) return;
+        const idea = document.getElementById('slateIdea');
+        if (t && idea) idea.textContent = t;
+        take++;
+        const takeEl = document.getElementById('slateTake');
+        if (takeEl) takeEl.textContent = String(take).padStart(2, '0');
 
-/* ---- gentle reveal as sections scroll in ---- */
-if(!RM&&'IntersectionObserver' in window){const rv=$('.route .node, #psGrid > article, .perks li, .who-card');rv.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%3)*90+'ms')});
- const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});rv.forEach(el=>rio.observe(el))}
+        // Robust animation restart across all browsers
+        const cb = s.querySelector('.clapbar');
+        s.classList.remove('clapped', 'clapping');
+        if (cb) {
+          cb.style.animation = 'none';
+          void cb.offsetWidth;
+          cb.style.animation = '';
+        }
+        void s.offsetWidth;
+        requestAnimationFrame(() => {
+          s.classList.add('clapped', 'clapping');
+          setTimeout(() => s.classList.remove('clapping'), 700);
+        });
+      }
 
-/* ---- guide fox that follows you down the page ---- */
-const guide=$('#guide'),gtip=$('#gtip'),gtext=$('#gtext');
-const TIPS={prizes:'Proposed ₹1 lakh prize pool, plus an internship shortlist every season.',about:'Four steps from idea to reel. Start with the one you can picture.',who:'No fancy gear needed. If you can imagine it, you can reel it.',hackathon:'Type an idea on the slate. I dare you.',problems:'Read the problem, the mission and my tip. Then pick.',stages:'Stage 1 is all writing. Nail the script and the rest gets easier.',join:'Two minutes to register. Keep your ID safe!',samples:'Copy a starter template so you never face a blank page.',certificates:'Finish all 3 stages to be eligible for your certificate.',faq:'Still curious? Start anyway. You learn by making.'};
-let gOff=false,gTimer=0,gLast='';try{gOff=sessionStorage.getItem('fox-tips-off')==='1'}catch(e){}
-function showTip(k){if(gOff||!TIPS[k])return;gtext.textContent=TIPS[k];gtip.hidden=false;clearTimeout(gTimer);gTimer=setTimeout(()=>{gtip.hidden=true},6500)}
-const secIO=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;
- if(id==='home'){guide.classList.add('off');gtip.hidden=true;return}
- if(!gOff)guide.classList.remove('off');if(id!==gLast){gLast=id;showTip(id)}})},{threshold:.3});
-['home','prizes','about','who','hackathon','problems','stages','join','samples','certificates','faq'].forEach(id=>{const el=document.getElementById(id);if(el)secIO.observe(el)});
-$('#ghead').addEventListener('click',()=>{if(gtip.hidden)showTip(gLast||'problems');else gtip.hidden=true});
-$('#gx').addEventListener('click',()=>{gOff=true;try{sessionStorage.setItem('fox-tips-off','1')}catch(e){}gtip.hidden=true;guide.classList.add('off')});
-$('#glink').addEventListener('click',()=>{gtip.hidden=true;$('#home').scrollIntoView({behavior:RM?'auto':'smooth'})});
-}
+      const sf = document.getElementById('slateForm');
+      if (sf) {
+        sf.addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('ideaIn');
+          const v = inp ? inp.value.trim() : '';
+          clapIdea(v || IDEAS[ri2++ % IDEAS.length]);
+        });
+        const clapBtn = sf.querySelector('button[type="submit"]') || sf.querySelector('.btn');
+        if (clapBtn) {
+          clapBtn.addEventListener('click', e => {
+            e.preventDefault();
+            const inp = document.getElementById('ideaIn');
+            const v = inp ? inp.value.trim() : '';
+            clapIdea(v || IDEAS[ri2++ % IDEAS.length]);
+          });
+        }
+      }
+      const randBtn = document.getElementById('ideaRand');
+      if (randBtn) {
+        randBtn.addEventListener('click', e => {
+          e.preventDefault();
+          const t = IDEAS[++ri2 % IDEAS.length];
+          const inp = document.getElementById('ideaIn');
+          if (inp) inp.value = t;
+          clapIdea(t);
+        });
+      }
+      const slateEl = document.getElementById('slate');
+      if (slateEl) {
+        slateEl.style.cursor = 'pointer';
+        slateEl.addEventListener('click', () => {
+          const inp = document.getElementById('ideaIn');
+          const v = inp ? inp.value.trim() : '';
+          clapIdea(v || IDEAS[ri2++ % IDEAS.length]);
+        });
+      }
+
+      /* ---- gentle reveal as sections scroll in ---- */
+      if (!RM && 'IntersectionObserver' in window) {
+        const rv = $('.route .node, #psGrid > article, .perks li, .who-card'); rv.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (i % 3) * 90 + 'ms') });
+        const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target) } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' }); rv.forEach(el => rio.observe(el))
+      }
+
+      /* ---- guide fox that follows you down the page ---- */
+      const guide = $('#guide'), gtip = $('#gtip'), gtext = $('#gtext');
+      const TIPS = { prizes: 'Proposed ₹1 lakh prize pool, plus an internship shortlist every season.', about: 'Four steps from idea to reel. Start with the one you can picture.', who: 'No fancy gear needed. If you can imagine it, you can reel it.', hackathon: 'Type an idea on the slate. I dare you.', problems: 'Read the problem, the mission and my tip. Then pick.', stages: 'Stage 1 is all writing. Nail the script and the rest gets easier.', join: 'Two minutes to register. Keep your ID safe!', samples: 'Copy a starter template so you never face a blank page.', faq: 'Still curious? Start anyway. You learn by making.' };
+      let gOff = false, gTimer = 0, gLast = ''; try { gOff = sessionStorage.getItem('fox-tips-off') === '1' } catch (e) { }
+      function showTip(k) { if (gOff || !TIPS[k]) return; gtext.textContent = TIPS[k]; gtip.hidden = false; clearTimeout(gTimer); gTimer = setTimeout(() => { gtip.hidden = true }, 6500) }
+      const secIO = new IntersectionObserver(es => {
+        es.forEach(en => {
+          if (!en.isIntersecting) return; const id = en.target.id;
+          if (id === 'home') { guide.classList.add('off'); gtip.hidden = true; return }
+          if (!gOff) guide.classList.remove('off'); if (id !== gLast) { gLast = id; showTip(id) }
+        })
+      }, { threshold: .3 });
+      ['home', 'prizes', 'about', 'who', 'hackathon', 'problems', 'stages', 'join', 'samples', 'faq'].forEach(id => { const el = document.getElementById(id); if (el) secIO.observe(el) });
+      $('#ghead').addEventListener('click', () => { if (gtip.hidden) showTip(gLast || 'problems'); else gtip.hidden = true });
+      $('#gx').addEventListener('click', () => { gOff = true; try { sessionStorage.setItem('fox-tips-off', '1') } catch (e) { } gtip.hidden = true; guide.classList.add('off') });
+      $('#glink').addEventListener('click', () => { gtip.hidden = true; $('#home').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }) });
+    }
 
 
 
-</script>
+  </script>
 </body>
 
 </html>
