@@ -203,7 +203,7 @@
       border-bottom: 2px solid var(--ink)
     }
 
-    .top .wrap {
+    .top > .wrap {
       display: flex;
       align-items: center;
       gap: 20px;
@@ -349,7 +349,11 @@
     .menu {
       display: none;
       background: var(--paper);
-      border-bottom: 2px solid var(--ink)
+      border-bottom: 2px solid var(--ink);
+      max-height: calc(100dvh - 70px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain
     }
 
     .menu.open {
@@ -359,7 +363,9 @@
     .menu .wrap {
       display: grid;
       gap: 4px;
-      padding-block: 12px 18px
+      padding-block: 12px 18px;
+      height: auto;
+      min-height: auto
     }
 
     .menu a {
@@ -4878,8 +4884,41 @@
       grid-template-columns: repeat(4, 1fr)
     }
 
-    .route .node:last-child::after {
+    .route.r4 .node:last-child::after {
       display: none !important
+    }
+
+    @media (max-width:1080px) {
+      .route.r4 {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px
+      }
+
+      .route.r4 .node:not(:last-child)::after {
+        display: none
+      }
+    }
+
+    @media (max-width:620px) {
+      .route.r4 {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+
+      .route.r4 .node {
+        width: 100%;
+        max-width: 100%
+      }
+
+      .route.r4 .node:not(:last-child)::after {
+        display: block;
+        left: 50%;
+        top: 100%;
+        width: auto;
+        transform: translateX(-50%);
+        content: "↓";
+        margin-top: 4px
+      }
     }
 
     .node .nl {
