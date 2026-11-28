@@ -187,10 +187,25 @@ serve(async (req) => {
     }
 
     // 5. Replace {{variables}}
+    const PS_MAP: Record<string, string> = {
+      PS01: "01 Restaurant",
+      PS02: "02 Coffee & Tea Café",
+      PS03: "03 Car Decors",
+      PS04: "04 Sneaker & Footwear Store",
+      PS05: "05 Beauty Salon",
+      PS06: "06 Furniture Store",
+      PS07: "07 Clothing Boutique",
+      PS08: "08 Solar Solutions",
+      PS09: "09 Gym & Fitness Centre",
+      PS10: "10 Laundry Services",
+    };
+    const formattedPS = PS_MAP[participant.problem_statement?.trim()] || participant.problem_statement;
+
     const variables: Record<string, string> = {
       name: participant.name,
       registration_id: participant.registration_id,
-      problem_statement: participant.problem_statement,
+      problem_statement: formattedPS,
+      participation_type: participant.participation_type || "Individual",
       stage: targetStage.toString(),
       deadline: deadlineFormatted,
       submission_ref: submissionRef,

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { supabase, formatIST } from '../supabase';
 import { EmailTemplate, EmailLog, ScheduledEmail, StageDeadline } from '../types';
+import { PROBLEM_STATEMENTS, getProblemStatementLabel } from '../constants';
+import { OFFICIAL_TEMPLATES } from '../defaultTemplates';
 
 export const EmailsView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'templates' | 'scheduled' | 'logs'>('templates');
@@ -17,11 +19,14 @@ export const EmailsView: React.FC = () => {
   const [editKey, setEditKey] = useState('');
   const [editSubject, setEditSubject] = useState('');
   const [editBody, setEditBody] = useState('');
-  const [editTrigger, setEditTrigger] = useState<EmailTemplate['trigger_event']>('manual');
+  const [editTrigger, setEditTrigger] = useState<string>('manual');
+  const [editTriggerDescription, setEditTriggerDescription] = useState('');
   const [editStage, setEditStage] = useState<number | null>(null);
   const [editDaysOffset, setEditDaysOffset] = useState<number | null>(null);
   const [testEmailSending, setTestEmailSending] = useState(false);
   const [savingTemplate, setSavingTemplate] = useState(false);
+  const [syncingTemplates, setSyncingTemplates] = useState(false);
+  const [isOutdatedTemplates, setIsOutdatedTemplates] = useState(false);
   const [filterLogStatus, setFilterLogStatus] = useState<string>('all');
   const [resendingId, setResendingId] = useState<string | null>(null);
 
@@ -46,6 +51,7 @@ export const EmailsView: React.FC = () => {
     '{{name}}',
     '{{registration_id}}',
     '{{problem_statement}}',
+    '{{participation_type}}',
     '{{stage}}',
     '{{deadline}}',
     '{{submission_ref}}',
@@ -58,10 +64,29 @@ export const EmailsView: React.FC = () => {
       if (activeTab === 'templates') {
         const { data, error } = await supabase
           .from('email_templates')
-          .select('*')
-          .order('created_at', { ascending: true });
-        if (error) throw error;
-        setTemplates(data || []);
+          .select('*');
+
+        if (error) {
+          console.error('Error fetching email templates:', error);
+          setTemplates(OFFICIAL_TEMPLATES as any);
+        } else if (data && data.length > 0) {
+          const hasOld = data.some(
+            (t) =>
+              t.key?.startsWith('day_') ||
+              t.name?.includes('AI Video Hackathon 2026') ||
+              (!t.name?.startsWith('0') && !t.name?.startsWith('1'))
+          );
+          setIsOutdatedTemplates(hasOld);
+
+          const sorted = [...data].sort((a, b) => {
+            const ordA = a.order_index ?? parseInt(a.name?.slice(0, 2) || '99', 10);
+            const ordB = b.order_index ?? parseInt(b.name?.slice(0, 2) || '99', 10);
+            return ordA - ordB;
+          });
+          setTemplates(sorted);
+        } else {
+          setTemplates(OFFICIAL_TEMPLATES as any);
+        }
       } else if (activeTab === 'scheduled') {
         const { data: schData, error: schErr } = await supabase
           .from('scheduled_emails')
@@ -129,6 +154,7 @@ export const EmailsView: React.FC = () => {
     setEditSubject(t.subject);
     setEditBody(t.body_html);
     setEditTrigger(t.trigger_event);
+    setEditTriggerDescription(t.trigger_description || '');
     setEditStage(t.trigger_stage);
     setEditDaysOffset(t.days_offset);
   };
@@ -138,9 +164,10 @@ export const EmailsView: React.FC = () => {
     setEditingTemplate({} as any);
     setEditKey('custom_' + Math.random().toString(36).substring(2, 7));
     setEditName('New Custom Template');
-    setEditSubject('Update regarding AI Video Hackathon 2026');
+    setEditSubject('Update regarding ReelHack Season 01');
+    setEditTriggerDescription('Manual Broadcast');
     setEditBody(
-      '<div style="font-family: sans-serif; padding: 20px;">\n  <h2>Hackathon Notice</h2>\n  <p>Hi {{name}},</p>\n  <p>Your message here…</p>\n</div>'
+      '<div style="font-family: sans-serif; padding: 20px;">\n  <h2>ReelHack Notice</h2>\n  <p>Hi {{name}},</p>\n  <p>Your message here…</p>\n</div>'
     );
     setEditTrigger('manual');
     setEditStage(null);
@@ -149,6 +176,18 @@ export const EmailsView: React.FC = () => {
 
   const insertVariable = (variable: string) => {
     setEditBody((prev) => prev + ' ' + variable);
+  };
+
+  const deleteTemplate = async (t: EmailTemplate) => {
+    if (!confirm(`Are you sure you want to delete template "${t.name}"?`)) return;
+    try {
+      const { error } = await supabase.from('email_templates').delete().eq('id', t.id);
+      if (error) throw error;
+      fetchData();
+      alert('Template deleted successfully.');
+    } catch (err: any) {
+      alert('Error deleting template: ' + err.message);
+    }
   };
 
   const saveTemplate = async () => {
@@ -162,6 +201,7 @@ export const EmailsView: React.FC = () => {
           body_html: editBody,
           enabled: true,
           trigger_event: editTrigger,
+          trigger_description: editTriggerDescription.trim(),
           trigger_stage: editStage,
           days_offset: editDaysOffset,
         });
@@ -174,6 +214,7 @@ export const EmailsView: React.FC = () => {
             subject: editSubject.trim(),
             body_html: editBody,
             trigger_event: editTrigger,
+            trigger_description: editTriggerDescription.trim(),
             trigger_stage: editStage,
             days_offset: editDaysOffset,
           })
@@ -188,6 +229,59 @@ export const EmailsView: React.FC = () => {
       alert('Error saving template: ' + err.message);
     } finally {
       setSavingTemplate(false);
+    }
+  };
+
+  const syncOfficialTemplates = async () => {
+    if (!confirm('This will replace all templates in Supabase with the official 13 ReelHack Season 01 templates. Continue?')) return;
+    setSyncingTemplates(true);
+    try {
+      // 1. Delete all existing templates
+      const { data: existing } = await supabase.from('email_templates').select('id');
+      if (existing && existing.length > 0) {
+        for (const row of existing) {
+          await supabase.from('email_templates').delete().eq('id', row.id);
+        }
+      }
+
+      // 2. Insert the 13 official ReelHack templates
+      let successCount = 0;
+      for (const t of OFFICIAL_TEMPLATES) {
+        const payload: any = {
+          key: t.key,
+          name: t.name,
+          subject: t.subject,
+          body_html: t.body_html,
+          enabled: t.enabled,
+          trigger_event: t.trigger_event,
+          trigger_stage: t.trigger_stage,
+          days_offset: t.days_offset,
+        };
+
+        let res = await supabase.from('email_templates').insert({
+          ...payload,
+          trigger_description: t.trigger_description,
+          order_index: t.order_index,
+        });
+
+        if (res.error) {
+          res = await supabase.from('email_templates').insert(payload);
+        }
+
+        if (!res.error) {
+          successCount++;
+        } else {
+          console.error('Failed to insert template:', t.name, res.error);
+        }
+      }
+
+      alert(`Successfully synced ${successCount} of 13 ReelHack Season 01 templates to Supabase!`);
+      setIsOutdatedTemplates(false);
+      await fetchData();
+    } catch (err: any) {
+      alert('Error syncing templates: ' + err.message);
+    } finally {
+      setSyncingTemplates(false);
     }
   };
 
@@ -389,13 +483,20 @@ export const EmailsView: React.FC = () => {
 
   const getPreviewRender = () => {
     return editBody
-      .replace(/{{name}}/g, 'Sample Creator')
-      .replace(/{{registration_id}}/g, 'TAS-ABC123')
-      .replace(/{{problem_statement}}/g, 'PS01')
-      .replace(/{{stage}}/g, '1')
+      .replace(/{{name}}/g, 'Priya Sharma')
+      .replace(/{{registration_id}}/g, 'RH-2026-9481')
+      .replace(/{{problem_statement}}/g, '01 Restaurant')
+      .replace(/{{participation_type}}/g, 'Individual')
+      .replace(/{{stage}}/g, editStage ? String(editStage) : '1')
       .replace(/{{deadline}}/g, '30 Nov 2026, 11:59 PM IST')
       .replace(/{{submission_ref}}/g, 'SUB-S1-DEMO01')
-      .replace(/{{team_name}}/g, 'Team Alpha');
+      .replace(/{{team_name}}/g, 'Team CineAI');
+  };
+
+  const getTriggerLabel = (t: EmailTemplate) => {
+    if (t.trigger_description) return t.trigger_description;
+    const match = OFFICIAL_TEMPLATES.find((o) => o.key === t.key);
+    return match?.trigger_description || t.trigger_event;
   };
 
   return (
@@ -409,12 +510,23 @@ export const EmailsView: React.FC = () => {
         </div>
         <div className="flex gap-2">
           {activeTab === 'templates' && (
-            <button
-              onClick={openNewModal}
-              className="text-xs font-bold px-3 py-2 bg-red-600 text-white border-2 border-black rounded-xl shadow-[2px_2px_0_#111] hover:bg-red-700"
-            >
-              + New Template
-            </button>
+            <>
+              <button
+                onClick={syncOfficialTemplates}
+                disabled={syncingTemplates}
+                className="text-xs font-black px-3.5 py-2 bg-black text-white border-2 border-black rounded-xl shadow-[2px_2px_0_#E31B23] hover:bg-gray-800 disabled:opacity-50 flex items-center gap-1.5"
+                title="Sync and replace templates in Supabase with official 13 ReelHack Season 01 templates"
+              >
+                <span>⚡</span>
+                <span>{syncingTemplates ? 'Syncing...' : 'Sync 13 ReelHack Templates'}</span>
+              </button>
+              <button
+                onClick={openNewModal}
+                className="text-xs font-bold px-3 py-2 bg-red-600 text-white border-2 border-black rounded-xl shadow-[2px_2px_0_#111] hover:bg-red-700"
+              >
+                + New Template
+              </button>
+            </>
           )}
           {activeTab === 'scheduled' && (
             <button
@@ -466,64 +578,96 @@ export const EmailsView: React.FC = () => {
 
       {/* Tab: Templates */}
       {activeTab === 'templates' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {loading ? (
-            <p className="text-xs text-gray-500 p-4">Loading templates…</p>
-          ) : (
-            templates.map((t) => (
-              <div
-                key={t.id}
-                className="bg-white border-2 border-black rounded-xl p-4 shadow-[4px_4px_0_#111] flex flex-col justify-between"
+        <div className="space-y-4">
+          {isOutdatedTemplates && (
+            <div className="bg-amber-50 border-2 border-black rounded-xl p-4 shadow-[3px_3px_0_#111] flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 className="font-extrabold text-sm text-amber-950 flex items-center gap-1.5">
+                  <span>⚠️</span> Outdated Templates Detected in Database
+                </h4>
+                <p className="text-xs text-amber-900 mt-0.5">
+                  Your Supabase database still contains previous templates (Day 1-10 or old drafts). Click below to update all templates to the official 13 ReelHack Season 01 templates.
+                </p>
+              </div>
+              <button
+                onClick={syncOfficialTemplates}
+                disabled={syncingTemplates}
+                className="text-xs font-black px-4 py-2 bg-red-600 text-white border-2 border-black rounded-lg shadow-[2px_2px_0_#111] hover:bg-red-700 disabled:opacity-50"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <div>
-                      <h3 className="font-extrabold text-sm text-gray-900">{t.name}</h3>
-                      <p className="text-xs font-mono text-gray-500">{t.key}</p>
+                {syncingTemplates ? 'Updating Database...' : '⚡ Sync 13 Official Templates Now'}
+              </button>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {loading ? (
+              <p className="text-xs text-gray-500 p-4">Loading templates…</p>
+            ) : (
+              templates.map((t) => (
+                <div
+                  key={t.id}
+                  className="bg-white border-2 border-black rounded-xl p-4 shadow-[4px_4px_0_#111] flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div>
+                        <h3 className="font-extrabold text-sm text-gray-900">{t.name}</h3>
+                        <p className="text-xs font-mono text-gray-500">{t.key}</p>
+                      </div>
+                      <button
+                        onClick={() => toggleTemplateEnabled(t)}
+                        className={`text-xs font-bold px-2 py-0.5 rounded-full border border-black ${
+                          t.enabled ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-500'
+                        }`}
+                      >
+                        {t.enabled ? 'Enabled' : 'Disabled'}
+                      </button>
                     </div>
+
+                    <p className="text-xs font-semibold text-gray-700 mb-1">
+                      <span className="text-gray-400 font-normal">Subject: </span>
+                      {t.subject}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-1.5 my-2">
+                      <span className="text-xs font-bold px-2 py-0.5 bg-red-50 text-red-700 border border-red-300 rounded-md">
+                        Trigger: {getTriggerLabel(t)}
+                      </span>
+                      <span className="text-xs font-mono px-2 py-0.5 bg-gray-100 text-gray-700 border border-gray-300 rounded">
+                        {t.trigger_event}
+                      </span>
+                      {t.trigger_stage && (
+                        <span className="text-xs font-bold px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-300 rounded">
+                          Stage: {t.trigger_stage}
+                        </span>
+                      )}
+                      {t.days_offset !== null && t.days_offset !== undefined && (
+                        <span className="text-xs font-bold px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-300 rounded">
+                          Offset: {t.days_offset}d
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t flex justify-end items-center gap-2">
                     <button
-                      onClick={() => toggleTemplateEnabled(t)}
-                      className={`text-xs font-bold px-2 py-0.5 rounded-full border border-black ${
-                        t.enabled ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-500'
-                      }`}
+                      onClick={() => deleteTemplate(t)}
+                      className="text-xs font-bold px-2.5 py-1.5 text-red-600 hover:bg-red-50 border border-transparent hover:border-red-300 rounded-lg"
+                      title="Delete Template"
                     >
-                      {t.enabled ? 'Enabled' : 'Disabled'}
+                      Delete
+                    </button>
+                    <button
+                      onClick={() => openEditModal(t)}
+                      className="text-sm font-bold px-4 py-2 border-2 border-black rounded-lg hover:bg-gray-100"
+                    >
+                      Edit Template & Preview
                     </button>
                   </div>
-
-                  <p className="text-xs font-semibold text-gray-700 mb-1">
-                    <span className="text-gray-400 font-normal">Subject: </span>
-                    {t.subject}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1 my-2">
-                    <span className="text-xs font-bold px-2 py-0.5 bg-gray-100 border border-black rounded">
-                      Event: {t.trigger_event}
-                    </span>
-                    {t.trigger_stage && (
-                      <span className="text-xs font-bold px-2 py-0.5 bg-gray-100 border border-black rounded">
-                        Stage: {t.trigger_stage}
-                      </span>
-                    )}
-                    {t.days_offset !== null && t.days_offset !== undefined && (
-                      <span className="text-xs font-bold px-2 py-0.5 bg-gray-100 border border-black rounded">
-                        Offset: {t.days_offset}d
-                      </span>
-                    )}
-                  </div>
                 </div>
-
-                <div className="mt-4 pt-3 border-t flex justify-end gap-2">
-                  <button
-                    onClick={() => openEditModal(t)}
-                    className="text-sm font-bold px-4 py-2 border-2 border-black rounded-lg hover:bg-gray-100"
-                  >
-                    Edit Template & Preview
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
+              ))
+            )}
+          </div>
         </div>
       )}
 
@@ -596,7 +740,7 @@ export const EmailsView: React.FC = () => {
                       } else if (item.target_audience === 'filtered') {
                         const parts = [];
                         if (item.target_filter?.category) parts.push(item.target_filter.category);
-                        if (item.target_filter?.problem_statement) parts.push(item.target_filter.problem_statement);
+                        if (item.target_filter?.problem_statement) parts.push(getProblemStatementLabel(item.target_filter.problem_statement));
                         audienceDisplay = parts.length > 0 ? parts.join(' | ') : 'Filtered';
                       }
 
@@ -953,12 +1097,11 @@ export const EmailsView: React.FC = () => {
                         className="w-full text-xs font-semibold px-2 py-1.5 border border-black rounded-lg bg-white"
                       >
                         <option value="">All Problem Statements</option>
-                        <option value="PS01">PS01 - AI in Healthcare</option>
-                        <option value="PS02">PS02 - Educational Explainer</option>
-                        <option value="PS03">PS03 - Cinematic Teaser</option>
-                        <option value="PS04">PS04 - Sci-Fi Short</option>
-                        <option value="PS05">PS05 - Brand Storytelling</option>
-                        <option value="PS06">PS06 - Open Innovation</option>
+                        {PROBLEM_STATEMENTS.map((ps) => (
+                          <option key={ps.id} value={ps.id}>
+                            {ps.id}: {ps.name}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
@@ -1167,7 +1310,7 @@ export const EmailsView: React.FC = () => {
             </div>
 
             {/* Trigger Configuration */}
-            <div className="grid grid-cols-3 gap-3 mb-6 bg-gray-50 p-3 rounded-xl border border-black">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3 bg-gray-50 p-3 rounded-xl border border-black">
               <div>
                 <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
                   Trigger Event
@@ -1177,14 +1320,35 @@ export const EmailsView: React.FC = () => {
                   onChange={(e) => setEditTrigger(e.target.value as any)}
                   className="w-full text-xs font-semibold px-2 py-1.5 border border-black rounded-lg bg-white"
                 >
-                  <option value="on_register">on_register</option>
-                  <option value="on_submission">on_submission</option>
-                  <option value="before_deadline">before_deadline</option>
-                  <option value="after_deadline">after_deadline</option>
-                  <option value="manual">manual</option>
+                  <option value="on_register">on_register (Successful registration)</option>
+                  <option value="on_submission">on_submission (Stage submission received)</option>
+                  <option value="daily_guidance">daily_guidance (Daily creative guidance)</option>
+                  <option value="before_deadline">before_deadline (Pending stage / 24h reminder)</option>
+                  <option value="after_deadline">after_deadline (Deadline missed notice)</option>
+                  <option value="on_completion">on_completion (All 3 stages completed)</option>
+                  <option value="results_announcement">results_announcement (Results published)</option>
+                  <option value="certificate_issued">certificate_issued (Certificate issued)</option>
+                  <option value="winner_announcement">winner_announcement (Winners selected)</option>
+                  <option value="internship_shortlisted">internship_shortlisted (Participant shortlisted)</option>
+                  <option value="manual">manual (Manual / Broadcast only)</option>
                 </select>
               </div>
 
+              <div>
+                <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
+                  Trigger Action / Description
+                </label>
+                <input
+                  type="text"
+                  value={editTriggerDescription}
+                  onChange={(e) => setEditTriggerDescription(e.target.value)}
+                  placeholder="e.g. Concept & screenplay submitted"
+                  className="w-full text-xs font-semibold px-3 py-1.5 border border-black rounded-lg bg-white"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 mb-6 bg-gray-50 p-3 rounded-xl border border-black">
               <div>
                 <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
                   Trigger Stage
@@ -1211,7 +1375,7 @@ export const EmailsView: React.FC = () => {
                   onChange={(e) =>
                     setEditDaysOffset(e.target.value === '' ? null : Number(e.target.value))
                   }
-                  placeholder="e.g. 2 for 2 days before"
+                  placeholder="e.g. 0 for 24h, 1 for missed"
                   className="w-full text-xs font-semibold px-2 py-1.5 border border-black rounded-lg bg-white"
                 />
               </div>

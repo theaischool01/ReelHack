@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase, formatIST } from '../supabase';
 import { Submission, Participant } from '../types';
+import { getProblemStatementLabel } from '../constants';
 
 export const SubmissionsView: React.FC = () => {
   const [activeStage, setActiveStage] = useState<1 | 2 | 3>(1);
@@ -187,8 +188,8 @@ export const SubmissionsView: React.FC = () => {
                           {s.participant?.registration_id} · {s.participant?.email}
                         </span>
                       </td>
-                      <td className="p-3 font-mono font-bold">
-                        {s.participant?.problem_statement}
+                      <td className="p-3 font-semibold text-gray-900">
+                        {getProblemStatementLabel(s.participant?.problem_statement)}
                       </td>
                       <td className="p-3 font-mono text-gray-600">{formatIST(s.created_at)}</td>
                       <td className="p-3">
@@ -281,7 +282,9 @@ export const SubmissionsView: React.FC = () => {
                         <span className="text-gray-900 block">{p.email}</span>
                         <span className="text-gray-500 font-mono text-xs">{p.phone}</span>
                       </td>
-                      <td className="p-3 font-mono font-bold">{p.problem_statement}</td>
+                      <td className="p-3 font-semibold text-gray-900">
+                        {getProblemStatementLabel(p.problem_statement)}
+                      </td>
                       <td className="p-3">
                         <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-gray-100 border border-gray-300">
                           {p.status}

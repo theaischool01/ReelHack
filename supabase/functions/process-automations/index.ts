@@ -182,12 +182,27 @@ serve(async (req) => {
         }
       }
 
+      const PS_MAP: Record<string, string> = {
+        PS01: "01 Restaurant",
+        PS02: "02 Coffee & Tea Café",
+        PS03: "03 Car Decors",
+        PS04: "04 Sneaker & Footwear Store",
+        PS05: "05 Beauty Salon",
+        PS06: "06 Furniture Store",
+        PS07: "07 Clothing Boutique",
+        PS08: "08 Solar Solutions",
+        PS09: "09 Gym & Fitness Centre",
+        PS10: "10 Laundry Services",
+      };
+
       for (const p of targetParticipants) {
         // Variable interpolation
+        const formattedPS = PS_MAP[p.problem_statement?.trim()] || p.problem_statement;
         const vars: Record<string, string> = {
           name: p.name,
           registration_id: p.registration_id,
-          problem_statement: p.problem_statement,
+          problem_statement: formattedPS,
+          participation_type: p.participation_type || "Individual",
           stage: targetStage.toString(),
           deadline: deadlineStr,
           team_name: p.team_name || "",

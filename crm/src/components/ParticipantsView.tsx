@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase, formatIST } from '../supabase';
 import { Participant, Submission, EmailLog, EmailTemplate } from '../types';
+import { PROBLEM_STATEMENTS, getProblemStatementLabel } from '../constants';
 
 export const ParticipantsView: React.FC<{
   initialFilter?: string;
@@ -288,8 +289,9 @@ export const ParticipantsView: React.FC<{
   const renderEmailPreview = (tmpl: EmailTemplate, p: Participant | null) => {
     const dummy = p || {
       name: 'Priya Sharma',
-      registration_id: 'TAS-XYZ123',
-      problem_statement: 'PS01',
+      registration_id: 'RH-2026-9481',
+      problem_statement: '01 Restaurant',
+      participation_type: 'Individual',
       team_name: 'Team Solvers',
     };
 
@@ -302,6 +304,7 @@ export const ParticipantsView: React.FC<{
       .replace(/{{name}}/g, dummy.name)
       .replace(/{{registration_id}}/g, dummy.registration_id)
       .replace(/{{problem_statement}}/g, dummy.problem_statement)
+      .replace(/{{participation_type}}/g, (dummy as any).participation_type || 'Individual')
       .replace(/{{deadline}}/g, '30 Nov 2026, 11:59 PM IST')
       .replace(/{{submission_ref}}/g, 'SUB-S1-ABC456')
       .replace(/{{team_name}}/g, dummy.team_name || '');
@@ -424,12 +427,11 @@ export const ParticipantsView: React.FC<{
           className="text-xs font-medium px-3 py-2 border-2 border-black rounded-xl bg-white"
         >
           <option value="all">All Problem Statements</option>
-          <option value="PS01">PS01: Sustainable Tomorrow</option>
-          <option value="PS02">PS02: Life Beyond Earth</option>
-          <option value="PS03">PS03: AI for Better Society</option>
-          <option value="PS04">PS04: Reimagine Indian Heritage</option>
-          <option value="PS05">PS05: Future of Education</option>
-          <option value="PS06">PS06: The Future Is Now</option>
+          {PROBLEM_STATEMENTS.map((ps) => (
+            <option key={ps.id} value={ps.id}>
+              {ps.id}: {ps.name}
+            </option>
+          ))}
         </select>
 
         <select
@@ -538,7 +540,9 @@ export const ParticipantsView: React.FC<{
                           </span>
                         )}
                       </td>
-                      <td className="p-3 font-mono font-bold">{p.problem_statement}</td>
+                      <td className="p-3 font-semibold text-gray-900">
+                        {getProblemStatementLabel(p.problem_statement)}
+                      </td>
                       <td className="p-3">
                         {p.participation_type === 'Team' ? (
                           <span className="font-medium text-purple-700">
@@ -655,7 +659,7 @@ export const ParticipantsView: React.FC<{
                 </div>
                 <div className="p-3 rounded-xl border border-gray-200 bg-gray-50">
                   <span className="text-gray-400 font-mono uppercase text-xs block">Challenge</span>
-                  <span className="font-semibold">{selectedParticipant.problem_statement}</span>
+                  <span className="font-semibold">{getProblemStatementLabel(selectedParticipant.problem_statement)}</span>
                 </div>
                 <div className="p-3 rounded-xl border border-gray-200 bg-gray-50 col-span-2">
                   <span className="text-gray-400 font-mono uppercase text-xs block">Participation</span>

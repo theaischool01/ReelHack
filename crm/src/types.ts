@@ -46,9 +46,11 @@ export interface EmailTemplate {
   subject: string;
   body_html: string;
   enabled: boolean;
-  trigger_event: 'on_register' | 'on_submission' | 'before_deadline' | 'after_deadline' | 'manual';
+  trigger_event: string;
   trigger_stage: number | null;
   days_offset: number | null;
+  trigger_description?: string | null;
+  order_index?: number;
   created_at: string;
 }
 
