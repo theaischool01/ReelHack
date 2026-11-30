@@ -6816,9 +6816,11 @@
                   </select>
                   <div class="err" id="e-cat" role="alert"></div>
                 </div>
-                <div class="field full"><label for="r-org">Institution / Organisation <span
-                      class="opt">(optional)</span></label><input id="r-org" type="text" autocomplete="organization"
-                    placeholder="College, company or channel name"></div>
+                <div class="field full" data-f="org"><label for="r-org">Institution / Organisation <span
+                      class="star">*</span></label><input id="r-org" type="text" autocomplete="organization"
+                    placeholder="College, company or channel name" aria-describedby="e-org">
+                  <div class="err" id="e-org" role="alert"></div>
+                </div>
                 <div class="field"><span class="lbl" id="lbl-type">Participation type <span class="star">*</span></span>
                   <div class="toggle" role="radiogroup" aria-labelledby="lbl-type"><label><input type="radio"
                         name="ptype" value="Individual" checked>Individual</label><label><input type="radio"
@@ -7416,6 +7418,7 @@
         email: !v.email ? 'Enter your email address.' : !emailRe.test(v.email) ? 'Enter a valid email, like you@example.com.' : '',
         phone: !v.phone ? 'Enter your mobile number.' : !phoneRe.test(v.phone) ? 'Enter a valid 10-digit Indian mobile number.' : '',
         cat: !v.cat ? 'Choose the category that fits you best.' : '',
+        org: !v.org || v.org.length < 2 ? 'Enter your institution or organisation.' : '',
         team: v.type === 'Team' && v.team.length < 2 ? 'Enter your team name.' : '',
         ps: !v.ps ? 'Select a problem statement.' : '',
         terms: !v.terms ? 'Please accept the Terms & Conditions to register.' : ''
