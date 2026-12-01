@@ -87,68 +87,68 @@ export const Dashboard: React.FC<{ onNavigateToParticipants: (filter?: string) =
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-black font-display font-display text-gray-900 tracking-tight">Hackathon Overview</h1>
-          <p className="text-sm text-gray-500">Live metrics & upcoming deadlines in IST</p>
+          <h1 className="text-2xl sm:text-4xl font-black font-display text-gray-900 tracking-tight">Hackathon Overview</h1>
+          <p className="text-xs sm:text-sm text-gray-500">Live metrics & upcoming deadlines in IST</p>
         </div>
         <button
           onClick={fetchStats}
           disabled={loading}
-          className="text-sm font-bold px-4 py-2 border border-black rounded-lg bg-white shadow-[2px_2px_0_#111] hover:bg-gray-50 active:translate-x-[1px] active:translate-y-[1px]"
+          className="text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 border border-black rounded-lg bg-white shadow-[2px_2px_0_#111] hover:bg-gray-50 active:translate-x-[1px] active:translate-y-[1px] shrink-0"
         >
           {loading ? 'Refreshing…' : 'Refresh'}
         </button>
       </div>
 
       {/* 6 Metric Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
         <div
           onClick={() => onNavigateToParticipants()}
-          className="cursor-pointer bg-white p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] hover:translate-y-[-2px] transition-transform"
+          className="cursor-pointer bg-white p-4 sm:p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] hover:translate-y-[-2px] transition-transform"
         >
-          <p className="text-sm font-bold uppercase tracking-wider text-gray-500">Total Registrations</p>
-          <p className="text-4xl font-black font-display text-gray-900 mt-2">{stats.totalRegistrations}</p>
-          <p className="text-sm text-gray-500 mt-1 font-mono">All-time signups</p>
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500">Total Registrations</p>
+          <p className="text-3xl sm:text-4xl font-black font-display text-gray-900 mt-2">{stats.totalRegistrations}</p>
+          <p className="text-xs sm:text-sm text-gray-500 mt-1 font-mono">All-time signups</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
-          <p className="text-sm font-bold uppercase tracking-wider text-red-600">Registered Today</p>
-          <p className="text-4xl font-black font-display text-red-600 mt-2">{stats.registrationsToday}</p>
-          <p className="text-sm text-gray-500 mt-1 font-mono">Since 00:00 IST</p>
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-red-600">Registered Today</p>
+          <p className="text-3xl sm:text-4xl font-black font-display text-red-600 mt-2">{stats.registrationsToday}</p>
+          <p className="text-xs sm:text-sm text-gray-500 mt-1 font-mono">Since 00:00 IST</p>
         </div>
 
         <div
           onClick={() => onNavigateToParticipants('no_submission')}
-          className="cursor-pointer bg-amber-50 p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] hover:translate-y-[-2px] transition-transform"
+          className="cursor-pointer bg-amber-50 p-4 sm:p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] hover:translate-y-[-2px] transition-transform"
         >
-          <p className="text-sm font-bold uppercase tracking-wider text-amber-800">Never Submitted</p>
-          <p className="text-4xl font-black font-display text-amber-900 mt-2">{stats.registeredNeverSubmitted}</p>
-          <p className="text-sm text-amber-700 mt-1 font-mono">Needs stage 1 reminder</p>
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-800">Never Submitted</p>
+          <p className="text-3xl sm:text-4xl font-black font-display text-amber-900 mt-2">{stats.registeredNeverSubmitted}</p>
+          <p className="text-xs sm:text-sm text-amber-700 mt-1 font-mono">Needs stage 1 reminder</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
-          <p className="text-sm font-bold uppercase tracking-wider text-gray-500">Stage 1 Submissions</p>
-          <p className="text-4xl font-black font-display text-gray-900 mt-2">{stats.stage1Submissions}</p>
-          <p className="text-sm text-gray-500 mt-1 font-mono">Concept & Screenplay</p>
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500">Stage 1 Submissions</p>
+          <p className="text-3xl sm:text-4xl font-black font-display text-gray-900 mt-2">{stats.stage1Submissions}</p>
+          <p className="text-xs sm:text-sm text-gray-500 mt-1 font-mono">Concept & Screenplay</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
-          <p className="text-sm font-bold uppercase tracking-wider text-gray-500">Stage 2 Submissions</p>
-          <p className="text-4xl font-black font-display text-gray-900 mt-2">{stats.stage2Submissions}</p>
-          <p className="text-sm text-gray-500 mt-1 font-mono">Frames & Motion</p>
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500">Stage 2 Submissions</p>
+          <p className="text-3xl sm:text-4xl font-black font-display text-gray-900 mt-2">{stats.stage2Submissions}</p>
+          <p className="text-xs sm:text-sm text-gray-500 mt-1 font-mono">Frames & Motion</p>
         </div>
 
-        <div className="bg-emerald-50 p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
-          <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">Stage 3 (Final Cut)</p>
-          <p className="text-4xl font-black font-display text-emerald-900 mt-2">{stats.stage3Submissions}</p>
-          <p className="text-sm text-emerald-700 mt-1 font-mono">Finished Videos</p>
+        <div className="bg-emerald-50 p-4 sm:p-5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111]">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-800">Stage 3 (Final Cut)</p>
+          <p className="text-3xl sm:text-4xl font-black font-display text-emerald-900 mt-2">{stats.stage3Submissions}</p>
+          <p className="text-xs sm:text-sm text-emerald-700 mt-1 font-mono">Finished Videos</p>
         </div>
       </div>
 
       {/* Upcoming Deadlines */}
-      <div className="bg-white rounded-2xl border-2 border-black p-6 shadow-[4px_4px_0_#111]">
-        <h2 className="text-xl font-bold font-display text-gray-900 mb-4 flex items-center gap-2">
+      <div className="bg-white rounded-2xl border-2 border-black p-4 sm:p-6 shadow-[4px_4px_0_#111]">
+        <h2 className="text-lg sm:text-xl font-bold font-display text-gray-900 mb-4 flex items-center gap-2">
           <span>⏳</span> Stage Deadlines & Countdown
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -159,10 +159,10 @@ export const Dashboard: React.FC<{ onNavigateToParticipants: (filter?: string) =
                 key={d.stage}
                 className="p-4 rounded-xl border-2 border-black bg-gray-50 space-y-2"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-extrabold text-sm">Stage {d.stage}</span>
                   <span
-                    className={`text-sm font-bold px-3 py-1 rounded-full border border-black ${
+                    className={`text-xs sm:text-sm font-bold px-2.5 sm:px-3 py-1 rounded-full border border-black ${
                       cd.passed ? 'bg-gray-200 text-gray-700' : 'bg-yellow-300 text-black'
                     }`}
                   >

@@ -67,8 +67,8 @@ export const SettingsView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-3xl font-black font-display text-gray-900 tracking-tight">Hackathon Settings</h1>
-        <p className="text-sm text-gray-500">
+        <h1 className="text-2xl sm:text-3xl font-black font-display text-gray-900 tracking-tight">Hackathon Settings</h1>
+        <p className="text-xs sm:text-sm text-gray-500">
           Configure stage submission windows and email sender branding
         </p>
       </div>
@@ -80,11 +80,11 @@ export const SettingsView: React.FC = () => {
       )}
 
       {/* Stage Deadlines Configuration */}
-      <div className="bg-white p-6 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] space-y-4">
-        <h2 className="text-lg font-black font-display text-gray-900 uppercase tracking-wider">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] space-y-4">
+        <h2 className="text-base sm:text-lg font-black font-display text-gray-900 uppercase tracking-wider">
           Stage Deadlines (3 Stages)
         </h2>
-        <p className="text-sm text-gray-600">
+        <p className="text-xs sm:text-sm text-gray-600">
           Submissions outside these dates are automatically blocked by the server RPC with IST date notices.
         </p>
 
@@ -93,8 +93,8 @@ export const SettingsView: React.FC = () => {
         ) : (
           <div className="space-y-4">
             {deadlines.map((d) => (
-              <div key={d.stage} className="p-4 rounded-xl border border-gray-300 bg-gray-50 space-y-2">
-                <div className="flex items-center justify-between">
+              <div key={d.stage} className="p-3.5 sm:p-4 rounded-xl border border-gray-300 bg-gray-50 space-y-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <span className="font-extrabold text-sm text-red-600">
                     Stage {d.stage}: {d.stage === 1 ? 'Screenplay' : d.stage === 2 ? 'Frames & Motion' : 'Final Cut'}
                   </span>
@@ -103,9 +103,9 @@ export const SettingsView: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-xs font-bold uppercase text-gray-600 font-bold uppercase text-gray-600 mb-1">
+                    <label className="block text-xs font-bold uppercase text-gray-600 mb-1">
                       Opens At
                     </label>
                     <input
@@ -117,7 +117,7 @@ export const SettingsView: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase text-gray-600 font-bold uppercase text-gray-600 mb-1">
+                    <label className="block text-xs font-bold uppercase text-gray-600 mb-1">
                       Deadline At
                     </label>
                     <input
@@ -134,7 +134,7 @@ export const SettingsView: React.FC = () => {
             <button
               onClick={saveDeadlines}
               disabled={saving}
-              className="px-5 py-2.5 bg-red-600 text-white font-bold text-xs rounded-xl border-2 border-black shadow-[2px_2px_0_#111] hover:bg-red-700 disabled:opacity-50"
+              className="w-full sm:w-auto px-5 py-2.5 bg-red-600 text-white font-bold text-xs rounded-xl border-2 border-black shadow-[2px_2px_0_#111] hover:bg-red-700 disabled:opacity-50"
             >
               {saving ? 'Saving Deadlines…' : 'Save Stage Deadlines'}
             </button>
@@ -143,15 +143,15 @@ export const SettingsView: React.FC = () => {
       </div>
 
       {/* Email Sender & Reply-To */}
-      <div className="bg-white p-6 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] space-y-4">
-        <h2 className="text-lg font-black font-display text-gray-900 uppercase tracking-wider">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] space-y-4">
+        <h2 className="text-base sm:text-lg font-black font-display text-gray-900 uppercase tracking-wider">
           Email Sender & Reply-To
         </h2>
-        <p className="text-sm text-gray-600">
+        <p className="text-xs sm:text-sm text-gray-600">
           Defaults configured for Resend in Supabase Edge Functions environment.
         </p>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold uppercase text-gray-700 mb-1">
               Sender Display Name
@@ -179,7 +179,7 @@ export const SettingsView: React.FC = () => {
 
         <button
           onClick={() => alert('Sender details configured via EMAIL_FROM edge function environment secret.')}
-          className="px-4 py-2 bg-black text-white font-bold text-xs rounded-xl hover:bg-gray-800"
+          className="w-full sm:w-auto px-4 py-2 bg-black text-white font-bold text-xs rounded-xl hover:bg-gray-800"
         >
           Update Sender Settings
         </button>

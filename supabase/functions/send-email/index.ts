@@ -91,6 +91,24 @@ serve(async (req) => {
         );
       }
     } else {
+      // Only allow automatic emails for registration confirmation and stage 1-3 submission confirmations
+      const ALLOWED_AUTO_TEMPLATES = new Set([
+        "registration_confirmation",
+        "submission_received_s1",
+        "submission_received_s2",
+        "submission_received_s3",
+      ]);
+
+      if (!ALLOWED_AUTO_TEMPLATES.has(template_key)) {
+        return new Response(
+          JSON.stringify({
+            message: `Automated sending is disabled for '${template_key}'. Only registration and stage 1-3 submission confirmations are automated.`,
+            skipped: true,
+          }),
+          { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
       // Automatic call: check idempotency in email_log
       let query = supabaseAdmin
         .from("email_log")

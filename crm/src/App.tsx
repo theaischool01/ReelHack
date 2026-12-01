@@ -15,6 +15,7 @@ export const App: React.FC = () => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [currentTab, setCurrentTab] = useState<NavItem>('dashboard');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [participantFilter, setParticipantFilter] = useState<string | undefined>(undefined);
   const [selectedParticipantId, setSelectedParticipantId] = useState<string | null>(null);
 
@@ -166,9 +167,14 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex bg-gray-50 text-gray-900">
+    <div className="min-h-screen flex bg-gray-50 text-gray-900 overflow-x-hidden">
       {/* Sidebar */}
-      <Sidebar currentTab={currentTab} onSelectTab={setCurrentTab} />
+      <Sidebar
+        currentTab={currentTab}
+        onSelectTab={setCurrentTab}
+        mobileOpen={sidebarOpen}
+        onCloseMobile={() => setSidebarOpen(false)}
+      />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
@@ -178,21 +184,22 @@ export const App: React.FC = () => {
           onNotificationClick={handleNotificationClick}
           onMarkAllRead={handleMarkAllRead}
           onSignOut={handleSignOut}
+          onOpenMobileMenu={() => setSidebarOpen(true)}
         />
 
         {/* Realtime Toast Notification */}
         {toastMessage && (
-          <div className="fixed bottom-6 right-6 z-50 bg-white border-2 border-black rounded-2xl p-4 shadow-[6px_6px_0_#111] flex items-center gap-3 animate-bounce">
-            <span className="w-8 h-8 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-sm">
+          <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 sm:max-w-sm z-50 bg-white border-2 border-black rounded-2xl p-3.5 sm:p-4 shadow-[6px_6px_0_#111] flex items-center gap-3 animate-bounce">
+            <span className="w-8 h-8 rounded-full bg-red-600 text-white font-bold flex items-center justify-center text-sm shrink-0">
               🔔
             </span>
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="text-xs font-black uppercase text-red-600">Realtime Alert</p>
-              <p className="text-sm font-bold text-gray-900">{toastMessage}</p>
+              <p className="text-sm font-bold text-gray-900 break-words">{toastMessage}</p>
             </div>
             <button
               onClick={() => setToastMessage(null)}
-              className="text-xs font-bold text-gray-400 hover:text-black ml-2"
+              className="text-xs font-bold text-gray-400 hover:text-black ml-2 shrink-0"
             >
               ✕
             </button>
@@ -200,7 +207,7 @@ export const App: React.FC = () => {
         )}
 
         {/* View Switcher */}
-        <main className="p-8 flex-1 overflow-y-auto">
+        <main className="p-4 sm:p-6 md:p-8 flex-1 overflow-y-auto">
           {currentTab === 'dashboard' && (
             <Dashboard onNavigateToParticipants={navigateToParticipantsWithFilter} />
           )}

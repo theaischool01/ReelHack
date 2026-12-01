@@ -503,18 +503,18 @@ export const EmailsView: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-black font-display text-gray-900 tracking-tight">Email System</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-2xl sm:text-3xl font-black font-display text-gray-900 tracking-tight">Email System</h1>
+          <p className="text-xs sm:text-sm text-gray-500">
             Hostinger SMTP delivery, scheduled automations, templates & audit logs
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           {activeTab === 'templates' && (
             <>
               <button
                 onClick={syncOfficialTemplates}
                 disabled={syncingTemplates}
-                className="text-xs font-black px-3.5 py-2 bg-black text-white border-2 border-black rounded-xl shadow-[2px_2px_0_#E31B23] hover:bg-gray-800 disabled:opacity-50 flex items-center gap-1.5"
+                className="text-xs font-black px-3 sm:px-3.5 py-2 bg-black text-white border-2 border-black rounded-xl shadow-[2px_2px_0_#E31B23] hover:bg-gray-800 disabled:opacity-50 flex items-center gap-1.5"
                 title="Sync and replace templates in Supabase with official 13 ReelHack Season 01 templates"
               >
                 <span>⚡</span>
@@ -540,10 +540,10 @@ export const EmailsView: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b-2 border-black">
+      <div className="flex gap-1.5 sm:gap-2 border-b-2 border-black overflow-x-auto">
         <button
           onClick={() => setActiveTab('templates')}
-          className={`px-5 py-2.5 font-extrabold text-sm rounded-t-xl border-t-2 border-x-2 border-black ${
+          className={`px-3.5 sm:px-5 py-2 sm:py-2.5 font-extrabold text-xs sm:text-sm rounded-t-xl border-t-2 border-x-2 border-black whitespace-nowrap shrink-0 ${
             activeTab === 'templates' ? 'bg-red-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'
           }`}
         >
@@ -551,7 +551,7 @@ export const EmailsView: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveTab('scheduled')}
-          className={`px-5 py-2.5 font-extrabold text-sm rounded-t-xl border-t-2 border-x-2 border-black flex items-center gap-2 ${
+          className={`px-3.5 sm:px-5 py-2 sm:py-2.5 font-extrabold text-xs sm:text-sm rounded-t-xl border-t-2 border-x-2 border-black flex items-center gap-2 whitespace-nowrap shrink-0 ${
             activeTab === 'scheduled' ? 'bg-red-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'
           }`}
         >
@@ -568,7 +568,7 @@ export const EmailsView: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveTab('logs')}
-          className={`px-5 py-2.5 font-extrabold text-sm rounded-t-xl border-t-2 border-x-2 border-black ${
+          className={`px-3.5 sm:px-5 py-2 sm:py-2.5 font-extrabold text-xs sm:text-sm rounded-t-xl border-t-2 border-x-2 border-black whitespace-nowrap shrink-0 ${
             activeTab === 'logs' ? 'bg-red-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'
           }`}
         >
@@ -649,7 +649,7 @@ export const EmailsView: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t flex justify-end items-center gap-2">
+                  <div className="mt-4 pt-3 border-t flex flex-wrap justify-end items-center gap-2">
                     <button
                       onClick={() => deleteTemplate(t)}
                       className="text-xs font-bold px-2.5 py-1.5 text-red-600 hover:bg-red-50 border border-transparent hover:border-red-300 rounded-lg"
@@ -659,7 +659,7 @@ export const EmailsView: React.FC = () => {
                     </button>
                     <button
                       onClick={() => openEditModal(t)}
-                      className="text-sm font-bold px-4 py-2 border-2 border-black rounded-lg hover:bg-gray-100"
+                      className="text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 border-2 border-black rounded-lg hover:bg-gray-100"
                     >
                       Edit Template & Preview
                     </button>
@@ -701,7 +701,119 @@ export const EmailsView: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <>
+                {/* Mobile Scheduled Automations View */}
+                <div className="md:hidden divide-y divide-gray-200">
+                  {scheduledList.map((item) => {
+                    let scheduleDisplay = 'N/A';
+                    if (item.trigger_type === 'specific_time' && item.scheduled_at) {
+                      scheduleDisplay = formatIST(item.scheduled_at);
+                    } else if (item.trigger_type === 'deadline_offset' && item.stage) {
+                      const targetD = deadlines.find((d) => d.stage === item.stage);
+                      const offsetLabel =
+                        (item.offset_hours || 0) < 0
+                          ? `${Math.abs(item.offset_hours || 0)}h Before`
+                          : `${item.offset_hours || 0}h After`;
+                      scheduleDisplay = `Stage ${item.stage} (${offsetLabel})`;
+                      if (targetD && targetD.deadline_at) {
+                        const trigD = new Date(
+                          new Date(targetD.deadline_at).getTime() + (item.offset_hours || 0) * 3600 * 1000
+                        );
+                        scheduleDisplay += ` • ${formatIST(trigD.toISOString())}`;
+                      }
+                    }
+
+                    let audienceDisplay = 'All Candidates';
+                    if (item.target_audience === 'not_submitted') {
+                      audienceDisplay = `Not Submitted (Stage ${item.stage || 1})`;
+                    } else if (item.target_audience === 'submitted') {
+                      audienceDisplay = `Submitted (Stage ${item.stage || 1})`;
+                    } else if (item.target_audience === 'filtered') {
+                      const parts = [];
+                      if (item.target_filter?.category) parts.push(item.target_filter.category);
+                      if (item.target_filter?.problem_statement) parts.push(getProblemStatementLabel(item.target_filter.problem_statement));
+                      audienceDisplay = parts.length > 0 ? parts.join(' | ') : 'Filtered';
+                    }
+
+                    return (
+                      <div key={item.id} className="p-4 space-y-2 text-xs">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-extrabold text-sm text-gray-900 break-words">{item.title}</div>
+                            <div className="text-xs text-gray-500 break-words mt-0.5">
+                              {item.template_key ? (
+                                <span className="text-blue-700 font-mono">Template: {item.template_key}</span>
+                              ) : (
+                                <span>Subject: {item.custom_subject}</span>
+                              )}
+                            </div>
+                          </div>
+                          <span
+                            className={`text-[11px] font-black uppercase px-2 py-0.5 rounded border border-black shrink-0 ${
+                              item.status === 'completed'
+                                ? 'bg-green-100 text-green-800'
+                                : item.status === 'processing'
+                                ? 'bg-blue-100 text-blue-800 animate-pulse'
+                                : item.status === 'cancelled'
+                                ? 'bg-gray-100 text-gray-500'
+                                : 'bg-yellow-100 text-yellow-800'
+                            }`}
+                          >
+                            {item.status}
+                          </span>
+                        </div>
+
+                        <div className="text-gray-700 font-semibold">{scheduleDisplay}</div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-block px-2 py-0.5 bg-gray-100 border border-black rounded text-[11px] font-bold text-gray-700">
+                            {audienceDisplay}
+                          </span>
+                          {item.status === 'completed' && (
+                            <span className="text-xs font-bold text-gray-600">
+                              {item.sent_count} sent
+                            </span>
+                          )}
+                        </div>
+
+                        {item.executed_at && (
+                          <div className="text-[11px] text-gray-400">
+                            Ran: {formatIST(item.executed_at)}
+                          </div>
+                        )}
+
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          {item.status === 'pending' && (
+                            <>
+                              <button
+                                onClick={() => handleRunScheduleNow(item.id)}
+                                disabled={runningScheduleId === item.id}
+                                className="text-xs font-bold px-2.5 py-1 bg-yellow-300 text-black border border-black rounded hover:bg-yellow-400 disabled:opacity-50"
+                              >
+                                {runningScheduleId === item.id ? 'Running…' : '▶ Run Now'}
+                              </button>
+                              <button
+                                onClick={() => handleCancelSchedule(item.id)}
+                                className="text-xs font-bold px-2.5 py-1 bg-gray-100 text-gray-700 border border-black rounded hover:bg-gray-200"
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          )}
+                          <button
+                            onClick={() => handleDeleteSchedule(item.id)}
+                            className="text-xs font-bold px-2.5 py-1 text-red-600 border border-red-200 rounded hover:bg-red-50 ml-auto"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Scheduled Automations Table */}
+                <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-gray-50 border-b-2 border-black font-extrabold text-gray-700">
                     <tr>
@@ -826,6 +938,7 @@ export const EmailsView: React.FC = () => {
                   </tbody>
                 </table>
               </div>
+              </>
             )}
           </div>
         </div>
@@ -833,7 +946,7 @@ export const EmailsView: React.FC = () => {
 
       {/* Tab: Email Logs */}
       {activeTab === 'logs' && (
-        <div className="bg-white border-2 border-black rounded-xl p-4 shadow-[4px_4px_0_#111]">
+        <div className="bg-white border-2 border-black rounded-xl p-3 sm:p-4 shadow-[4px_4px_0_#111]">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="font-extrabold text-sm text-gray-900">Email Delivery Log</h2>
             <div className="flex items-center gap-2">
@@ -850,7 +963,52 @@ export const EmailsView: React.FC = () => {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Logs View */}
+          <div className="md:hidden divide-y divide-gray-200">
+            {logs.length === 0 ? (
+              <p className="text-center py-6 text-gray-400 text-xs">No emails logged yet.</p>
+            ) : (
+              logs.map((log) => (
+                <div key={log.id} className="py-3 space-y-1.5 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-mono text-gray-800 break-all font-semibold">{log.to_email}</span>
+                    <span
+                      className={`text-[11px] font-black uppercase px-2 py-0.5 rounded border border-black shrink-0 ${
+                        log.status === 'sent'
+                          ? 'bg-green-100 text-green-800'
+                          : 'bg-red-100 text-red-800'
+                      }`}
+                    >
+                      {log.status}
+                    </span>
+                  </div>
+                  <div className="font-bold text-gray-900">{log.subject}</div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-gray-500">
+                    <span className="font-mono text-[11px] text-gray-400">
+                      {log.template_key}{log.stage ? ` · Stage ${log.stage}` : ''}
+                    </span>
+                    <span className="text-[11px]">{formatIST(log.created_at)}</span>
+                  </div>
+                  {log.error && (
+                    <p className="text-xs text-red-600 break-words">{log.error}</p>
+                  )}
+                  {log.status === 'failed' && (
+                    <div className="pt-1">
+                      <button
+                        onClick={() => handleResend(log)}
+                        disabled={resendingId === log.id}
+                        className="text-xs font-bold px-2.5 py-1 bg-red-600 text-white border border-black rounded hover:bg-red-700 disabled:opacity-50"
+                      >
+                        {resendingId === log.id ? 'Sending…' : 'Resend'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-gray-50 border-b-2 border-black font-extrabold text-gray-700">
                 <tr>
@@ -919,13 +1077,13 @@ export const EmailsView: React.FC = () => {
 
       {/* Schedule Modal */}
       {isScheduleModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border-2 border-black rounded-2xl max-w-2xl w-full p-6 shadow-[8px_8px_0_#111] my-8">
-            <div className="flex items-center justify-between pb-3 border-b-2 border-black mb-4">
-              <h2 className="text-lg font-black text-gray-900">⏰ Schedule Automated Email</h2>
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+          <div className="bg-white border-2 border-black rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-[8px_8px_0_#111] my-4 sm:my-8">
+            <div className="flex items-center justify-between pb-3 border-b-2 border-black mb-4 gap-2">
+              <h2 className="text-base sm:text-lg font-black text-gray-900">⏰ Schedule Automated Email</h2>
               <button
                 onClick={() => setIsScheduleModalOpen(false)}
-                className="text-gray-400 hover:text-black font-extrabold text-lg"
+                className="text-gray-400 hover:text-black font-extrabold text-lg shrink-0"
               >
                 ✕
               </button>
@@ -951,7 +1109,7 @@ export const EmailsView: React.FC = () => {
                 <label className="block text-xs font-bold uppercase text-gray-700">
                   When should this email be sent?
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setSchTriggerType('specific_time')}
@@ -990,7 +1148,7 @@ export const EmailsView: React.FC = () => {
                     />
                   </div>
                 ) : (
-                  <div className="pt-2 grid grid-cols-2 gap-3">
+                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold text-gray-600 mb-1">Stage:</label>
                       <select
@@ -1073,7 +1231,7 @@ export const EmailsView: React.FC = () => {
                 </div>
 
                 {schAudience === 'filtered' && (
-                  <div className="grid grid-cols-2 gap-2 pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
                     <div>
                       <label className="block text-xs font-bold text-gray-500 uppercase mb-0.5">Category</label>
                       <select
@@ -1110,13 +1268,13 @@ export const EmailsView: React.FC = () => {
 
               {/* Content Mode Selection */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <label className="block text-xs font-bold uppercase text-gray-700">Email Content</label>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => setSchContentMode('template')}
-                      className={`text-xs font-bold px-2 py-1 rounded border ${
+                      className={`text-xs font-bold px-2.5 py-1 rounded border ${
                         schContentMode === 'template' ? 'bg-red-600 text-white border-black' : 'bg-gray-100 text-gray-700'
                       }`}
                     >
@@ -1125,7 +1283,7 @@ export const EmailsView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSchContentMode('custom')}
-                      className={`text-xs font-bold px-2 py-1 rounded border ${
+                      className={`text-xs font-bold px-2.5 py-1 rounded border ${
                         schContentMode === 'custom' ? 'bg-red-600 text-white border-black' : 'bg-gray-100 text-gray-700'
                       }`}
                     >
@@ -1162,7 +1320,7 @@ export const EmailsView: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <div className="flex justify-between items-center mb-1">
+                      <div className="flex flex-wrap justify-between items-center gap-2 mb-1">
                         <label className="text-xs font-bold text-gray-600">HTML Body:</label>
                         <div className="flex flex-wrap gap-1">
                           {VARIABLES.slice(0, 4).map((v) => (
@@ -1190,7 +1348,7 @@ export const EmailsView: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex justify-end gap-2 pt-3 border-t">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t">
                 <button
                   type="button"
                   onClick={() => setIsScheduleModalOpen(false)}
@@ -1213,21 +1371,21 @@ export const EmailsView: React.FC = () => {
 
       {/* Edit Template Modal */}
       {editingTemplate && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border-2 border-black rounded-2xl max-w-2xl w-full p-6 shadow-[8px_8px_0_#111] my-8">
-            <div className="flex items-center justify-between pb-3 border-b-2 border-black mb-4">
-              <h2 className="text-lg font-black text-gray-900">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto">
+          <div className="bg-white border-2 border-black rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-[8px_8px_0_#111] my-4 sm:my-8">
+            <div className="flex items-start sm:items-center justify-between gap-2 pb-3 border-b-2 border-black mb-4">
+              <h2 className="text-base sm:text-lg font-black text-gray-900 break-words min-w-0">
                 {isNewTemplate ? 'Create Email Template' : `Edit Template: ${editingTemplate.name}`}
               </h2>
               <button
                 onClick={() => setEditingTemplate(null)}
-                className="text-gray-400 hover:text-black font-extrabold text-lg"
+                className="text-gray-400 hover:text-black font-extrabold text-lg shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 mb-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
                   Template Name
@@ -1348,7 +1506,7 @@ export const EmailsView: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 mb-6 bg-gray-50 p-3 rounded-xl border border-black">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 bg-gray-50 p-3 rounded-xl border border-black">
               <div>
                 <label className="block text-xs font-bold uppercase text-gray-500 mb-1">
                   Trigger Stage
@@ -1382,21 +1540,21 @@ export const EmailsView: React.FC = () => {
             </div>
 
             {/* Actions */}
-            <div className="flex justify-between items-center pt-3 border-t">
+            <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 pt-3 border-t">
               <button
                 type="button"
                 onClick={sendTestToMyself}
                 disabled={testEmailSending}
-                className="text-xs font-bold px-3 py-2 bg-yellow-300 text-black border-2 border-black rounded-xl shadow-[2px_2px_0_#111] hover:bg-yellow-400 disabled:opacity-50"
+                className="text-xs font-bold px-3 py-2 bg-yellow-300 text-black border-2 border-black rounded-xl shadow-[2px_2px_0_#111] hover:bg-yellow-400 disabled:opacity-50 text-center"
               >
                 {testEmailSending ? 'Sending…' : '✉ Send test to myself'}
               </button>
 
-              <div className="flex gap-2">
+              <div className="flex gap-2 justify-end">
                 <button
                   type="button"
                   onClick={() => setEditingTemplate(null)}
-                  className="px-4 py-2 border-2 border-black rounded-xl text-xs font-bold hover:bg-gray-100"
+                  className="flex-1 sm:flex-initial px-4 py-2 border-2 border-black rounded-xl text-xs font-bold hover:bg-gray-100"
                 >
                   Cancel
                 </button>
@@ -1404,7 +1562,7 @@ export const EmailsView: React.FC = () => {
                   type="button"
                   onClick={saveTemplate}
                   disabled={savingTemplate}
-                  className="px-5 py-2 bg-red-600 text-white border-2 border-black rounded-xl text-xs font-bold shadow-[2px_2px_0_#111] hover:bg-red-700 disabled:opacity-50"
+                  className="flex-1 sm:flex-initial px-5 py-2 bg-red-600 text-white border-2 border-black rounded-xl text-xs font-bold shadow-[2px_2px_0_#111] hover:bg-red-700 disabled:opacity-50"
                 >
                   {savingTemplate ? 'Saving…' : 'Save Template'}
                 </button>

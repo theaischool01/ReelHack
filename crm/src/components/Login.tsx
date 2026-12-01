@@ -55,19 +55,19 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border-2 border-black p-8 shadow-[6px_6px_0_#111]">
+      <div className="w-full max-w-md bg-white rounded-2xl border-2 border-black p-5 sm:p-8 shadow-[6px_6px_0_#111]">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-red-600 border-2 border-black text-white font-extrabold flex items-center justify-center text-base shadow-[2px_2px_0_#111]">
+          <div className="w-10 h-10 rounded-xl bg-red-600 border-2 border-black text-white font-extrabold flex items-center justify-center text-base shadow-[2px_2px_0_#111] shrink-0">
             TAS
           </div>
           <div>
-            <h1 className="font-extrabold text-2xl leading-tight font-display">THE AI SCHOOL</h1>
+            <h1 className="font-extrabold text-xl sm:text-2xl leading-tight font-display">THE AI SCHOOL</h1>
             <p className="text-xs text-gray-500 font-mono">Hackathon Back-Office CRM</p>
           </div>
         </div>
 
-        <h2 className="text-3xl font-bold font-display text-gray-900 mb-2">Admin Login</h2>
-        <p className="text-base text-gray-600 mb-6">Enter your authorized administrator credentials.</p>
+        <h2 className="text-2xl sm:text-3xl font-bold font-display text-gray-900 mb-2">Admin Login</h2>
+        <p className="text-sm sm:text-base text-gray-600 mb-6">Enter your authorized administrator credentials.</p>
 
         {error && (
           <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-base font-medium">

@@ -378,10 +378,10 @@ export const ParticipantsView: React.FC<{
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-black font-display text-gray-900 tracking-tight">Participants</h1>
-          <p className="text-sm text-gray-500">Manage registered creators, verify submissions & email history</p>
+          <h1 className="text-2xl sm:text-3xl font-black font-display text-gray-900 tracking-tight">Participants</h1>
+          <p className="text-xs sm:text-sm text-gray-500">Manage registered creators, verify submissions & email history</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {selectedIds.size > 0 && (
             <button
               onClick={() => openEmailModal(true)}
@@ -400,19 +400,19 @@ export const ParticipantsView: React.FC<{
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white p-4 rounded-2xl border-2 border-black shadow-[3px_3px_0_#111] flex flex-wrap items-center gap-3">
+      <div className="bg-white p-3 sm:p-4 rounded-2xl border-2 border-black shadow-[3px_3px_0_#111] flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, email, or TAS-ID…"
-          className="flex-1 min-w-[200px] text-xs px-3 py-2 border-2 border-black rounded-xl focus:outline-none focus:ring-1 focus:ring-red-600"
+          className="w-full sm:flex-1 sm:min-w-[200px] text-xs px-3 py-2 border-2 border-black rounded-xl focus:outline-none focus:ring-1 focus:ring-red-600"
         />
 
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          className="text-xs font-medium px-3 py-2 border-2 border-black rounded-xl bg-white"
+          className="w-full sm:w-auto text-xs font-medium px-3 py-2 border-2 border-black rounded-xl bg-white"
         >
           <option value="all">All Statuses</option>
           <option value="registered">Registered</option>
@@ -424,7 +424,7 @@ export const ParticipantsView: React.FC<{
         <select
           value={filterPS}
           onChange={(e) => setFilterPS(e.target.value)}
-          className="text-xs font-medium px-3 py-2 border-2 border-black rounded-xl bg-white"
+          className="w-full sm:w-auto text-xs font-medium px-3 py-2 border-2 border-black rounded-xl bg-white"
         >
           <option value="all">All Problem Statements</option>
           {PROBLEM_STATEMENTS.map((ps) => (
@@ -437,7 +437,7 @@ export const ParticipantsView: React.FC<{
         <select
           value={filterCategory}
           onChange={(e) => setFilterCategory(e.target.value)}
-          className="text-xs font-medium px-3 py-2 border-2 border-black rounded-xl bg-white"
+          className="w-full sm:w-auto text-xs font-medium px-3 py-2 border-2 border-black rounded-xl bg-white"
         >
           <option value="all">All Categories</option>
           <option value="Student">Student</option>
@@ -447,7 +447,7 @@ export const ParticipantsView: React.FC<{
           <option value="Other">Other</option>
         </select>
 
-        <label className="flex items-center gap-2 text-xs font-bold text-gray-700 cursor-pointer ml-auto">
+        <label className="flex items-center gap-2 text-xs font-bold text-gray-700 cursor-pointer sm:ml-auto py-1">
           <input
             type="checkbox"
             checked={filterNoSubmission}
@@ -458,9 +458,122 @@ export const ParticipantsView: React.FC<{
         </label>
       </div>
 
-      {/* Participants Table */}
+      {/* Participants Table / Mobile Cards */}
       <div className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0_#111] overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Card View */}
+        <div className="md:hidden">
+          <div className="px-4 py-2.5 bg-gray-100 border-b-2 border-black flex items-center justify-between">
+            <label className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={
+                  filteredParticipants.length > 0 &&
+                  selectedIds.size === filteredParticipants.length
+                }
+                onChange={toggleSelectAll}
+                className="w-4 h-4 accent-red-600 rounded"
+              />
+              Select All ({filteredParticipants.length})
+            </label>
+            <span className="text-[11px] font-mono text-gray-500">Tap card for details</span>
+          </div>
+
+          {loading && participants.length === 0 ? (
+            <p className="p-6 text-center text-sm text-gray-500 font-medium">Loading participants…</p>
+          ) : filteredParticipants.length === 0 ? (
+            <p className="p-6 text-center text-sm text-gray-500 font-medium">No participants matching this filter.</p>
+          ) : (
+            <div className="divide-y divide-gray-200">
+              {filteredParticipants.map((p) => {
+                const s1 = submissionsMap[p.id]?.[1];
+                const s2 = submissionsMap[p.id]?.[2];
+                const s3 = submissionsMap[p.id]?.[3];
+
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => openDrawer(p)}
+                    className="p-4 space-y-2.5 hover:bg-red-50/40 active:bg-red-50/60 cursor-pointer transition-colors"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <div className="pt-0.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                          <input
+                            type="checkbox"
+                            checked={selectedIds.has(p.id)}
+                            onChange={() => toggleSelectOne(p.id)}
+                            className="w-4 h-4 accent-red-600 rounded"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-mono font-bold text-xs text-red-600 block">
+                            {p.registration_id}
+                          </span>
+                          <span className="font-bold text-sm text-gray-900 block break-words">{p.name}</span>
+                        </div>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider shrink-0 ${
+                          p.status === 'completed'
+                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                            : p.status === 'active'
+                            ? 'bg-blue-100 text-blue-800 border border-blue-300'
+                            : p.status === 'dropped'
+                            ? 'bg-red-100 text-red-800 border border-red-300'
+                            : 'bg-gray-100 text-gray-800 border border-gray-300'
+                        }`}
+                      >
+                        {p.status}
+                      </span>
+                    </div>
+
+                    <div className="text-xs text-gray-600 space-y-0.5 pl-6">
+                      <p className="break-all text-gray-900">{p.email}</p>
+                      <p className="font-mono text-gray-500">{p.phone}</p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 pl-6 text-xs">
+                      <span className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-800 font-medium">
+                        {p.category}
+                      </span>
+                      <span className="font-semibold text-gray-900">
+                        {getProblemStatementLabel(p.problem_statement)}
+                      </span>
+                      {p.participation_type === 'Team' ? (
+                        <span className="font-medium text-purple-700">
+                          · Team: {p.team_name || 'Unnamed'}
+                        </span>
+                      ) : (
+                        <span className="text-gray-500">· Individual</span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between pl-6 pt-1">
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="text-gray-500 font-bold">Stages:</span>
+                        <span className={`inline-flex items-center justify-center px-1.5 h-5 rounded-full text-[11px] font-bold ${s1 ? 'bg-emerald-500 text-white' : 'bg-gray-200 text-gray-500'}`}>
+                          S1 {s1 ? '✓' : '·'}
+                        </span>
+                        <span className={`inline-flex items-center justify-center px-1.5 h-5 rounded-full text-[11px] font-bold ${s2 ? 'bg-emerald-500 text-white' : 'bg-gray-200 text-gray-500'}`}>
+                          S2 {s2 ? '✓' : '·'}
+                        </span>
+                        <span className={`inline-flex items-center justify-center px-1.5 h-5 rounded-full text-[11px] font-bold ${s3 ? 'bg-emerald-500 text-white' : 'bg-gray-200 text-gray-500'}`}>
+                          S3 {s3 ? '✓' : '·'}
+                        </span>
+                      </div>
+                      <span className="font-mono text-[11px] text-gray-400">
+                        {formatIST(p.created_at)}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
               <tr className="bg-gray-100 border-b-2 border-black font-extrabold uppercase tracking-wider text-gray-700">
@@ -627,27 +740,27 @@ export const ParticipantsView: React.FC<{
         <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 flex justify-end">
           <div className="w-full max-w-xl bg-white h-full border-l-2 border-black shadow-2xl flex flex-col overflow-y-auto">
             {/* Drawer Header */}
-            <div className="p-5 border-b-2 border-black bg-gray-50 flex items-center justify-between sticky top-0 z-10">
-              <div>
-                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-red-600 text-white rounded">
+            <div className="p-4 sm:p-5 border-b-2 border-black bg-gray-50 flex items-center justify-between gap-2 sticky top-0 z-10">
+              <div className="min-w-0">
+                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-red-600 text-white rounded inline-block">
                   {selectedParticipant.registration_id}
                 </span>
-                <h2 className="text-xl font-black text-gray-900 mt-1">{selectedParticipant.name}</h2>
+                <h2 className="text-lg sm:text-xl font-black text-gray-900 mt-1 truncate">{selectedParticipant.name}</h2>
               </div>
               <button
                 onClick={() => setSelectedParticipant(null)}
-                className="w-8 h-8 rounded-full border-2 border-black font-bold flex items-center justify-center hover:bg-red-100"
+                className="w-8 h-8 rounded-full border-2 border-black font-bold flex items-center justify-center hover:bg-red-100 shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-6 space-y-6 flex-1">
+            <div className="p-4 sm:p-6 space-y-6 flex-1">
               {/* Quick Info Grid */}
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl border border-gray-200 bg-gray-50">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-xl border border-gray-200 bg-gray-50 min-w-0">
                   <span className="text-gray-400 font-mono uppercase text-xs block">Email</span>
-                  <span className="font-semibold">{selectedParticipant.email}</span>
+                  <span className="font-semibold break-all">{selectedParticipant.email}</span>
                 </div>
                 <div className="p-3 rounded-xl border border-gray-200 bg-gray-50">
                   <span className="text-gray-400 font-mono uppercase text-xs block">Phone</span>
@@ -661,9 +774,9 @@ export const ParticipantsView: React.FC<{
                   <span className="text-gray-400 font-mono uppercase text-xs block">Challenge</span>
                   <span className="font-semibold">{getProblemStatementLabel(selectedParticipant.problem_statement)}</span>
                 </div>
-                <div className="p-3 rounded-xl border border-gray-200 bg-gray-50 col-span-2">
+                <div className="p-3 rounded-xl border border-gray-200 bg-gray-50 sm:col-span-2">
                   <span className="text-gray-400 font-mono uppercase text-xs block">Participation</span>
-                  <span className="font-semibold">
+                  <span className="font-semibold break-words">
                     {selectedParticipant.participation_type}
                     {selectedParticipant.team_name ? ` · Team: ${selectedParticipant.team_name}` : ''}
                     {selectedParticipant.organisation ? ` · Org: ${selectedParticipant.organisation}` : ''}
@@ -673,8 +786,8 @@ export const ParticipantsView: React.FC<{
 
               {/* Status & Admin Notes */}
               <div className="p-4 rounded-xl border-2 border-black bg-white space-y-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider tracking-wider text-gray-700">Admin Controls</h3>
-                <div className="flex items-center gap-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-700">Admin Controls</h3>
+                <div className="flex flex-wrap items-center gap-3">
                   <label className="text-xs font-bold text-gray-600">Status:</label>
                   <select
                     value={editStatus}
@@ -697,7 +810,7 @@ export const ParticipantsView: React.FC<{
                     className="w-full text-xs p-2 border border-black rounded-lg"
                   />
                 </div>
-                <div className="flex justify-between items-center pt-1">
+                <div className="flex flex-wrap justify-between items-center gap-2 pt-1">
                   <button
                     onClick={saveParticipantNotes}
                     disabled={savingNotes}
@@ -733,7 +846,7 @@ export const ParticipantsView: React.FC<{
                       key={sub.id}
                       className="p-4 rounded-xl border-2 border-black bg-gray-50 space-y-2 text-xs"
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-extrabold text-sm text-red-600">
                           Stage {sub.stage} ({sub.submission_ref})
                         </span>
@@ -757,14 +870,14 @@ export const ParticipantsView: React.FC<{
                         {sub.files?.map((f, i) => (
                           <div
                             key={i}
-                            className="flex items-center justify-between p-1.5 bg-white rounded border border-gray-300"
+                            className="flex items-center justify-between gap-2 p-1.5 bg-white rounded border border-gray-300"
                           >
-                            <span className="truncate max-w-[280px] font-mono text-xs">
+                            <span className="truncate min-w-0 flex-1 font-mono text-xs">
                               {f.key}: {f.filename}
                             </span>
                             <button
                               onClick={() => downloadStorageFile(f.storage_path, f.filename)}
-                              className="text-xs font-bold text-red-600 hover:underline ml-2"
+                              className="text-xs font-bold text-red-600 hover:underline ml-2 shrink-0"
                             >
                               Download
                             </button>
@@ -819,17 +932,17 @@ export const ParticipantsView: React.FC<{
 
       {/* Send Email Modal */}
       {emailModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-white rounded-2xl border-2 border-black p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b pb-3">
-              <h2 className="text-lg font-black text-gray-900">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-start sm:items-center justify-center p-2 sm:p-4">
+          <div className="w-full max-w-2xl bg-white rounded-2xl border-2 border-black p-4 sm:p-6 shadow-2xl space-y-4 my-4">
+            <div className="flex items-start sm:items-center justify-between gap-2 border-b pb-3">
+              <h2 className="text-base sm:text-lg font-black text-gray-900 break-words min-w-0">
                 {bulkMode
                   ? `Send Email to ${selectedIds.size} Selected Participants`
                   : `Send Email to ${selectedParticipant?.name} (${selectedParticipant?.email})`}
               </h2>
               <button
                 onClick={() => setEmailModalOpen(false)}
-                className="w-8 h-8 rounded-full border border-black font-bold flex items-center justify-center hover:bg-gray-100"
+                className="w-8 h-8 rounded-full border border-black font-bold flex items-center justify-center hover:bg-gray-100 shrink-0"
               >
                 ✕
               </button>

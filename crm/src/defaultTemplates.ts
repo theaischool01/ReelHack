@@ -23,6 +23,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: "You're In! Welcome to ReelHack Season 01 Hackathon",
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #E31B23; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #E31B23; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">ReelHack Season 01</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">You're In! Welcome to ReelHack Season 01</h1>
@@ -80,6 +90,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'Stage 1 Submitted! Concept & Screenplay Received – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #E31B23; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #E31B23; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Stage 1 Confirmed</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Stage 1 Submission Received!</h1>
@@ -134,6 +154,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'Stage 2 Submitted! Frames & Clips Received – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #E31B23; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #E31B23; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Stage 2 Confirmed</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Stage 2 Submission Received!</h1>
@@ -188,6 +218,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'Stage 3 Submitted! Final Reel Received – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #E31B23; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #E31B23; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Stage 3 Confirmed</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Final Reel Received!</h1>
@@ -242,6 +282,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'Daily Creative Boost: Elevate Your AI Reel – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #E31B23; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #E31B23; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Daily Creative Guidance</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Daily Creative Boost</h1>
@@ -291,11 +341,21 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     key: 'pending_submission_reminder',
     name: '06 Pending Submission Reminder',
     trigger_description: 'Participant has an incomplete stage',
-    trigger_event: 'before_deadline',
+    trigger_event: 'manual',
     trigger_stage: null,
-    days_offset: -1,
+    days_offset: null,
     subject: 'Action Required: Complete Your Stage {{stage}} Submission – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #E31B23; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #E31B23; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Pending Submission</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Action Required: Stage {{stage}} Pending</h1>
@@ -340,11 +400,21 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     key: 'deadline_reminder_24h',
     name: '07 Deadline Reminder',
     trigger_description: '24 hours before the deadline',
-    trigger_event: 'before_deadline',
+    trigger_event: 'manual',
     trigger_stage: null,
-    days_offset: 0,
+    days_offset: null,
     subject: '⏰ 24 Hours Left! Submission Deadline Approaching – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #E31B23; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #DC2626; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">⏰ 24 Hours Left</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Submission Deadline Approaching!</h1>
@@ -392,11 +462,21 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     key: 'deadline_missed',
     name: '08 Deadline Missed',
     trigger_description: 'Submission deadline exceeded',
-    trigger_event: 'after_deadline',
+    trigger_event: 'manual',
     trigger_stage: null,
-    days_offset: 1,
+    days_offset: null,
     subject: 'Deadline Missed: Stage {{stage}} Window Closed – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #6B7280; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #4B5563; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Deadline Exceeded</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Stage {{stage}} Window Closed</h1>
@@ -445,6 +525,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'You Did It! Hackathon Completed – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #10B981; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #10B981; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">All 3 Stages Completed</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Outstanding Achievement!</h1>
@@ -493,6 +583,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'The Results Are Live! ReelHack Season 01 Hackathon',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #8B5CF6; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #8B5CF6; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Official Results</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">ReelHack Season 01 Results Are Live!</h1>
@@ -540,6 +640,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'Your Certificate is Here! ReelHack Season 01 – THE AI SCHOOL',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #E5E7EB; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #0284C7; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #0284C7; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Certificate Issued</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Your Official Certificate is Here!</h1>
@@ -587,6 +697,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: '🏆 Congratulations! You Are a Winner of ReelHack Season 01!',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #F59E0B; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #F59E0B; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #F59E0B; color: #111827; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">🏆 Official Winner</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Congratulations, Winner!</h1>
@@ -637,6 +757,16 @@ export const OFFICIAL_TEMPLATES: DefaultTemplate[] = [
     days_offset: null,
     subject: 'Shortlisted! Exclusive Internship Opportunity – ReelHack Season 01',
     body_html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px; margin: 0 auto; padding: 24px; border: 1.5px solid #059669; border-radius: 12px; background-color: #ffffff;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
+        <tr>
+            <td align="left" valign="middle" style="padding: 0;">
+                <img src="https://raw.githubusercontent.com/theaischool01/ReelHack/main/assets/upshift_fox_logo.png" alt="UpShift" height="34" style="height: 34px; width: auto; display: block; border: 0;" />
+            </td>
+            <td align="right" valign="middle" style="padding: 0;">
+                <img src="https://izyvlpzxksbbkozobchq.supabase.co/storage/v1/object/public/email-assets/the_ai_school_logo.png" alt="THE AI SCHOOL" height="24" style="height: 24px; width: auto; display: block; border: 0; margin-left: auto;" />
+            </td>
+        </tr>
+    </table>
     <div style="border-bottom: 2px solid #059669; padding-bottom: 16px; margin-bottom: 20px;">
         <span style="background-color: #059669; color: #ffffff; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Shortlisted Candidate</span>
         <h1 style="color: #111827; font-size: 22px; margin: 12px 0 0 0; font-weight: 800;">Exclusive Internship Opportunity!</h1>
